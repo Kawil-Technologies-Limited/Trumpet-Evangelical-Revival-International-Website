@@ -1,0 +1,14 @@
+{#- Language menu. Shown only when another language is built (on the live site: once a language is reviewed).
+    Links go to the same page in each language when it exists (translationKey), otherwise to that language's welcome page. -#}
+{%- if languages.built.length %}
+{%- set lsKey = translationKey or "home" %}
+<details class="t-langswitch{% if lsClass %} {{ lsClass }}{% endif %}" data-langswitch>
+  <summary>{% icon "translate" %}<span>{{ lang.native if (htmlLang and lang) else "English" }}</span><span class="visually-hidden"> (language)</span></summary>
+  <ul>
+    <li><a href="{{ 'en' | langUrl(lsKey, i18n) }}" lang="en-GB" hreflang="en"{% if not htmlLang %} aria-current="true"{% endif %}>English</a></li>
+    {%- for l in languages.built %}
+    <li><a href="{{ l.code | langUrl(lsKey, i18n) }}" lang="{{ l.htmlLang }}"{% if l.hreflang %} hreflang="{{ l.hreflang }}"{% endif %}{% if htmlLang and lang and l.code == lang.code %} aria-current="true"{% endif %}>{{ l.native }}{% if not l.reviewed %} <small lang="en-GB">draft</small>{% endif %}</a></li>
+    {%- endfor %}
+  </ul>
+</details>
+{%- endif %}

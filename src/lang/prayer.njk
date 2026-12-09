@@ -1,0 +1,97 @@
+---
+pagination:
+  data: languages.built
+  size: 1
+  alias: lang
+  addAllPagesToCollections: true
+pageKey: prayer
+permalink: "/{{ lang.code }}/{{ i18n[lang.code].slugs.prayer }}/"
+---
+{%- set t = i18n[lang.code] %}{% set p = t.prayer %}{% set f = p.form %}
+<section class="t-section" aria-labelledby="pr-form-title">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-7">
+        <h2 id="pr-form-title" class="h3 mb-4">{{ p.formTitle }}</h2>
+        <div class="t-respond t-respond--outline">
+          {#- Same Netlify form as the English Prayer page (prayer-request), with the language added -#}
+          <form class="t-form" {% set formName = "prayer-request" %}{% include "partials/netlify-form-attrs.njk" %} data-prayer aria-labelledby="pr-form-title" data-msg-invalid="{{ t.ui.invalid }}" data-msg-sending="{{ t.ui.sending }}" data-msg-error="{{ t.ui.error }}">
+            <input type="hidden" name="form-name" value="prayer-request">
+            <input type="hidden" name="source" value="{{ lang.english }} prayer page">
+            <input type="hidden" name="language" value="{{ lang.english }}">
+            <div class="form-floating">
+              <textarea class="form-control" id="p-request" name="request" placeholder="{{ f.request }}" style="height: 170px" required minlength="5" maxlength="1500" data-charcount></textarea>
+              <label for="p-request">{{ f.request }}<span class="t-req" aria-hidden="true">*</span></label>
+              <div class="invalid-feedback">{{ f.requestErr }}</div>
+            </div>
+
+            <div class="t-switch form-check form-switch mt-4">
+              <input class="form-check-input" type="checkbox" role="switch" id="p-anon" name="anonymous" value="yes" data-anon>
+              <label class="form-check-label" for="p-anon"><strong>{{ f.anon }}</strong><span>{{ f.anonSub }}</span></label>
+            </div>
+
+            <div class="row g-3 mt-1" data-anon-hide>
+              <div class="col-sm-6">
+                <div class="form-floating">
+                  <input class="form-control" id="p-name" name="name" placeholder="{{ f.name }}" autocomplete="name">
+                  <label for="p-name">{{ f.name }}</label>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="form-floating">
+                  <input class="form-control" id="p-phone" name="phone" type="tel" placeholder="{{ f.phone }}" autocomplete="tel" pattern="[0-9+ \(\)\-]{9,18}">
+                  <label for="p-phone">{{ f.phone }}</label>
+                  <div class="invalid-feedback">{{ f.phoneErr }}</div>
+                </div>
+              </div>
+              <div class="col-12">
+                <fieldset class="t-chips">
+                  <legend>{{ f.followLegend }}</legend>
+                  {%- for o in f.follow %}
+                  <input type="radio" id="p-follow-{{ loop.index }}" name="follow_up" value="{{ o.value }}"{% if loop.last %} checked{% endif %}><label for="p-follow-{{ loop.index }}">{% icon "check2" %}{{ o.label }}</label>
+                  {%- endfor %}
+                </fieldset>
+              </div>
+            </div>
+
+            <fieldset class="t-chips mt-4">
+              <legend>{{ f.shareLegend }}</legend>
+              {%- for o in f.share %}
+              <input type="radio" id="p-share-{{ loop.index }}" name="sharing" value="{{ o.value }}"{% if loop.first %} checked{% endif %}><label for="p-share-{{ loop.index }}">{% icon "check2" %}{{ o.label }}</label>
+              {%- endfor %}
+            </fieldset>
+
+            <div class="form-check mt-4">
+              <input class="form-check-input" type="checkbox" id="p-consent" name="consent" value="yes" required>
+              <label class="form-check-label" for="p-consent">{{ f.consent }}</label>
+              <div class="invalid-feedback">{{ f.consentErr }}</div>
+            </div>
+            <div class="t-hp" aria-hidden="true"><label>Leave empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+            <button class="btn btn-primary btn-lg w-100 mt-4" type="submit">{{ f.submit }} {% icon "arrow-right", "t-icon-arrow" %}</button>
+          </form>
+          <div class="t-form-success" data-success hidden>
+            <span class="t-form-success__icon">{% icon "check2" %}</span>
+            <h3>{{ f.successTitle }}</h3>
+            <p>{{ f.successText }}</p>
+          </div>
+        </div>
+      </div>
+      <aside class="col-lg-5 d-grid gap-4 align-content-start" aria-label="{{ p.promise.title }}">
+        <figure class="t-versecard t-dark">
+          <div class="t-rays" aria-hidden="true"></div>
+          <p class="t-versecard__label">{{ p.promise.title }}</p>
+          <blockquote class="t-versecard__text"><p>{{ p.promise.verse.text }}</p></blockquote>
+          <figcaption class="t-versecard__ref">{{ p.promise.verse.ref }}</figcaption>
+        </figure>
+        <div class="t-glance">
+          <h2 class="h5">{{ p.other.title }}</h2>
+          <p class="text-slate">{{ p.other.text }}</p>
+          <div class="d-grid gap-2">
+            <a class="btn btn-outline-royal" href="{{ site.contact.whatsapp | waHref('Hello TERIn, ') }}" target="_blank" rel="noopener">{% icon "whatsapp" %} WhatsApp</a>
+            <a class="btn btn-outline-royal" href="{{ site.contact.phone | telHref }}">{% icon "telephone" %} {{ t.ui.call }}</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>

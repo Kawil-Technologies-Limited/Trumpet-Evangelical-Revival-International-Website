@@ -1,0 +1,65 @@
+// Self-hosted variable fonts (Latin subset). Files live in /public/fonts.
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 800;
+  src: url("/fonts/fraunces-latin-opsz-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Fraunces";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 300 800;
+  src: url("/fonts/fraunces-latin-wght-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("/fonts/manrope-latin-wght-normal.woff2") format("woff2");
+}
+
+// Ŋ and ŋ (Acholi, Luganda): tiny files cut from the Latin Extended fonts (design/fonts.md). Downloaded only by
+// pages that use these letters.
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 800;
+  src: url("/fonts/fraunces-eng-opsz-normal.woff2") format("woff2");
+  unicode-range: U+014A-014B;
+}
+@font-face {
+  font-family: "Fraunces";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 300 800;
+  src: url("/fonts/fraunces-eng-wght-italic.woff2") format("woff2");
+  unicode-range: U+014A-014B;
+}
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("/fonts/manrope-eng-wght-normal.woff2") format("woff2");
+  unicode-range: U+014A-014B;
+}
+
+// Metric-matched fallbacks keep layout steady while fonts load (lower CLS).
+@font-face {
+  font-family: "Fraunces Fallback";
+  src: local("Georgia");
+  size-adjust: 108%;
+  ascent-override: 88%;
+  descent-override: 24%;
+}
+@font-face {
+  font-family: "Manrope Fallback";
+  src: local("Arial");
+  size-adjust: 104%;
+  ascent-override: 102%;
+  descent-override: 29%;
+}

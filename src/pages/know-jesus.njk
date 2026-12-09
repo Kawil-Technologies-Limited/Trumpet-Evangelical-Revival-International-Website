@@ -1,0 +1,272 @@
+---
+translationKey: knowJesus
+layout: layouts/base.njk
+title: Know Jesus — Find Peace With God
+description: God is love, and He is calling you. Learn how to be saved through Jesus Christ, pray a simple prayer of faith and take your first step today.
+breadcrumb:
+  - label: Know Jesus
+faq:
+  - q: Do I have to be good enough before I come to God?
+    a: "No. No one is good enough on their own. God showed His love while we were still sinners, when Christ died for us (Romans 5:8). Come as you are."
+  - q: What if I have done terrible things?
+    a: "There is no sin too great for God's forgiveness. If we confess our sins, He is faithful and just to forgive us our sins, and to cleanse us from all unrighteousness (1 John 1:9)."
+  - q: Do I need to join a church?
+    a: "Faith grows best in fellowship. The Bible encourages believers not to forsake gathering together (Hebrews 10:25). We will gladly help you find a TERIn congregation near you."
+  - q: How do I get baptised?
+    a: "After you confess Jesus as Lord and turn from sin, a congregation leader will teach and prepare you for baptism. Send us your details below and we will guide you."
+scenes:
+  - n: "1"
+    title: "God made you and loves you"
+    icon: heart
+    text: "You are not an accident. God created you, knows you by name and loves you with an everlasting love. He wants you to know Him personally."
+    verse: "For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life."
+    ref: John 3:16
+  - n: "2"
+    title: "Sin separates us from God"
+    icon: slash-circle
+    text: "Every one of us has turned our own way. Sin breaks our relationship with a holy God and leaves us without peace, without hope and unable to save ourselves."
+    verse: "For all have sinned, and come short of the glory of God."
+    ref: Romans 3:23
+  - n: "3"
+    title: "Jesus died and rose again for you"
+    icon: cross
+    text: "Jesus, God's only Son, took the punishment for our sin on the cross. On the third day He rose from the dead. Through Him, the way back to God is open."
+    verse: "Christ died for our sins according to the scriptures; and that he was buried, and that he rose again the third day according to the scriptures."
+    ref: 1 Corinthians 15:3–4
+  - n: "4"
+    title: "Repent and believe"
+    icon: hand-index
+    text: "Salvation is a gift, received by faith. Turn from your sin, believe that God raised Jesus from the dead, and confess Him openly as your Lord and Saviour."
+    verse: "That if thou shalt confess with thy mouth the Lord Jesus, and shalt believe in thine heart that God hath raised him from the dead, thou shalt be saved."
+    ref: Romans 10:9
+  - n: "5"
+    title: "A new life begins"
+    icon: dove
+    text: "When you trust in Christ, your sins are forgiven and the Holy Spirit comes to live in you. You become part of God's family, with a new heart and a living hope."
+    verse: "Therefore if any man be in Christ, he is a new creature: old things are passed away; behold, all things are become new."
+    ref: 2 Corinthians 5:17
+---
+{#- ================= HERO ================= -#}
+<section class="t-hero t-hero--kj t-dark" aria-labelledby="kj-hero-title">
+  <div class="t-rays" aria-hidden="true"></div>
+  {% set cls = "t-kj-hero__waves t-waves--pulse" %}{% include "svg/waves.njk" %}
+  <div class="container text-center position-relative">
+    <nav aria-label="Breadcrumb" class="t-intro" style="--d:0ms">
+      <ol class="breadcrumb justify-content-center">
+        <li class="breadcrumb-item"><a href="/">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Know Jesus</li>
+      </ol>
+    </nav>
+    {% set cls = "t-kj-hero__dove" %}{% set draw = true %}{% include "svg/dove.njk" %}{% set draw = false %}
+    <h1 id="kj-hero-title" class="t-hero__title t-intro-title t-intro-title--accent-last mx-auto">{{ "God Is Love" | splitWords | safe }}</h1>
+    <p class="lead mx-auto t-intro" style="--d:420ms">Whoever you are, whatever you have done, God is calling you home. Take a few minutes to hear the best news in the world.</p>
+    <div class="t-hero__ctas justify-content-center t-intro" style="--d:560ms">
+      <a class="btn btn-gold btn-lg t-wave" href="#gospel">Begin {% icon "arrow-down", "t-icon-arrow" %}</a>
+      <a class="btn btn-outline-light btn-lg" href="#respond">Talk to someone</a>
+    </div>
+    <p class="t-hero__verse justify-content-center t-intro" style="--d:700ms">He that loveth not knoweth not God; for God is love. <span>1 John 4:8</span></p>
+  </div>
+</section>
+
+{#- ================= THE GOSPEL IN FIVE SCENES ================= -#}
+<section class="t-section t-dark t-gospel" id="gospel" aria-labelledby="gospel-title">
+  <div class="container">
+    <div class="t-section-head">
+      <p class="t-eyebrow">The good news</p>
+      <h2 id="gospel-title" data-split>Five truths that can change your life</h2>
+    </div>
+    <div class="t-scenes" data-scenes>
+      <div class="t-scenes__visual" aria-hidden="true">
+        <p class="t-scenes__progress"><span data-scene-progress>1</span>/ 5</p>
+        {%- for s in scenes %}
+        <div class="t-scene-visual{% if loop.first %} is-active{% endif %}" data-scene-visual="{{ s.n }}">
+          <div class="t-scene-visual__orb">
+            {% set cls = "t-waves--pulse" %}{% include "svg/waves.njk" %}
+            {%- if s.icon == "dove" %}{% set cls = "" %}{% include "svg/dove.njk" %}{% else %}{% icon s.icon %}{% endif %}
+          </div>
+        </div>
+        {%- endfor %}
+      </div>
+      <ol class="list-unstyled m-0">
+        {%- for s in scenes %}
+        <li class="t-scene-step{% if loop.first %} is-active{% endif %}" data-scene-step="{{ s.n }}">
+          <span class="t-scene-step__icon" aria-hidden="true">{% if s.icon == "dove" %}{% icon "brightness-high" %}{% else %}{% icon s.icon %}{% endif %}</span>
+          <span class="t-scene-step__num" aria-hidden="true">{{ s.n }}</span>
+          <h3>{{ s.title }}</h3>
+          <p>{{ s.text }}</p>
+          <blockquote>
+            <p>{{ s.verse }}</p>
+            <cite>{{ s.ref }}</cite>
+          </blockquote>
+        </li>
+        {%- endfor %}
+      </ol>
+    </div>
+  </div>
+</section>
+
+{#- ================= PRAYER ================= -#}
+<section class="t-section t-parchment" aria-labelledby="prayer-title">
+  <div class="container">
+    <div class="t-section-head t-section-head--center">
+      <p class="t-eyebrow">Respond to God</p>
+      <h2 id="prayer-title" data-split>You can pray right now</h2>
+      <p class="lead">There are no special words. God looks at a sincere heart. If you are ready, you can pray something like this:</p>
+    </div>
+    <div class="t-prayer" data-animate="scale">
+      <p class="t-prayer__text">Lord Jesus, I believe that You are the Son of God, that You died on the cross for my sins and rose again from the dead. I turn away from my sins and ask for Your forgiveness. I receive You as my Lord and Saviour. Fill me with Your Holy Spirit and help me to follow You all my days.</p>
+      <span class="t-prayer__amen">Amen.</span>
+    </div>
+  </div>
+</section>
+
+{#- ================= RESPOND ================= -#}
+<section class="t-section t-section--dawn t-dark" id="respond" aria-labelledby="respond-title">
+  <div class="t-rays" aria-hidden="true"></div>
+  <div class="container position-relative">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-5">
+        <p class="t-eyebrow">Let us know</p>
+        <h2 id="respond-title" data-split>Tell us about your step of faith</h2>
+        <p class="lead" data-animate="rise">Whether you have just prayed, want to know more, or simply need prayer, a revival team leader near you will get in touch.</p>
+        <blockquote class="t-page-hero__verse" data-animate="rise">
+          <p class="mb-0">There is joy in the presence of the angels of God over one sinner that repenteth.</p>
+          <cite>Luke 15:10</cite>
+        </blockquote>
+      </div>
+      <div class="col-lg-7">
+        <div class="t-respond" data-animate="rise">
+          <form class="t-form" {% set formName = "know-jesus" %}{% include "partials/netlify-form-attrs.njk" %} aria-labelledby="respond-form-title">
+            <input type="hidden" name="form-name" value="know-jesus">
+            <input type="hidden" name="language" value="English">
+            <h3 class="h4" id="respond-form-title">I would like to…</h3>
+            <fieldset class="t-choice mb-4" data-required-group>
+              <legend class="visually-hidden">Choose one</legend>
+              <input type="radio" id="kj-c1" name="response" value="I have decided to follow Jesus"><label for="kj-c1">{% icon "heart" %}<span>I have decided to follow Jesus<small>I prayed and want help with my next steps</small></span></label>
+              <input type="radio" id="kj-c2" name="response" value="I want to know more"><label for="kj-c2">{% icon "book" %}<span>Know more about Jesus<small>I have questions and would like to talk</small></span></label>
+              <input type="radio" id="kj-c3" name="response" value="Please pray for me"><label for="kj-c3">{% icon "chat-heart" %}<span>Ask for prayer<small>Please pray with me</small></span></label>
+              <div class="invalid-feedback">Please choose one option.</div>
+            </fieldset>
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <div class="form-floating">
+                  <input class="form-control" id="kj-name" name="name" placeholder="Your name" autocomplete="name" required>
+                  <label for="kj-name">Your name<span class="t-req" aria-hidden="true">*</span></label>
+                  <div class="invalid-feedback">Please tell us your name.</div>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="form-floating">
+                  <input class="form-control" id="kj-phone" name="phone" type="tel" placeholder="Phone" autocomplete="tel" required pattern="[0-9+ \(\)\-]{9,18}">
+                  <label for="kj-phone">Phone or WhatsApp<span class="t-req" aria-hidden="true">*</span></label>
+                  <div class="invalid-feedback">Please enter a number we can reach you on.</div>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="form-floating">
+                  <input class="form-control" id="kj-area" name="area" placeholder="Town or area" autocomplete="address-level2">
+                  <label for="kj-area">Town or area (so a nearby leader can reach you)</label>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="form-floating">
+                  <textarea class="form-control" id="kj-msg" name="message" placeholder="Anything you would like to share" style="height: 110px"></textarea>
+                  <label for="kj-msg">Anything you would like to share (optional)</label>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="kj-consent" name="consent" value="yes" required>
+                  <label class="form-check-label" for="kj-consent">TERIn may contact me about this request. My details stay private.</label>
+                  <div class="invalid-feedback">Please confirm so we can reach you.</div>
+                </div>
+              </div>
+              <div class="t-hp" aria-hidden="true"><label>Leave empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+              <div class="col-12">
+                <button class="btn btn-primary btn-lg w-100" type="submit">Send {% icon "arrow-right", "t-icon-arrow" %}</button>
+              </div>
+            </div>
+          </form>
+          <div class="t-form-success" data-success hidden>
+            <span class="t-form-success__icon">{% icon "check2" %}</span>
+            <h3>Thank you. We will be in touch soon.</h3>
+            <p>A brother or sister from a congregation near you will contact you. Meanwhile, start reading the Gospel of John below.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{#- ================= NEXT STEPS ================= -#}
+<section class="t-section" aria-labelledby="next-title">
+  <div class="container">
+    <div class="t-section-head">
+      <p class="t-eyebrow">Next steps</p>
+      <h2 id="next-title" data-split>Grow in your new life</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-4" data-animate="rise">
+        <article class="t-card is-link">
+          <div class="t-card__body">
+            <span class="t-feature__icon">{% icon "geo-alt" %}</span>
+            <h3 class="t-card__title"><a href="/congregations/">Find a congregation</a></h3>
+            <p class="t-card__text">Worship, pray and learn alongside brothers and sisters near you.</p>
+            <span class="t-card__foot t-link-arrow">Find one near you {% icon "arrow-right" %}</span>
+          </div>
+        </article>
+      </div>
+      <div class="col-lg-4" data-animate="rise">
+        <article class="t-card is-link">
+          <div class="t-card__body">
+            <span class="t-feature__icon">{% icon "droplet" %}</span>
+            <h3 class="t-card__title"><a href="/get-involved/">Prepare for baptism</a></h3>
+            <p class="t-card__text">A congregation leader will teach and prepare you to be baptised.</p>
+            <span class="t-card__foot t-link-arrow">How to begin {% icon "arrow-right" %}</span>
+          </div>
+        </article>
+      </div>
+      <div class="col-lg-4" data-animate="rise">
+        <div class="t-card">
+          <div class="t-card__body">
+            <span class="t-feature__icon">{% icon "book-half" %}</span>
+            <h3 class="t-card__title">Read John's Gospel in 7 days</h3>
+            <ol class="t-plan mt-2">
+              <li><b>Day 1</b>John 1 — The Word became flesh</li>
+              <li><b>Day 2</b>John 3 — You must be born again</li>
+              <li><b>Day 3</b>John 4 — Living water</li>
+              <li><b>Day 4</b>John 6 — The bread of life</li>
+              <li><b>Day 5</b>John 10 — The good shepherd</li>
+              <li><b>Day 6</b>John 15 — Abide in the vine</li>
+              <li><b>Day 7</b>John 20 — He is risen</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{#- ================= FAQ ================= -#}
+<section class="t-section t-parchment" aria-labelledby="kjfaq-title">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <p class="t-eyebrow">Questions</p>
+        <h2 id="kjfaq-title" data-split>Questions people ask</h2>
+        <p class="lead">Ask us anything. There are no silly questions about God.</p>
+        <a class="t-link-arrow" href="{{ site.contact.whatsapp | waHref('Hello TERIn, I have a question about faith.') }}" target="_blank" rel="noopener">Ask on WhatsApp {% icon "arrow-right" %}</a>
+      </div>
+      <div class="col-lg-8">
+        <div class="accordion t-accordion" id="kjFaq">
+          {%- for f in faq %}
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button{% if not loop.first %} collapsed{% endif %}" type="button" data-bs-toggle="collapse" data-bs-target="#kfaq{{ loop.index }}" aria-expanded="{{ 'true' if loop.first else 'false' }}" aria-controls="kfaq{{ loop.index }}">{{ f.q }}</button></h3>
+            <div id="kfaq{{ loop.index }}" class="accordion-collapse collapse{% if loop.first %} show{% endif %}" data-bs-parent="#kjFaq"><div class="accordion-body">{{ f.a }}</div></div>
+          </div>
+          {%- endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

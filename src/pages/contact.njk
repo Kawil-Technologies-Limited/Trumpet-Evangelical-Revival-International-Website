@@ -1,0 +1,270 @@
+---
+title: Contact TERIn
+description: Call or WhatsApp +256 777 483579, email info@terin.org.ug, or visit the TERIn head office at Abori ‘A’ Cell, Adekokwok, Lira. We would love to hear from you.
+pageType: ContactPage
+hideFooterCta: true
+breadcrumb:
+  - label: Contact
+hero:
+  eyebrow: Contact us
+  title: We would love to hear from you
+  photo: family
+  lead: Questions about faith, visiting a congregation, prayer or partnership? Reach us in the way that suits you, and a brother or sister will reply.
+  verse:
+    text: Call unto me, and I will answer thee, and shew thee great and mighty things, which thou knowest not.
+    ref: Jeremiah 33:3
+faq:
+  - q: When do congregations meet?
+    a: "Every Revival Camp holds a Sunday service from 9:00 AM to 1:00 PM and a fellowship on Friday from 2:00 PM to 5:00 PM. Use the Revival Camp finder to find the one nearest to you."
+  - q: Where is the head office?
+    a: "At Abori ‘A’ Cell, Adekokwok, Lira, Uganda. Use the map on this page for directions, or call the General Secretary on +256 777 483579."
+  - q: How do I ask for prayer?
+    a: "Send a request on the prayer page. Only the Revival Team Intercessors read it, and you can stay anonymous."
+  - q: Can TERIn hold a crusade or mission day in our area?
+    a: "Yes. Write to us with the place and the season you have in mind. The Central Planning Committee plans crusades and mission days each year with the regions."
+  - q: How quickly will you reply?
+    a: "We aim to reply to messages within two working days. WhatsApp is usually the fastest way to reach us."
+---
+{%- set tbc = not site.contact.confirmed %}
+{%- set phones = site.phones %}
+
+{#- ================= CONTACT CARDS ================= -#}
+<section class="t-section pb-0" aria-labelledby="ways-title">
+  <div class="container">
+    <h2 id="ways-title" class="visually-hidden">Ways to reach us</h2>
+    <div class="row g-4">
+      <div class="col-sm-6 col-lg-3" data-animate="rise">
+        <article class="t-contact-card" data-copy-scope>
+          <span class="t-feature__icon">{% icon "geo-alt" %}</span>
+          <h3>Visit the head office</h3>
+          <p class="t-contact-card__value" data-copy-value>{{ site.contact.address }}</p>
+          <div class="t-contact-card__actions">
+            <a class="btn btn-primary" href="{{ terin.hq.lat | directionsHref(terin.hq.lng) }}" target="_blank" rel="noopener">Directions<span class="visually-hidden"> (opens Google Maps)</span></a>
+            <button class="t-copy-btn" type="button" data-copy data-copy-label="Address" aria-label="Copy the address">{% icon "copy", "t-icon--copy" %}{% icon "check-lg", "t-icon--done" %}</button>
+          </div>
+        </article>
+      </div>
+      <div class="col-sm-6 col-lg-3" data-animate="rise">
+        <article class="t-contact-card">
+          <span class="t-feature__icon">{% icon "telephone" %}</span>
+          <h3>Call us</h3>
+          <ul class="t-contact-card__nums">
+            {%- for n in phones %}
+            <li><a href="{{ n.number | telHref }}"><span class="visually-hidden">Call </span>{{ n.number }}</a>{% if n.label %}<small>{{ n.label }}</small>{% endif %}{% if tbc %} <span class="t-tbc">TBC</span>{% endif %}</li>
+            {%- endfor %}
+          </ul>
+          <div class="t-contact-card__actions">
+            <a class="btn btn-primary" href="{{ site.contact.phone | telHref }}">Call now<span class="visually-hidden"> ({{ site.contact.phoneLabel or "main line" }})</span></a>
+            <button class="t-copy-btn" type="button" data-copy="{{ site.contact.phone }}" data-copy-label="Phone number" aria-label="Copy the phone number">{% icon "copy", "t-icon--copy" %}{% icon "check-lg", "t-icon--done" %}</button>
+          </div>
+        </article>
+      </div>
+      <div class="col-sm-6 col-lg-3" data-animate="rise">
+        <article class="t-contact-card">
+          <span class="t-feature__icon">{% icon "whatsapp" %}</span>
+          <h3>WhatsApp</h3>
+          <ul class="t-contact-card__nums">
+            {%- for n in phones %}
+            <li><a href="{{ n.number | waHref('Hello TERIn, ') }}" target="_blank" rel="noopener"><span class="visually-hidden">Chat on WhatsApp with </span>{{ n.number }}</a>{% if n.label %}<small>{{ n.label }}</small>{% endif %}</li>
+            {%- endfor %}
+          </ul>
+          <div class="t-contact-card__actions">
+            <a class="btn btn-primary" href="{{ site.contact.whatsapp | waHref('Hello TERIn, ') }}" target="_blank" rel="noopener">Start a chat<span class="visually-hidden"> on WhatsApp</span></a>
+          </div>
+        </article>
+      </div>
+      <div class="col-sm-6 col-lg-3" data-animate="rise">
+        <article class="t-contact-card">
+          <span class="t-feature__icon">{% icon "envelope" %}</span>
+          <h3>Email</h3>
+          <p class="t-contact-card__value">{{ site.contact.email }}</p>
+          <div class="t-contact-card__actions">
+            <a class="btn btn-primary" href="mailto:{{ site.contact.email }}">Write to us</a>
+            <button class="t-copy-btn" type="button" data-copy="{{ site.contact.email }}" data-copy-label="Email address" aria-label="Copy the email address">{% icon "copy", "t-icon--copy" %}{% icon "check-lg", "t-icon--done" %}</button>
+          </div>
+        </article>
+      </div>
+    </div>
+    {%- if site.contact.officeHours %}
+    <p class="text-slate mt-4 mb-0 d-flex align-items-center gap-2">{% icon "clock" %} Office hours: {{ site.contact.officeHours }}</p>
+    {%- endif %}
+  </div>
+</section>
+
+{#- ================= FORM + MAP ================= -#}
+<section class="t-section" id="message" aria-labelledby="msg-title">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-7">
+        <p class="t-eyebrow">Send a message</p>
+        <h2 id="msg-title" data-split>Write to us</h2>
+        <p class="lead mb-4">Every message reaches the office of the General Secretary.</p>
+        <div class="t-respond t-respond--outline">
+          <form class="t-form" {% set formName = "contact" %}{% include "partials/netlify-form-attrs.njk" %} data-draft="contact" aria-label="Contact form">
+            <input type="hidden" name="form-name" value="contact">
+            {% include "partials/draft-note.njk" %}
+            <fieldset class="t-chips mb-3" data-required-group>
+              <legend>What is it about?<span class="t-req" aria-hidden="true">*</span></legend>
+              {%- for s in ["General question", "Prayer", "Visiting", "Partnership", "Media", "Something else"] %}
+              <input type="radio" id="c-subj-{{ loop.index }}" name="subject" value="{{ s }}"{% if loop.first %} checked{% endif %}><label for="c-subj-{{ loop.index }}">{% icon "check2" %}{{ s }}</label>
+              {%- endfor %}
+              <div class="invalid-feedback w-100">Please choose a subject.</div>
+            </fieldset>
+            <p class="t-privacy mb-3" data-show-when="subject=Prayer" hidden>{% icon "heart" %}<span>For prayer, the <a href="/prayer/">prayer request page</a> goes straight to the intercessors, and you can stay anonymous.</span></p>
+            <p class="t-privacy mb-3" data-show-when="subject=Visiting" hidden>{% icon "geo-alt" %}<span>The <a href="/congregations/">congregation finder</a> shows meeting times and directions for every branch.</span></p>
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <div class="form-floating">
+                  <input class="form-control" id="c-name" name="name" placeholder="Your name" autocomplete="name" required>
+                  <label for="c-name">Your name<span class="t-req" aria-hidden="true">*</span></label>
+                  <div class="invalid-feedback">Please tell us your name.</div>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="form-floating">
+                  <input class="form-control" id="c-reply" name="reply_to" placeholder="Email or phone" autocomplete="email" required minlength="6">
+                  <label for="c-reply">Email or phone<span class="t-req" aria-hidden="true">*</span></label>
+                  <div class="invalid-feedback">Please tell us how to reply.</div>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="form-floating">
+                  <textarea class="form-control" id="c-msg" name="message" placeholder="Your message" style="height: 160px" required minlength="5" maxlength="2000" data-charcount></textarea>
+                  <label for="c-msg">Your message<span class="t-req" aria-hidden="true">*</span></label>
+                  <div class="invalid-feedback">Please write a short message.</div>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="c-consent" name="consent" value="yes" required>
+                  <label class="form-check-label" for="c-consent">TERIn may use these details to reply to me.</label>
+                  <div class="invalid-feedback">Please confirm so we can reply.</div>
+                </div>
+              </div>
+              <div class="t-hp" aria-hidden="true"><label>Leave empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+              <div class="col-12"><button class="btn btn-primary btn-lg w-100" type="submit">Send message {% icon "arrow-right", "t-icon-arrow" %}</button></div>
+            </div>
+          </form>
+          <div class="t-form-success" data-success hidden>
+            <span class="t-form-success__icon">{% icon "check2" %}</span>
+            <h3>Thank you. Your message is on its way</h3>
+            <p>We aim to reply within two working days. God bless you.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="t-sticky-side">
+          <p class="t-eyebrow">Head office</p>
+          <h2 class="h3 mb-3">{{ terin.hq.short }}</h2>
+          <div class="t-map t-map--short" data-map>
+            <div class="t-map__canvas" data-map-canvas role="region" aria-label="Map of the TERIn head office"></div>
+            <div class="t-map__poster" aria-hidden="true">{% icon "geo-alt" %}<p>{{ site.contact.address }}</p></div>
+            <button class="btn btn-gold t-map__load" type="button" data-map-load hidden>{% icon "map" %} Show the map</button>
+            <span class="t-map__hint" aria-hidden="true">Tap the map to move it</span>
+            <script type="application/json" data-map-data>{{ congregations.hqMapData | safe }}</script>
+          </div>
+          <div class="d-flex flex-wrap gap-2 mt-3">
+            <a class="btn btn-primary" href="{{ terin.hq.lat | directionsHref(terin.hq.lng) }}" target="_blank" rel="noopener">{% icon "signpost-2" %} Get directions<span class="visually-hidden"> (opens Google Maps)</span></a>
+            <a class="btn btn-outline-royal" href="/congregations/">{% icon "geo" %} All Revival Camps</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{#- ================= REGIONAL CONTACTS ================= -#}
+<section class="t-section t-parchment" id="regions" aria-labelledby="reg-title">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <p class="t-eyebrow">Regional contacts</p>
+        <h2 id="reg-title" data-split>Reach your region directly</h2>
+        <p class="lead">Each Regional Assembly chairperson can help with visits, crusades and questions about the Revival Camps in that region. The head office will connect you.</p>
+      </div>
+      <div class="col-lg-8">
+        <div class="accordion t-accordion" id="regAcc">
+          {%- for r in congregations.regions %}
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button{% if not loop.first %} collapsed{% endif %}" type="button" data-bs-toggle="collapse" data-bs-target="#reg-{{ r.id }}" aria-expanded="{{ 'true' if loop.first else 'false' }}" aria-controls="reg-{{ r.id }}">{{ r.name }}<span class="ms-2 fw-normal text-slate small">{{ r.areas }}</span></button></h3>
+            <div id="reg-{{ r.id }}" class="accordion-collapse collapse{% if loop.first %} show{% endif %}" data-bs-parent="#regAcc">
+              <div class="accordion-body">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+                  <div class="d-flex align-items-center gap-3">
+                    <span class="t-roster__avatar" aria-hidden="true">{{ (r.contact.name | first) if r.contact.name else "?" }}</span>
+                    <span><strong class="d-block text-navy">{{ r.contact.name or "Chairperson: vacant" }}</strong><span class="small text-slate">{{ r.contact.role }}, {{ r.name }}</span></span>
+                  </div>
+                  {%- set rphone = r.contact.phone or site.contact.whatsapp %}
+                  {%- set rmsg = ('Hello, I am contacting TERIn ' + r.name + '.') if r.contact.phone else ('Hello TERIn, please connect me with the ' + r.name + ' chairperson.') %}
+                  <div class="d-flex flex-wrap gap-2">
+                    {%- if r.contact.phone %}<a class="btn btn-sm btn-primary" href="{{ r.contact.phone | telHref }}">{% icon "telephone" %} Call<span class="visually-hidden"> {{ r.contact.name }}</span></a>{% endif %}
+                    <a class="btn btn-sm {{ 'btn-outline-royal' if r.contact.phone else 'btn-primary' }}" href="{{ rphone | waHref(rmsg) }}" target="_blank" rel="noopener">{% icon "whatsapp" %} {{ "WhatsApp" if r.contact.phone else "Ask the head office" }}<span class="visually-hidden"> about {{ r.name }}</span></a>
+                  </div>
+                </div>
+                {%- set rcamps = congregations.branches | where("region", r.id) %}
+                {%- if rcamps.length %}
+                <p class="small text-slate mt-3 mb-1">In this region:</p>
+                <p class="mb-0">
+                  {%- for b in rcamps %}<a class="t-tag me-1 mb-1 d-inline-flex align-items-center text-decoration-none" href="/congregations/#{{ b.id }}">{{ congregations.campName[b.id] }}</a>{% endfor %}
+                </p>
+                {%- endif %}
+              </div>
+            </div>
+          </div>
+          {%- endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{#- ================= CHANNELS ================= -#}
+<section class="t-section t-section--dawn t-dark" aria-labelledby="chan-title">
+  <div class="t-rays" aria-hidden="true"></div>
+  <div class="container position-relative">
+    <div class="t-section-head">
+      <p class="t-eyebrow">Stay connected</p>
+      <h2 id="chan-title" data-split>Follow TERIn</h2>
+      <p class="lead mb-0">Sermons, news and announcements, wherever you are.</p>
+    </div>
+    <div class="row g-3">
+      {%- set channels = [
+        { key: "youtube", icon: "youtube", name: "YouTube", text: "Sermons and teachings" },
+        { key: "facebook", icon: "facebook", name: "Facebook", text: "News and live services" },
+        { key: "whatsappChannel", icon: "whatsapp", name: "WhatsApp Channel", text: "Daily verses and announcements" },
+        { key: "instagram", icon: "instagram", name: "Instagram", text: "Photos from our congregations" }
+      ] %}
+      {%- for c in channels %}
+      <div class="col-sm-6 col-lg-3">
+        {%- if site.social[c.key] %}
+        <a class="t-channel" href="{{ site.social[c.key] }}" target="_blank" rel="noopener">{% icon c.icon %}<span><strong>{{ c.name }}</strong><small>{{ c.text }}</small></span></a>
+        {%- else %}
+        <div class="t-channel">{% icon c.icon %}<span><strong>{{ c.name }}</strong><small>Coming soon</small></span></div>
+        {%- endif %}
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+{#- ================= FAQ ================= -#}
+<section class="t-section" id="questions" aria-labelledby="cfaq-title">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <p class="t-eyebrow">Questions</p>
+        <h2 id="cfaq-title" data-split>Quick answers</h2>
+      </div>
+      <div class="col-lg-8">
+        <div class="accordion t-accordion" id="conFaq">
+          {%- for f in faq %}
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button{% if not loop.first %} collapsed{% endif %}" type="button" data-bs-toggle="collapse" data-bs-target="#cfaq{{ loop.index }}" aria-expanded="{{ 'true' if loop.first else 'false' }}" aria-controls="cfaq{{ loop.index }}">{{ f.q }}</button></h3>
+            <div id="cfaq{{ loop.index }}" class="accordion-collapse collapse{% if loop.first %} show{% endif %}" data-bs-parent="#conFaq"><div class="accordion-body">{{ f.a }}</div></div>
+          </div>
+          {%- endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

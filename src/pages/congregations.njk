@@ -1,0 +1,253 @@
+---js
+{
+  title: "Find a TERIn Revival Camp Near You",
+  description: "TERIn congregations gather in Revival Camps: Sunday service 9 AM to 1 PM, Friday fellowship 2 PM to 5 PM. Find a camp, get directions, plan your visit.",
+  hideFooterCta: true,
+  breadcrumb: [{ label: "Congregations" }],
+  hero: {
+    eyebrow: "Congregations",
+    title: "Find a Revival Camp near you",
+    photo: "chapel",
+    lead: "TERIn congregations gather in Revival Camps across Uganda, the DR Congo and South Sudan. Every camp meets on Sunday from 9:00 AM to 1:00 PM and on Friday for fellowship from 2:00 PM to 5:00 PM.",
+    verse: { text: "Not forsaking the assembling of ourselves together, as the manner of some is; but exhorting one another.", ref: "Hebrews 10:25" },
+    search: { label: "Town or district", placeholder: "Town or district, e.g. Lira" },
+  },
+  eleventyComputed: {
+    // Church structured data, only once the list is confirmed (never for sample data)
+    schema: (data) => {
+      const c = data.congregations;
+      if (!c || c.confirmed !== true || !Array.isArray(c.branches)) return [];
+      const base = data.site.url;
+      return c.branches.map((b) => ({
+        "@type": "Church",
+        "@id": `${base}/congregations/#${b.id}`,
+        name: b.hq ? b.name : `TERIn ${b.name} Revival Camp`,
+        parentOrganization: { "@id": `${base}/#organization` },
+        address: { "@type": "PostalAddress", streetAddress: b.place, addressLocality: b.district, addressCountry: "UG" },
+        geo: { "@type": "GeoCoordinates", latitude: b.lat, longitude: b.lng },
+        ...(b.leader.phone ? { telephone: b.leader.phone } : {}),
+        url: `${base}/congregations/#${b.id}`,
+      }));
+    },
+  },
+}
+---
+
+{#- ================= FINDER ================= -#}
+<section class="t-section" id="finder" aria-labelledby="finder-title" data-finder>
+  <div class="container">
+    <div class="t-section-head t-section-head--split">
+      <div>
+        <p class="t-eyebrow">Revival Camp finder</p>
+        <h2 id="finder-title" data-split>Gather with us this Sunday</h2>
+        <p class="lead mb-0">{{ congregations.regions | length }} regions: {% for r in congregations.regions %}{{ r.name | replace(" Region", "") }}{{ ", " if not loop.last }}{% endfor %}.{% if not congregations.confirmed %} <span class="t-tbc">sample camps</span>{% endif %}</p>
+      </div>
+    </div>
+
+    <div class="t-finder">
+      <div>
+        <div class="t-finder__tools" data-finder-tools hidden>
+          <div class="form-floating">
+            <input class="form-control" id="f-search" type="search" placeholder="Search" data-finder-search autocomplete="off" enterkeyhint="search">
+            <label for="f-search">Search by name, town or district</label>
+          </div>
+          <div class="form-floating">
+            <select class="form-select" id="f-region" data-finder-region>
+              <option value="">All regions</option>
+              {%- for r in congregations.regions %}<option value="{{ r.id }}">{{ r.name }}</option>{% endfor %}
+            </select>
+            <label for="f-region">Region</label>
+          </div>
+          <button class="btn btn-outline-royal t-finder__near t-near" type="button" data-finder-near>{% icon "crosshair" %} Find the nearest to me</button>
+        </div>
+        <p class="t-finder__status" role="status" data-finder-status></p>
+
+        <ul class="t-finder__list" data-branch-list data-lenis-prevent aria-label="Revival Camps">
+          {%- for b in congregations.branches %}
+          {%- set bname = congregations.campName[b.id] %}
+          {%- set bphone = b.leader.phone or site.contact.whatsapp %}
+          <li class="t-branch{% if b.hq %} t-branch--hq{% endif %}" id="{{ b.id }}" data-branch="{{ b.id }}" data-region="{{ b.region }}" data-lat="{{ b.lat }}" data-lng="{{ b.lng }}" data-search="{{ [bname, b.district, b.division, congregations.regionName[b.region], b.place] | join(' ') | lower }}">
+            <div class="t-branch__top">
+              <div>
+                <h3>{{ bname }}</h3>
+                <p class="t-branch__trail">{{ congregations.regionName[b.region] }} › {{ b.district }} › {{ b.division }}</p>
+              </div>
+              {%- if b.hq %}<span class="t-branch__hq">{% icon "star-fill" %} Head office</span>{% endif %}
+            </div>
+            <span class="t-branch__distance" data-distance hidden></span>
+            <ul class="t-branch__meta">
+              <li>{% icon "geo-alt" %}<span>{{ b.place }}</span></li>
+              {%- for m in b.meets %}
+              <li>{% icon "clock" %}<span><strong>{{ m.day }}</strong> · {{ m.label }}, {{ m.time }}</span></li>
+              {%- endfor %}
+              {%- if b.leader.name %}<li>{% icon "person" %}<span>{{ b.leader.name }}, {{ b.leader.role }}</span></li>{% endif %}
+            </ul>
+            <div class="t-branch__actions">
+              <a class="btn btn-primary" href="{{ b.lat | directionsHref(b.lng) }}" target="_blank" rel="noopener">{% icon "signpost-2" %} Directions<span class="visually-hidden"> to {{ bname }} (opens Google Maps)</span></a>
+              <a class="btn btn-outline-royal" href="{{ bphone | waHref(('Hello, I would like to visit TERIn.' if b.hq else 'Hello, I would like to visit the TERIn ' + bname + '.')) }}" target="_blank" rel="noopener">{% icon "whatsapp" %} WhatsApp<span class="visually-hidden"> about {{ bname }}</span></a>
+              <a class="btn btn-outline-royal" href="{{ (b.leader.phone or site.contact.phone) | telHref }}">{% icon "telephone" %} Call<span class="visually-hidden"> about {{ bname }}</span></a>
+              <button class="btn btn-link t-js-only" type="button" data-branch-show>{% icon "map" %} Show on map<span class="visually-hidden">: {{ bname }}</span></button>
+            </div>
+          </li>
+          {%- endfor %}
+        </ul>
+        <p class="t-finder__empty mt-3" data-finder-empty hidden>No Revival Camp matches that search yet. <a href="#start">Ask us to start a fellowship near you</a>.</p>
+      </div>
+
+      <div class="t-finder__map">
+        <div class="t-map" data-map>
+          <div class="t-map__canvas" data-map-canvas role="region" aria-label="Map of TERIn Revival Camps"></div>
+          <div class="t-map__poster" aria-hidden="true">
+            {% icon "map" %}
+            <p>The map shows every Revival Camp. It loads as you scroll here.</p>
+          </div>
+          <button class="btn btn-gold t-map__load" type="button" data-map-load hidden>{% icon "map" %} Show the map</button>
+          <span class="t-map__hint" aria-hidden="true">Tap the map to move it</span>
+          <script type="application/json" data-map-data>{{ congregations.mapData | safe }}</script>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{#- ================= PLAN YOUR VISIT ================= -#}
+<section class="t-section t-parchment" id="visit" aria-labelledby="visit-title">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <p class="t-eyebrow">Plan your visit</p>
+        <h2 id="visit-title" data-split>What to expect on your first Sunday</h2>
+        <p class="lead" data-animate="rise">You do not need to know anyone or bring anything. Come as you are; we will be glad to see you.</p>
+        <div class="d-flex flex-wrap gap-3 mt-4" data-animate="rise">
+          <a class="btn btn-primary" href="{{ site.contact.whatsapp | waHref('Hello, I would like to visit a TERIn Revival Camp this Sunday.') }}" target="_blank" rel="noopener">{% icon "whatsapp" %} Ask about visiting</a>
+          <a class="btn btn-outline-royal" href="/know-jesus/">Know Jesus</a>
+        </div>
+      </div>
+      <div class="col-lg-8">
+        <div class="row g-3">
+          {%- for v in congregations.visit %}
+          <div class="col-sm-6" data-animate="rise">
+            <div class="t-service">
+              <span class="t-feature__icon">{% icon v.icon %}</span>
+              <h3>{{ v.title }}</h3>
+              <p class="mb-0">{{ v.text }}</p>
+            </div>
+          </div>
+          {%- endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{#- ================= HOW WE ARE ORGANISED ================= -#}
+<section class="t-section t-section--dawn t-dark" aria-labelledby="org-title">
+  <div class="t-rays" aria-hidden="true"></div>
+  <div class="container position-relative">
+    <div class="t-section-head t-section-head--split">
+      <div>
+        <p class="t-eyebrow">How congregations are organised</p>
+        <h2 id="org-title" data-split>Every branch belongs to a region</h2>
+        <p class="lead mb-0">Branches gather into divisions, districts and regions, all united under the Central Assembly (Article 8). In every division, believers meet for prayer and worship in Revival Camps.</p>
+      </div>
+      <a class="btn btn-outline-light" href="/leadership/">Leadership &amp; structure {% icon "arrow-right", "t-icon-arrow" %}</a>
+    </div>
+    <ol class="t-hierarchy" data-animate="rise">
+      <li><strong>Region</strong><span>Follows a sub-region such as Acholi, Lango or West Nile, led by a chair elected from the regional delegates.</span></li>
+      <li><strong>District</strong><span>Matches a national district; its divisions meet as a District Assembly.</span></li>
+      <li><strong>Division</strong><span>Matches a sub-county. Its Revival Camps gather every Sunday and Friday.</span></li>
+      <li><strong>Branch</strong><span>A zone at parish or village level within a division, led by a chair chosen by its members.</span></li>
+    </ol>
+    <div class="t-structure" data-animate="rise">
+      <table class="t-structure__table">
+        <caption>TERIn's administrative units by country (Vision 2050 strategic plan)</caption>
+        <thead><tr><th scope="col">Country</th><th scope="col">Regions</th><th scope="col">Districts</th><th scope="col">Divisions</th></tr></thead>
+        <tbody>
+          {%- for c in congregations.structure %}
+          <tr><th scope="row">{{ c.country }}</th><td>{{ c.regions }}</td><td>{{ c.districts }}</td><td>{{ c.divisions }}</td></tr>
+          {%- endfor %}
+        </tbody>
+        <tfoot><tr><th scope="row">Total</th><td>{{ congregations.structure | sum("regions") }}</td><td>{{ congregations.structure | sum("districts") }}</td><td>{{ congregations.structure | sum("divisions") }}</td></tr></tfoot>
+      </table>
+    </div>
+  </div>
+</section>
+
+{#- ================= START A FELLOWSHIP ================= -#}
+<section class="t-section" id="start" aria-labelledby="start-title">
+  <div class="container">
+    <div class="row g-5 align-items-start">
+      <div class="col-lg-5">
+        <p class="t-eyebrow">No Revival Camp nearby?</p>
+        <h2 id="start-title" data-split>Ask us to start a fellowship</h2>
+        <p class="lead" data-animate="rise">Where two or three believers gather in His name, a fellowship can begin. Tell us where you are, and the revival team leaders in that region will contact you.</p>
+        <figure class="t-scripture mt-4" data-animate="rise">
+          <blockquote><p class="t-verse">For where two or three are gathered together in my name, there am I in the midst of them.</p></blockquote>
+          <figcaption class="t-ref">Matthew 18:20</figcaption>
+        </figure>
+      </div>
+      <div class="col-lg-7">
+        <div class="t-respond t-respond--outline" data-animate="rise">
+          <form class="t-form" {% set formName = "start-fellowship" %}{% include "partials/netlify-form-attrs.njk" %} data-draft="start-fellowship" aria-label="Ask for a fellowship">
+            <input type="hidden" name="form-name" value="start-fellowship">
+            {% include "partials/draft-note.njk" %}
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <div class="form-floating">
+                  <input class="form-control" id="s-name" name="name" placeholder="Your name" autocomplete="name" required>
+                  <label for="s-name">Your name<span class="t-req" aria-hidden="true">*</span></label>
+                  <div class="invalid-feedback">Please tell us your name.</div>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="form-floating">
+                  <input class="form-control" id="s-phone" name="phone" type="tel" placeholder="Phone" autocomplete="tel" required pattern="[0-9+ \(\)\-]{9,18}">
+                  <label for="s-phone">Phone or WhatsApp<span class="t-req" aria-hidden="true">*</span></label>
+                  <div class="invalid-feedback">Please enter a number we can reach you on.</div>
+                </div>
+              </div>
+              <div class="col-sm-7">
+                <div class="form-floating">
+                  <input class="form-control" id="s-place" name="place" placeholder="Village, town and district" autocomplete="address-level2" required>
+                  <label for="s-place">Village, town and district<span class="t-req" aria-hidden="true">*</span></label>
+                  <div class="invalid-feedback">Please tell us where you are.</div>
+                </div>
+              </div>
+              <div class="col-sm-5">
+                <div class="form-floating">
+                  <select class="form-select" id="s-count" name="believers">
+                    <option>Just me for now</option>
+                    <option>2 to 5 people</option>
+                    <option>6 to 15 people</option>
+                    <option>More than 15</option>
+                  </select>
+                  <label for="s-count">Believers who would join</label>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="form-floating">
+                  <textarea class="form-control" id="s-msg" name="message" placeholder="Tell us more" style="height: 120px" maxlength="800" data-charcount></textarea>
+                  <label for="s-msg">Tell us a little more (optional)</label>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="s-consent" name="consent" value="yes" required>
+                  <label class="form-check-label" for="s-consent">TERIn may contact me about starting a fellowship.</label>
+                  <div class="invalid-feedback">Please confirm so we can reach you.</div>
+                </div>
+              </div>
+              <div class="t-hp" aria-hidden="true"><label>Leave empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+              <div class="col-12"><button class="btn btn-primary btn-lg w-100" type="submit">Send request {% icon "arrow-right", "t-icon-arrow" %}</button></div>
+            </div>
+          </form>
+          <div class="t-form-success" data-success hidden>
+            <span class="t-form-success__icon">{% icon "check2" %}</span>
+            <h3>Thank you. We will be in touch</h3>
+            <p>The revival team leaders for your area will contact you soon. May the Lord bless the fellowship He is beginning.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,141 @@
+---
+title: Photos & Videos
+description: Photos and videos of TERIn worship, crusades, baptisms, conventions and outreach across our congregations.
+hideFooterCta: true
+breadcrumb:
+  - label: Gallery
+hero:
+  eyebrow: Gallery
+  title: Great things He has done
+  photo: crowd
+  lead: Moments from our crusades, conventions, baptisms and outreach, shared so you can rejoice with us and pray for the work.
+  verse:
+    text: The LORD hath done great things for us; whereof we are glad.
+    ref: Psalm 126:3
+---
+{%- set ratios = [1.33, 0.8, 1.5, 1, 1.25, 0.85, 1.6, 1.1, 0.9] %}
+{%- set tones = ["navy", "royal", "ocean"] %}
+
+<nav class="t-subnav" aria-label="On this page" data-scrollspy>
+  <div class="container">
+    <ol>
+      <li><a href="#albums">{% icon "images" %}Photo albums</a></li>
+      <li><a href="#videos">{% icon "play-circle" %}Videos</a></li>
+      <li><a href="#share-photos">{% icon "camera" %}Send your photos</a></li>
+    </ol>
+  </div>
+</nav>
+
+{#- ================= ALBUMS ================= -#}
+<section class="t-section" id="albums" aria-labelledby="albums-title" data-facets data-noun="album|albums" data-facets-url>
+  <div class="container">
+    <div class="t-section-head t-section-head--split">
+      <div>
+        <p class="t-eyebrow">Photo albums</p>
+        <h2 id="albums-title" data-split>Albums</h2>
+        <p class="lead mb-0">Tap an album to swipe through its photos. <span class="t-tbc">sample albums</span></p>
+      </div>
+      <div class="form-floating t-facets__search-sm" data-facets-tools hidden>
+        <select class="form-select" id="g-year" data-facet="year">
+          <option value="">All years</option>
+          {%- for y in gallery.albums | yearsOf("date") %}<option value="{{ y }}">{{ y }}</option>{% endfor %}
+        </select>
+        <label for="g-year">Year</label>
+      </div>
+    </div>
+    <div class="t-facets__pills mb-3" data-facets-tools data-facet-group="type" role="group" aria-label="Type of album" hidden>
+      <button class="t-pills__btn" type="button" data-value="" aria-pressed="true">All</button>
+      {%- for key, label in catalog.galleryTypes %}
+      <button class="t-pills__btn" type="button" data-value="{{ key }}" aria-pressed="false">{{ label }}</button>
+      {%- endfor %}
+    </div>
+    <p class="t-facets__status" role="status" data-facets-status></p>
+
+    <div class="t-masonry">
+      {%- for a in gallery.albums %}
+      {%- set cover = a.photos[0] %}
+      <article class="t-album" id="{{ a.id }}" data-item data-f-type="{{ a.type }}" data-f-year="{{ a.date | yearOf }}" data-sample aria-labelledby="{{ a.id }}-title">
+        <a class="t-album__cover" href="{% mediaHref cover, photos %}" data-gallery="{{ a.id }}" data-title="{{ a.title }}: {{ cover.caption }}">
+          {% media cover, photos, "(min-width: 992px) 33vw, (min-width: 576px) 50vw, 100vw", ratios[loop.index0 % 9] %}
+          <span class="t-album__count">{% icon "images" %} {{ a.photos.length }}</span>
+          <span class="t-album__zoom" aria-hidden="true">{% icon "arrows-fullscreen" %}</span>
+          <span class="visually-hidden">Open the album {{ a.title }}, {{ a.photos.length }} photos</span>
+        </a>
+        {%- for p in a.photos.slice(1) %}
+        <a href="{% mediaHref p, photos %}" data-gallery="{{ a.id }}" data-title="{{ a.title }}: {{ p.caption }}" hidden tabindex="-1" aria-hidden="true"></a>
+        {%- endfor %}
+        <div class="t-album__body">
+          <span class="t-tag">{{ catalog.galleryTypes[a.type] }}</span>
+          <h3 id="{{ a.id }}-title">{{ a.title }}</h3>
+          <p class="t-album__meta"><span>{% icon "calendar-event" %}{{ a.date | shortDate }}</span><span>{% icon "geo-alt" %}{{ a.place }}</span></p>
+          {%- if a.event or a.report %}
+          <p class="t-album__links">
+            {%- if a.event %}<a href="{{ a.event | toUrl("events") }}">The event<span class="visually-hidden">: {{ a.title }}</span></a>{% endif %}
+            {%- if a.report %}<a href="{{ a.report | toUrl('news') }}">Read the report<span class="visually-hidden">: {{ a.title }}</span></a>{% endif %}
+          </p>
+          {%- endif %}
+        </div>
+      </article>
+      {%- endfor %}
+    </div>
+    <div class="t-finder__empty mt-3" data-facets-empty hidden>
+      <p class="mb-2">No albums match that choice yet.</p>
+      <button class="btn btn-sm btn-outline-royal" type="button" data-facets-reset>Show all albums</button>
+    </div>
+  </div>
+</section>
+
+{#- ================= VIDEOS ================= -#}
+<section class="t-section t-parchment" id="videos" aria-labelledby="videos-title">
+  <div class="container">
+    <div class="t-section-head t-section-head--split">
+      <div>
+        <p class="t-eyebrow">Videos</p>
+        <h2 id="videos-title" data-split>Watch and share</h2>
+        <p class="lead mb-0">Videos load only when you tap play, to save your data. <span class="t-tbc">sample links</span></p>
+      </div>
+      <a class="btn btn-outline-royal" href="/sermons/">All sermons {% icon "arrow-right", "t-icon-arrow" %}</a>
+    </div>
+    <div class="row g-4">
+      {%- for v in gallery.videos %}
+      {%- set vid = v.youtube | youtubeId %}
+      <div class="col-sm-6 col-lg-3">
+        <article class="t-video-card" data-sample>
+          <div class="t-video t-video--sm">
+            <button class="t-video__btn{% if not vid %} t-video__btn--poster{% endif %}" type="button" data-video="{{ vid }}" data-title="{{ v.title }}">
+              {%- if vid %}<img src="https://i.ytimg.com/vi/{{ vid }}/hqdefault.jpg" width="480" height="360" alt="" loading="lazy" decoding="async">
+              {%- else %}{% set pTitle = v.title %}{% set pSeries = "Video" %}{% set pSpeaker = v.date | shortDate %}{% set pTone = tones[loop.index0 % 3] %}{% include "partials/poster.njk" %}{% endif %}
+              <span class="t-video__play t-video__play--sm" aria-hidden="true">{% icon "play-fill" %}</span>
+              <span class="visually-hidden">Play: {{ v.title }}</span>
+            </button>
+            <span class="t-sermon__dur">{{ v.duration }}</span>
+          </div>
+          <h3>{{ v.title }}</h3>
+          <p>{{ v.date | shortDate }}</p>
+        </article>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+{#- ================= SEND YOUR PHOTOS ================= -#}
+<section class="t-section" id="share-photos" aria-labelledby="sp-title">
+  <div class="container">
+    <div class="t-cta-band t-dark" data-animate="scale">
+      <div class="t-rays" aria-hidden="true"></div>
+      {% set cls = "t-cta-band__waves t-waves--pulse" %}{% include "svg/waves.njk" %}
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-7">
+          <p class="t-eyebrow">Send your photos</p>
+          <h2 id="sp-title">Were you there? Share what you saw</h2>
+          <p class="lead mb-0">Send your best photos from a TERIn gathering. Please only send photos of people who are happy to be shown, and for children, only with a parent's written consent.</p>
+        </div>
+        <div class="col-lg-5 d-flex flex-wrap gap-3 justify-content-lg-end">
+          <a class="btn btn-gold btn-lg t-wave" href="{{ site.contact.whatsapp | waHref('Hello TERIn, I would like to share photos from ') }}" target="_blank" rel="noopener">{% icon "whatsapp" %} Send on WhatsApp</a>
+          <a class="btn btn-outline-light btn-lg" href="mailto:{{ site.contact.email }}?subject=Photos%20for%20the%20TERIn%20gallery">{% icon "envelope" %} Email</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

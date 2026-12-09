@@ -1,0 +1,11 @@
+{#- One shared toast for short confirmations (copy, drafts). Triggered by modules/toast.js -#}
+<div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3 t-toast-wrap"{{ chromeLang | safe }}>
+  <div class="toast t-toast" id="siteToast" role="status" aria-live="polite" aria-atomic="true">
+    <div class="toast-body">
+      <span class="t-toast__icon t-toast__icon--check">{% icon "check-circle-fill" %}</span>
+      <span class="t-toast__icon t-toast__icon--info">{% icon "info-circle-fill" %}</span>
+      <span data-toast-text>Done</span>
+      <button type="button" class="btn-close btn-close-white ms-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+    </div>
+  </div>
+</div>

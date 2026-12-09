@@ -1,0 +1,237 @@
+// =========================================================
+// Cards: base, value, bento, person, event, sermon, gallery tile
+// =========================================================
+
+.t-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 1px solid var(--t-rule);
+  border-radius: $radius-lg;
+  background: var(--t-surface);
+  overflow: hidden;
+  transition: transform 0.5s $ease-out, box-shadow 0.5s $ease-out, border-color $dur ease;
+
+  &__media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; }
+  &__media > img,
+  &__media > picture img,
+  &__media > .t-ph { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s $ease-out; }
+  &__body { display: flex; flex-direction: column; gap: 0.5rem; flex: 1; padding: 1.5rem; }
+  &__title { margin: 0; font-size: 1.25rem; }
+  &__title a { color: inherit; text-decoration: none; }
+  &__title a::after { content: ""; position: absolute; inset: 0; } // whole card clickable
+  &__meta { display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; font-size: 0.8125rem; color: var(--t-fg-muted); .t-icon { color: var(--t-accent); margin-right: 0.3rem; } }
+  &__text { margin: 0; color: var(--t-fg-muted); font-size: 0.9875rem; }
+  &__foot { margin-top: auto; padding-top: 0.75rem; }
+
+  &.is-link:hover,
+  &:has(.t-card__title a:hover) {
+    transform: translateY(-6px);
+    box-shadow: $shadow-lg;
+    border-color: transparent;
+    .t-card__media > img,
+    .t-card__media > picture img,
+    .t-card__media > .t-ph { transform: scale(1.05); }
+  }
+  a:focus-visible { outline-offset: -3px; }
+}
+
+.t-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 50rem;
+  background: rgba($terin-royal, 0.08);
+  color: $terin-royal;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  .t-dark & { background: rgba($terin-gold, 0.14); color: $terin-gold; }
+  &--gold { background: $terin-gold; color: $terin-navy; }
+}
+
+// ---------- Value card (core values) ----------
+.t-value {
+  position: relative;
+  height: 100%;
+  padding: 2rem 1.75rem;
+  border-radius: $radius-lg;
+  background: $white;
+  border: 1px solid $terin-parchment-2;
+  overflow: hidden;
+  transition: transform 0.5s $ease-out, box-shadow 0.5s $ease-out;
+
+  &__num {
+    position: absolute;
+    top: 0.75rem;
+    right: 1.25rem;
+    font-family: var(--t-font-display);
+    font-size: 4.5rem;
+    font-weight: 600;
+    line-height: 1;
+    color: rgba($terin-royal, 0.07);
+    &::before { content: attr(data-num); }
+  }
+  &__icon {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 1.5rem;
+    border-radius: 18px;
+    background: $terin-navy;
+    color: $terin-gold;
+    font-size: 1.4rem;
+    transition: transform 0.6s $ease-out;
+  }
+  h3 { font-size: 1.375rem; margin-bottom: 0.6rem; }
+  p { color: $terin-slate; margin-bottom: 1.25rem; }
+  &__verse { font-family: var(--t-font-display); font-style: italic; color: $terin-brass; font-size: 0.9875rem; }
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: $shadow-lg;
+    .t-value__icon { transform: rotate(-8deg) scale(1.06); }
+  }
+}
+
+// ---------- Bento grid ----------
+.t-bento {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, 1fr);
+  grid-auto-rows: minmax(150px, auto);
+
+  @include media-breakpoint-up(lg) {
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 190px;
+  }
+
+  &__tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1.25rem;
+    border-radius: $radius-lg;
+    overflow: hidden;
+    color: $white;
+    text-decoration: none;
+    isolation: isolate;
+    min-height: 150px;
+
+    > .t-ph, > picture, > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform 0.9s $ease-out; }
+    > .t-ph { place-items: start end; padding: 1.25rem; > .t-icon { font-size: 1.75rem; } }
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(180deg, rgba($terin-navy, 0) 30%, rgba($terin-navy, 0.85) 100%);
+    }
+    h3 { margin: 0; font-size: 1.125rem; color: $white; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+    p { margin: 0.3rem 0 0; font-size: 0.875rem; color: rgba(255, 255, 255, 0.82); }
+    .t-icon-arrow { transition: transform $dur $ease-out; }
+    &:hover { color: $white; > .t-ph, > picture, > img { transform: scale(1.06); } .t-icon-arrow { transform: translateX(4px); } }
+
+    @include media-breakpoint-up(lg) {
+      &--lg { grid-column: span 2; grid-row: span 2; h3 { font-size: 1.6rem; font-family: var(--t-font-display); } }
+      &--wide { grid-column: span 2; }
+    }
+  }
+}
+
+// ---------- Person card (no titles — name + role) ----------
+.t-person {
+  text-align: center;
+  &__photo {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    margin-bottom: 1.1rem;
+    border-radius: $radius-lg;
+    overflow: hidden;
+    > img, > .t-ph { width: 100%; height: 100%; object-fit: cover; }
+  }
+  &__name { margin: 0; font-size: 1.125rem; }
+  &__role { margin: 0.2rem 0 0; font-size: 0.875rem; font-weight: 600; color: var(--t-eyebrow); }
+}
+
+// ---------- Event card with date block ----------
+.t-event {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.25rem;
+  align-items: start;
+  padding: 1.25rem;
+  border: 1px solid var(--t-rule);
+  border-radius: $radius-lg;
+  background: var(--t-surface);
+  position: relative;
+  transition: transform 0.5s $ease-out, box-shadow 0.5s $ease-out;
+  &:hover { transform: translateY(-4px); box-shadow: $shadow; }
+
+  &__date {
+    display: grid;
+    place-items: center;
+    width: 76px;
+    padding: 0.7rem 0.4rem;
+    border-radius: $radius;
+    background: $terin-navy;
+    color: $white;
+    text-align: center;
+    line-height: 1;
+    .d { display: block; font-family: var(--t-font-display); font-size: 2rem; font-weight: 600; }
+    .m { display: block; margin-top: 0.3rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: $terin-gold; }
+    // Only the month is known: "Feb / 2027"
+    &--month .d { font-size: 1.5rem; }
+    &--month .m { letter-spacing: 0.08em; }
+  }
+  &__title { margin: 0 0 0.35rem; font-size: 1.125rem; a { color: inherit; text-decoration: none; &::after { content: ""; position: absolute; inset: 0; } } }
+  &__meta { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin: 0; font-size: 0.875rem; color: var(--t-fg-muted); .t-icon { color: var(--t-accent); margin-right: 0.3rem; } }
+  &__cal { position: relative; z-index: 1; margin-top: 0.75rem; }
+}
+
+// ---------- Sermon card ----------
+.t-sermon {
+  .t-card__media { aspect-ratio: 16 / 9; }
+  .t-play { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 56px; height: 56px; font-size: 1.25rem; box-shadow: 0 0 0 8px rgba($terin-gold, 0.25); }
+  &__dur {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 6px;
+    background: rgba(0, 0, 0, 0.65);
+    color: $white;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+  &__ref { font-family: var(--t-font-display); font-style: italic; color: var(--t-eyebrow); font-size: 0.9375rem; }
+}
+
+// ---------- Gallery tile ----------
+.t-tile {
+  position: relative;
+  display: block;
+  border-radius: $radius;
+  overflow: hidden;
+  aspect-ratio: 1;
+  > img, > .t-ph { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s $ease-out; }
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba($terin-navy, 0.45);
+    opacity: 0;
+    transition: opacity $dur ease;
+  }
+  &__zoom { position: absolute; inset: 0; display: grid; place-items: center; color: $white; font-size: 1.5rem; opacity: 0; z-index: 1; transform: scale(0.8); transition: opacity $dur ease, transform $dur $ease-out; }
+  &:hover {
+    > img, > .t-ph { transform: scale(1.08); }
+    &::after { opacity: 1; }
+    .t-tile__zoom { opacity: 1; transform: none; }
+  }
+}

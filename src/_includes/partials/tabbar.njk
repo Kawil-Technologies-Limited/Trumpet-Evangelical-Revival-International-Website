@@ -1,0 +1,17 @@
+{#- Phone and tablet tab bar: the five things visitors do most, one thumb-tap away (hidden on desktop) -#}
+{%- set tabs = [
+  { url: "/", icon: "house", on: "house-fill", label: "Home" },
+  { url: "/congregations/", icon: "geo-alt", on: "geo-alt-fill", label: "Camps", long: "Revival Camps" },
+  { url: "/events/", icon: "calendar-event", on: "calendar-event-fill", label: "Events" },
+  { url: "/prayer/", icon: "heart", on: "heart-fill", label: "Pray", long: "Prayer request" },
+  { url: "/give/", icon: "gift", on: "gift-fill", label: "Give" }
+] %}
+<nav class="t-tabbar" aria-label="Quick links" data-tabbar{{ chromeLang | safe }}>
+  <ul>
+    {%- for t in tabs %}
+    {%- set isOn = (page.url == t.url) or (t.url != "/" and (page.url | startsWith(t.url))) %}
+    {%- set tIcon = t.on if isOn else t.icon %}
+    <li><a href="{{ t.url }}"{% if isOn %} aria-current="page"{% endif %}>{% icon tIcon %}{% if t.long %}<span aria-hidden="true">{{ t.label }}</span><span class="visually-hidden">{{ t.long }}</span>{% else %}<span>{{ t.label }}</span>{% endif %}</a></li>
+    {%- endfor %}
+  </ul>
+</nav>

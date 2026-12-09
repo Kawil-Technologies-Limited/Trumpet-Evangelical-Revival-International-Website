@@ -1,0 +1,296 @@
+---
+layout: layouts/base.njk
+---
+{%- set type = catalog.eventTypes[category] %}
+{%- set dept = ministries.pages | findBy("slug", department) %}
+{%- set slug = page.fileSlug %}
+{%- set shareUrl = site.url + page.url %}
+{%- set shareTitle = title + " · TERIn" %}
+{%- set calData = { title: title, start: start, end: end, venue: venue, summary: summary, tbc: tbc } %}
+{%- set when = start | evRange(end, tbc) %}
+{%- set whenTime = start | evTimeRange(end, tbc) %}
+{%- set calSlug = slug %}
+{%- set albumData = gallery.albums | findBy("id", album) %}
+{%- set hasProg = true if (programme and programme.length) else false %}
+{%- set hasSpk = true if (speakers and speakers.length) else false %}
+
+{%- set heroExtra %}
+<ul class="t-hero-meta">
+  <li>{% icon "calendar-event" %}<span>{{ when }}</span></li>
+  <li>{% icon "clock" %}<span>{{ whenTime }}</span></li>
+  <li>{% icon "geo-alt" %}<span>{{ venue.name }}</span></li>
+  {%- if dept %}<li>{% icon "people" %}<span>{{ dept.name }} department</span></li>{% endif %}
+  {%- if sample %}<li><span class="t-tbc">sample event</span></li>{% endif %}
+</ul>
+{%- if not isPast %}
+{%- if tbc %}
+<p class="t-countdown__note">{% icon "info-circle" %} {{ "The exact date will be announced here. Register now and we will let you know." if tbc == "date" else "Times will be announced here." }}</p>
+{%- else %}
+<div class="t-countdown" data-countdown data-start="{{ start | isoOffset }}" data-end="{{ (end or start) | isoOffset }}">
+  <div class="t-countdown__units" data-cd-upcoming role="timer" aria-label="Time until the event starts">
+    <span><b data-cd="d">–</b><small>days</small></span>
+    <span><b data-cd="h">–</b><small>hours</small></span>
+    <span><b data-cd="m">–</b><small>min</small></span>
+    <span><b data-cd="s">–</b><small>sec</small></span>
+  </div>
+  <p class="t-countdown__state" data-cd-live hidden><span class="t-live-dot" aria-hidden="true"></span>Happening now</p>
+  <p class="t-countdown__state" data-cd-ended hidden>This event has ended</p>
+</div>
+{%- endif %}
+<div class="t-hero-actions">
+  {%- if register %}<a class="btn btn-gold btn-lg t-wave" href="#register">Register {% icon "arrow-right", "t-icon-arrow" %}</a>{% endif %}
+  {% include "partials/add-to-calendar.njk" %}
+</div>
+{%- else %}
+<p class="t-ended-badge">{% icon "check2-circle" %} This event took place. Thank you to all who came.</p>
+<div class="t-hero-actions">
+  {%- if albumData %}<a class="btn btn-gold" href="/gallery/#{{ albumData.id }}">{% icon "images" %} See the photos</a>{% endif %}
+  {%- if report %}<a class="btn btn-outline-light" href="{{ report | toUrl('news') }}">{% icon "newspaper" %} Read the report</a>{% endif %}
+</div>
+{%- endif %}
+{%- endset %}
+{% include "partials/page-hero.njk" %}
+
+{#- ================= ABOUT + AT A GLANCE ================= -#}
+<section class="t-section" aria-labelledby="about-ev-title">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-7">
+        <p class="t-eyebrow">About the event</p>
+        <h2 id="about-ev-title" class="mb-4">{{ "What happened" if isPast else "What to expect" }}</h2>
+        <div class="t-prose">{{ content | safe }}</div>
+        <div class="mt-4">{% include "partials/share.njk" %}</div>
+      </div>
+      <div class="col-lg-5">
+        <aside class="t-glance t-sticky-side" aria-label="At a glance">
+          <h2 class="h5">At a glance</h2>
+          <dl>
+            <div><dt>{% icon "calendar-event" %}Date</dt><dd>{{ when }}{% if tbc == "date" %}<span>Exact date to be announced</span>{% endif %}</dd></div>
+            <div><dt>{% icon "clock" %}Time</dt><dd>{{ whenTime }}</dd></div>
+            <div><dt>{% icon "geo-alt" %}Venue</dt><dd>{{ venue.name }}{% set vr = venue | venueRest %}{% if vr %}<span>{{ vr }}</span>{% endif %}</dd></div>
+            <div><dt>{% icon type.icon %}Type</dt><dd>{{ type.label }}{% if dept %} · {{ dept.name }}{% endif %}</dd></div>
+            <div><dt>{% icon "ticket-perforated" %}Entry</dt><dd>Free. Everyone is welcome</dd></div>
+          </dl>
+          <a class="btn btn-outline-royal w-100" href="{{ site.contact.whatsapp | waHref('Hello, I have a question about ' + title + '.') }}" target="_blank" rel="noopener">{% icon "whatsapp" %} Ask a question</a>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+{#- ================= PROGRAMME ================= -#}
+{%- if hasProg %}
+<section class="t-section t-parchment" id="programme" aria-labelledby="prog-ev-title">
+  <div class="container">
+    <div class="t-section-head">
+      <p class="t-eyebrow">Programme</p>
+      <h2 id="prog-ev-title" data-split>Order of the {{ "days" if programme.length > 1 else "day" }}</h2>
+      {%- if sample %}<p class="lead mb-0">Times may change. <span class="t-tbc">sample programme</span></p>{% endif %}
+    </div>
+    {%- if programme.length > 1 %}
+    <ul class="nav t-pills t-pills--scroll mb-4" role="tablist" aria-label="Programme by day">
+      {%- for d in programme %}
+      <li role="presentation"><button class="t-pills__btn{% if loop.first %} active{% endif %}" id="day-{{ loop.index }}-tab" data-bs-toggle="pill" data-bs-target="#day-{{ loop.index }}" type="button" role="tab" aria-controls="day-{{ loop.index }}" aria-selected="{{ 'true' if loop.first else 'false' }}"{% if not loop.first %} tabindex="-1"{% endif %}>{{ d.day }}</button></li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+    <div class="tab-content">
+      {%- for d in programme %}
+      <div class="tab-pane fade{% if loop.first %} show active{% endif %}" id="day-{{ loop.index }}"{% if programme.length > 1 %} role="tabpanel" aria-labelledby="day-{{ loop.index }}-tab" tabindex="0"{% endif %}>
+        <ol class="t-run">
+          {%- for i in d.items %}
+          <li><span class="t-run__time">{{ i.time }}</span><span class="t-run__body"><strong>{{ i.title }}</strong>{% if i.who %}<span>{{ i.who }}</span>{% endif %}</span></li>
+          {%- endfor %}
+        </ol>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+{#- ================= SPEAKERS ================= -#}
+{%- if hasSpk %}
+<section class="t-section{{ '' if hasProg else ' t-parchment' }}" aria-labelledby="spk-title">
+  <div class="container">
+    <div class="t-section-head">
+      <p class="t-eyebrow">Speakers</p>
+      <h2 id="spk-title" data-split>Who will minister</h2>
+      {%- if sample %}<p class="lead mb-0"><span class="t-tbc">sample names</span></p>{% endif %}
+    </div>
+    <ul class="t-roster t-roster--4">
+      {%- for sp in speakers %}
+      <li>
+        <span class="t-roster__avatar" aria-hidden="true">{{ sp.name | first }}</span>
+        <span><strong>{{ sp.name }}</strong><span class="t-roster__role">{{ sp.role }}</span></span>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+{%- endif %}
+
+{#- ================= VENUE ================= -#}
+<section class="t-section{{ ' t-parchment' if hasProg == hasSpk else '' }}" id="venue" aria-labelledby="venue-title">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-5">
+        <p class="t-eyebrow">Venue</p>
+        <h2 id="venue-title" data-split>{{ venue.name }}</h2>
+        {%- set vrest = venue | venueRest %}
+        {%- if vrest %}<p class="lead">{{ vrest }}</p>{% endif %}
+        {%- if venue.travel %}<p>{{ venue.travel }}</p>{% endif %}
+        <div class="d-flex flex-wrap gap-2 mt-3">
+          {%- if venue.everywhere %}
+          <a class="btn btn-primary" href="/congregations/">{% icon "geo" %} Find a Revival Camp</a>
+          {%- elif venue.lat %}
+          <a class="btn btn-primary" href="{{ venue.lat | directionsHref(venue.lng) }}" target="_blank" rel="noopener">{% icon "signpost-2" %} Get directions<span class="visually-hidden"> (opens Google Maps)</span></a>
+          {%- else %}
+          <a class="btn btn-primary" href="{{ (venue.address or venue.name) | mapsSearchHref }}" target="_blank" rel="noopener">{% icon "map" %} Find it on Google Maps<span class="visually-hidden"> (opens Google Maps)</span></a>
+          <a class="btn btn-outline-royal" href="{{ site.contact.whatsapp | waHref('Hello TERIn, how do I get to ' + title + ' at ' + venue.name + '?') }}" target="_blank" rel="noopener">{% icon "whatsapp" %} Ask the way</a>
+          {%- endif %}
+        </div>
+      </div>
+      <div class="col-lg-7">
+        {%- if venue.everywhere %}
+        <div class="t-testimony-ph">{% icon "geo-alt" %}<div><h3>In every Revival Camp</h3><p>This gathering happens in each TERIn Revival Camp. Use the Revival Camp finder to see the one nearest to you.</p></div></div>
+        {%- elif not venue.lat %}
+        <div class="t-testimony-ph">{% icon "geo-alt" %}<div><h3>{{ venue.address or venue.name }}</h3><p>The exact meeting ground will be shared here and with everyone who registers. For directions now, message us on WhatsApp.</p></div></div>
+        {%- else %}
+        <div class="t-map t-map--short" data-map>
+          <div class="t-map__canvas" data-map-canvas role="region" aria-label="Map of {{ venue.name }}"></div>
+          <div class="t-map__poster" aria-hidden="true">{% icon "geo-alt" %}<p>{{ venue.name }}</p></div>
+          <button class="btn btn-gold t-map__load" type="button" data-map-load hidden>{% icon "map" %} Show the map</button>
+          <span class="t-map__hint" aria-hidden="true">Tap the map to move it</span>
+          <script type="application/json" data-map-data>{{ venue | venuePin(title) | safe }}</script>
+        </div>
+        {%- endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{#- ================= REGISTER / FROM THIS EVENT ================= -#}
+{%- if not isPast %}
+<section class="t-section t-section--dawn t-dark" id="register" aria-labelledby="reg-ev-title">
+  <div class="t-rays" aria-hidden="true"></div>
+  <div class="container position-relative">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-5">
+        <p class="t-eyebrow">{{ "Register" if register else "Taking part" }}</p>
+        <h2 id="reg-ev-title" data-split>{{ "Let us know you are coming" if register else "How to take part" }}</h2>
+        {%- if register %}
+        <p class="lead" data-animate="rise">Registering helps us plan seating, meals and transport. It only takes a minute.</p>
+        {%- else %}
+        <p class="lead" data-animate="rise">{{ registerNote or "No registration is needed. Simply come, and bring someone with you." }}</p>
+        {%- endif %}
+        <div class="d-flex flex-wrap gap-2 mt-4" data-animate="rise">
+          <a class="btn btn-outline-light" href="https://wa.me/?text={{ ('Join me at ' + title + ' (' + when + '): ' + shareUrl) | urlencode }}" target="_blank" rel="noopener">{% icon "whatsapp" %} Invite a friend</a>
+        </div>
+      </div>
+      {%- if register %}
+      <div class="col-lg-7">
+        <div class="t-respond" data-animate="rise">
+          <form class="t-form" {% set formName = "event-registration" %}{% include "partials/netlify-form-attrs.njk" %} data-draft="event-{{ slug }}" aria-label="Register for {{ title }}">
+            <input type="hidden" name="form-name" value="event-registration">
+            <input type="hidden" name="event" value="{{ title }} ({{ when }})">
+            {% include "partials/draft-note.njk" %}
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <div class="form-floating">
+                  <input class="form-control" id="r-name" name="name" placeholder="Your name" autocomplete="name" required>
+                  <label for="r-name">Your name<span class="t-req" aria-hidden="true">*</span></label>
+                  <div class="invalid-feedback">Please tell us your name.</div>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="form-floating">
+                  <input class="form-control" id="r-phone" name="phone" type="tel" placeholder="Phone" autocomplete="tel" required pattern="[0-9+ \(\)\-]{9,18}">
+                  <label for="r-phone">Phone or WhatsApp<span class="t-req" aria-hidden="true">*</span></label>
+                  <div class="invalid-feedback">Please enter a number we can reach you on.</div>
+                </div>
+              </div>
+              <div class="col-sm-7">
+                <div class="form-floating">
+                  <input class="form-control" id="r-cong" name="congregation" placeholder="Congregation or area">
+                  <label for="r-cong">Congregation or area</label>
+                </div>
+              </div>
+              <div class="col-sm-5">
+                <div class="form-floating">
+                  <select class="form-select" id="r-count" name="people">
+                    {%- for n in ["Just me", "2 people", "3 people", "4 people", "5 or more"] %}<option>{{ n }}</option>{% endfor %}
+                  </select>
+                  <label for="r-count">How many are coming?</label>
+                </div>
+              </div>
+              <div class="col-12">
+                <fieldset class="t-chips">
+                  <legend>I would also like (optional)</legend>
+                  {%- set opts = ["To be baptised", "Help with transport", "Accommodation", "To volunteer"] if category in ["crusade", "convention"] else ["Help with transport", "To volunteer"] %}
+                  {%- for o in opts %}
+                  <input type="checkbox" id="r-opt-{{ loop.index }}" name="requests" value="{{ o }}"><label for="r-opt-{{ loop.index }}">{% icon "check2" %}{{ o }}</label>
+                  {%- endfor %}
+                </fieldset>
+              </div>
+              <div class="col-12">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="r-consent" name="consent" value="yes" required>
+                  <label class="form-check-label" for="r-consent">TERIn may contact me about this event.</label>
+                  <div class="invalid-feedback">Please confirm so we can reach you.</div>
+                </div>
+              </div>
+              <div class="t-hp" aria-hidden="true"><label>Leave empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+              <div class="col-12"><button class="btn btn-primary btn-lg w-100" type="submit">Register {% icon "arrow-right", "t-icon-arrow" %}</button></div>
+            </div>
+          </form>
+          <div class="t-form-success" data-success hidden>
+            <span class="t-form-success__icon">{% icon "check2" %}</span>
+            <h3>You are registered</h3>
+            <p>Thank you. We look forward to seeing you. Add the dates to your calendar so you do not miss it.</p>
+            {% include "partials/add-to-calendar.njk" %}
+          </div>
+        </div>
+      </div>
+      {%- endif %}
+    </div>
+  </div>
+</section>
+{%- elif albumData or report %}
+<section class="t-section t-section--dawn t-dark" aria-labelledby="from-ev-title">
+  <div class="t-rays" aria-hidden="true"></div>
+  <div class="container position-relative">
+    <div class="t-section-head">
+      <p class="t-eyebrow">From this event</p>
+      <h2 id="from-ev-title" data-split>Photos and the full report</h2>
+    </div>
+    <div class="row g-3">
+      {%- if albumData %}
+      <div class="col-md-6"><a class="t-channel" href="/gallery/#{{ albumData.id }}">{% icon "images" %}<span><strong>{{ albumData.photos.length }} photos</strong><small>{{ albumData.title }}</small></span></a></div>
+      {%- endif %}
+      {%- if report %}
+      <div class="col-md-6"><a class="t-channel" href="{{ report | toUrl('news') }}">{% icon "newspaper" %}<span><strong>Read the report</strong><small>From the News page</small></span></a></div>
+      {%- endif %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+{#- ================= MORE EVENTS ================= -#}
+{%- set more = collections.upcomingEvents | without(page.url) | limit(3) %}
+{%- if more.length %}
+<section class="t-section" aria-labelledby="more-ev-title">
+  <div class="container">
+    <div class="t-section-head t-section-head--split">
+      <div>
+        <p class="t-eyebrow">Coming up</p>
+        <h2 id="more-ev-title" data-split>More events</h2>
+      </div>
+      <a class="btn btn-outline-royal" href="/events/">All events {% icon "arrow-right", "t-icon-arrow" %}</a>
+    </div>
+    <div class="t-agenda">
+      {%- for ev in more %}{% include "partials/event-row.njk" %}{% endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}

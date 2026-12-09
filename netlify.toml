@@ -1,0 +1,195 @@
+# TERIn website — Netlify configuration
+# Production: https://www.terin.org.ug (apex terin.org.ug redirects to www via Netlify domain settings)
+# DNS is on Cloudflare: keep the records pointing to Netlify as "DNS only" (grey cloud).
+
+# Netlify Free plan: every production deploy uses 15 of the 300 monthly credits, and the site is paused if
+# credits run out. Deploy Previews are free. See LAUNCH.md, "Keeping within the free plan".
+[build]
+  command = "npm run build:prod"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  SITE_URL = "https://www.terin.org.ug"
+
+# Previews and branch deploys are built as staging: noindex + robots Disallow.
+[context.deploy-preview]
+  command = "npm run build"
+
+[context.branch-deploy]
+  command = "npm run build"
+
+# ---------- Headers ----------
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+    # geolocation=(self) keeps "Use my location" working on the Congregations map
+    Permissions-Policy = "camera=(), microphone=(), payment=(), usb=(), browsing-topics=(), geolocation=(self)"
+    # Add "; includeSubDomains" only once every *.terin.org.ug address (e.g. webmail) works over HTTPS
+    Strict-Transport-Security = "max-age=31536000"
+    Cross-Origin-Opener-Policy = "same-origin-allow-popups"
+
+# Fingerprinted bundles and processed images never change: cache for a year.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+    Access-Control-Allow-Origin = "*"
+
+[[headers]]
+  for = "/pagefind/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+
+# Prayer-time calendar files (Add to calendar)
+[[headers]]
+  for = "/calendar/*"
+  [headers.values]
+    Content-Type = "text/calendar; charset=utf-8"
+    Cache-Control = "public, max-age=3600"
+
+# Service worker: always check for a new version
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+    Service-Worker-Allowed = "/"
+
+[[headers]]
+  for = "/feed.xml"
+  [headers.values]
+    Content-Type = "application/atom+xml; charset=utf-8"
+    Cache-Control = "public, max-age=3600"
+
+# Content admin: never in search results; always fetch the latest settings
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/uploads/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/devotionals/feed.xml"
+  [headers.values]
+    Content-Type = "application/rss+xml; charset=utf-8"
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/podcast.xml"
+  [headers.values]
+    Content-Type = "application/rss+xml; charset=utf-8"
+    Cache-Control = "public, max-age=3600"
+    Access-Control-Allow-Origin = "*"
+
+[[headers]]
+  for = "/.well-known/security.txt"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
+
+[[headers]]
+  for = "/media/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+# ---------- Redirects ----------
+# One canonical address: terin.org.ug → www.terin.org.ug (also set www as the primary domain in Netlify)
+[[redirects]]
+  from = "https://terin.org.ug/*"
+  to = "https://www.terin.org.ug/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://terin.org.ug/*"
+  to = "https://www.terin.org.ug/:splat"
+  status = 301
+  force = true
+
+# Short, easy-to-say addresses for posters, bulletins and radio (e.g. terin.org.ug/give)
+[[redirects]]
+  from = "/donate"
+  to = "/give/"
+  status = 301
+[[redirects]]
+  from = "/give-online"
+  to = "/give/"
+  status = 301
+[[redirects]]
+  from = "/pray"
+  to = "/prayer/"
+  status = 301
+[[redirects]]
+  from = "/prayer-request"
+  to = "/prayer/"
+  status = 301
+[[redirects]]
+  from = "/visit"
+  to = "/congregations/"
+  status = 301
+[[redirects]]
+  from = "/churches"
+  to = "/congregations/"
+  status = 301
+[[redirects]]
+  from = "/watch"
+  to = "/sermons/"
+  status = 301
+[[redirects]]
+  from = "/listen"
+  to = "/sermons/"
+  status = 301
+[[redirects]]
+  from = "/devotional"
+  to = "/devotionals/"
+  status = 301
+[[redirects]]
+  from = "/blog"
+  to = "/news/"
+  status = 301
+[[redirects]]
+  from = "/photos"
+  to = "/gallery/"
+  status = 301
+[[redirects]]
+  from = "/crusades"
+  to = "/events/?type=crusade"
+  status = 301
+[[redirects]]
+  from = "/join"
+  to = "/get-involved/"
+  status = 301
+[[redirects]]
+  from = "/volunteer"
+  to = "/get-involved/#volunteer"
+  status = 301
+[[redirects]]
+  from = "/about-us"
+  to = "/about/"
+  status = 301
+[[redirects]]
+  from = "/contact-us"
+  to = "/contact/"
+  status = 301
+[[redirects]]
+  from = "/rss"
+  to = "/feed.xml"
+  status = 301

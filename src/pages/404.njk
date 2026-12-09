@@ -1,0 +1,51 @@
+---
+title: Page Not Found
+description: The page you were looking for could not be found. Search the site or go to Home, Know Jesus or Find a Congregation.
+permalink: /404.html
+noindex: true
+sitemap: false
+hideFooterCta: true
+hero:
+  eyebrow: Error 404 · page not found
+  title: You are not forgotten
+  lead: The page you were looking for is not here. It may have moved, or the link may have been typed wrongly. But no one is ever lost to God.
+  verse:
+    text: For the Son of man is come to seek and to save that which was lost.
+    ref: Luke 19:10
+---
+<section class="t-section" aria-labelledby="nf-title">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-5">
+        <p class="t-eyebrow">Find your way</p>
+        <h2 id="nf-title">Search the site</h2>
+        <p class="lead">Type a few words, such as "crusade", "baptism" or a town name.</p>
+        <form class="t-hero-search t-hero-search--light" role="search" data-search-form>
+          <div class="t-hero-search__field">
+            {% icon "search" %}
+            <label class="visually-hidden" for="nf-q">Search TERIn</label>
+            <input id="nf-q" name="q" type="search" placeholder="What are you looking for?" enterkeyhint="search">
+          </div>
+          <button class="btn btn-primary" type="submit">Search</button>
+        </form>
+      </div>
+      <div class="col-lg-7">
+        <div class="row g-3">
+          {%- set links = [
+            { url: "/", icon: "house", label: "Home", text: "Start from the beginning" },
+            { url: "/know-jesus/", icon: "heart", label: "Know Jesus", text: "God is love, and He is calling you" },
+            { url: "/congregations/", icon: "geo-alt", label: "Find a congregation", text: "Meeting places and times" },
+            { url: "/events/", icon: "calendar-event", label: "Events", text: "Crusades, conventions and fellowships" },
+            { url: "/sermons/", icon: "play-circle", label: "Sermons", text: "Watch, listen or read" },
+            { url: "/contact/", icon: "envelope", label: "Contact us", text: "Tell us what you were looking for" }
+          ] %}
+          {%- for l in links %}
+          <div class="col-sm-6">
+            <a class="t-connect__link h-100" href="{{ l.url }}"><span class="text-royal">{% icon l.icon %}</span><span>{{ l.label }}<small>{{ l.text }}</small></span>{% icon "arrow-right", "t-icon-arrow" %}</a>
+          </div>
+          {%- endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,532 @@
+// =========================================================
+// Home & feature sections (Phase 1)
+// =========================================================
+
+// ---------- Placeholder marker (find & replace before launch) ----------
+.t-tbc {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 0.4rem;
+  padding: 0.05rem 0.5rem;
+  border: 1px dashed rgba($terin-amber, 0.9);
+  border-radius: 50rem;
+  font-family: var(--t-font-sans);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  font-style: normal;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $terin-brass;
+  background: rgba($terin-gold, 0.14);
+  vertical-align: middle;
+  .t-dark & { color: $terin-gold; }
+}
+
+// ---------- Home hero ----------
+.t-hero {
+  position: relative;
+  min-height: min(100svh, 980px);
+  padding: calc(#{$header-h} + #{$utility-h} + 2rem) 0 4.5rem;
+  display: flex;
+  align-items: center;
+  background: var(--t-dawn);
+  color: rgba(255, 255, 255, 0.86);
+  overflow: hidden;
+  isolation: isolate;
+
+  @include media-breakpoint-down(lg) {
+    min-height: auto;
+    padding: calc(#{$header-h} + 1rem) 0 3.5rem;
+  }
+
+  &__inner {
+    display: grid;
+    align-items: center;
+    gap: 0.75rem;
+    @include media-breakpoint-up(lg) { grid-template-columns: 1.05fr 0.95fr; gap: 2rem; }
+  }
+
+  &__title {
+    font-size: clamp(3rem, 1.2rem + 6.4vw, 6.4rem);
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+    color: $white;
+    margin-bottom: 1.5rem;
+  }
+  .lead { color: rgba(255, 255, 255, 0.86); max-width: 34rem; font-size: clamp(1.0625rem, 1rem + 0.5vw, 1.3rem); }
+
+  &__ctas { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 2rem; }
+
+  &__verse {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 2.25rem 0 0;
+    font-family: var(--t-font-display);
+    font-style: italic;
+    font-size: 1.125rem;
+    color: $white;
+    span { font-family: var(--t-font-sans); font-style: normal; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: $terin-gold; }
+  }
+
+  // Globe + sound waves
+  &__visual {
+    position: relative;
+    aspect-ratio: 1;
+    width: 100%;
+    max-width: 600px;
+    justify-self: center;
+
+    @include media-breakpoint-down(lg) {
+      position: absolute;
+      right: -38%;
+      bottom: -12%;
+      width: 95vw;
+      max-width: none;
+      opacity: 0.32;
+      z-index: -1;
+    }
+  }
+  &__waves { position: absolute; inset: -18%; width: 136%; height: 136%; opacity: 0.55; }
+  &__wire {
+    position: absolute;
+    inset: 6%;
+    color: rgba($terin-mist, 0.55);
+    transition: opacity 1.2s ease;
+  }
+  &__pin {
+    // HQ marker on the static fallback globe
+    position: absolute;
+    left: 58%;
+    top: 47%;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: $terin-gold;
+    box-shadow: 0 0 0 6px rgba($terin-gold, 0.25), 0 0 30px 6px rgba($terin-gold, 0.6);
+    transition: opacity 1.2s ease;
+  }
+  &__canvas {
+    position: absolute;
+    inset: 6%;
+    width: 88%;
+    height: 88%;
+    opacity: 0;
+    transition: opacity 1.4s ease;
+    contain: layout paint size;
+  }
+  &__glow {
+    position: absolute;
+    inset: 14%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 50%, rgba(66, 120, 190, 0.35), rgba(11, 31, 58, 0) 70%);
+    filter: blur(10px);
+  }
+  [data-globe-wrap].has-globe {
+    .t-hero__canvas { opacity: 1; }
+    .t-hero__wire, .t-hero__pin { opacity: 0; }
+  }
+
+  // The trumpet (TERIn's symbol). Desktop: shares the globe's grid cell and sounds over its top-left,
+  // with the bell in the light rays. Phones: sits above the title, bell to the top right.
+  @include media-breakpoint-up(lg) {
+    &__copy { grid-column: 1; grid-row: 1; }
+    &__visual { grid-column: 2; grid-row: 1; }
+  }
+  &__trumpet {
+    position: relative;
+    z-index: 1;
+    pointer-events: none;
+    justify-self: end;
+    width: min(56vw, 280px);
+    margin: 0 -0.25rem -0.5rem 0;
+
+    @include media-breakpoint-up(md) { width: 320px; }
+    @include media-breakpoint-up(lg) {
+      grid-column: 2;
+      grid-row: 1;
+      justify-self: center;
+      width: 100%;
+      max-width: 600px;
+      aspect-ratio: 1;
+      margin: 0;
+      .t-horn { position: absolute; left: 12%; top: -14%; width: 68%; }
+    }
+  }
+}
+
+// ---------- The trumpet ----------
+// Bell centre in the image: 92% across, 26% down. Sound rings and the glow start there.
+.t-horn {
+  position: relative;
+  --bell-x: 91%;
+  --bell-y: 24%;
+
+  &__body { position: relative; }
+  &__img,
+  &__body img {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 18px 28px rgba(3, 10, 24, 0.55)) drop-shadow(0 0 1px rgba(255, 220, 140, 0.4));
+  }
+  // A soft gold sweep across the brass, clipped to the trumpet's shape
+  &__shine {
+    position: absolute;
+    inset: 0;
+    -webkit-mask: var(--t-horn-mask) center / 100% 100% no-repeat;
+    mask: var(--t-horn-mask) center / 100% 100% no-repeat;
+    background: linear-gradient(115deg, rgba(255, 255, 255, 0) 38%, rgba(255, 247, 220, 0.85) 50%, rgba(255, 255, 255, 0) 62%) no-repeat;
+    background-size: 260% 100%;
+    background-position: 140% 0;
+    mix-blend-mode: soft-light;
+    opacity: 0;
+  }
+  // Warm light behind the bell
+  &__glow {
+    position: absolute;
+    left: var(--bell-x);
+    top: var(--bell-y);
+    width: 52%;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 220, 140, 0.4) 0%, rgba(240, 192, 88, 0.14) 40%, rgba(240, 192, 88, 0) 70%);
+    filter: blur(6px);
+  }
+  // Sound going out from the bell: three arcs, facing the way the bell points (up and to the right)
+  &__blast {
+    position: absolute;
+    left: var(--bell-x);
+    top: var(--bell-y);
+    width: 40%;
+    aspect-ratio: 1;
+    translate: -40% -50%;
+    rotate: -34deg;
+    i {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      border-right-color: rgba(255, 214, 120, 0.75);
+      opacity: 0;
+    }
+  }
+}
+
+html.motion-ok {
+  .t-horn {
+    animation: t-horn-in 1.5s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+    &__body { animation: t-horn-float 8s ease-in-out 1.8s infinite; }
+    &__shine { animation: t-horn-shine 7s ease-in-out 2.2s infinite; }
+    &__glow { animation: t-horn-glow 4.8s ease-in-out 1.5s infinite; }
+    &__blast i {
+      animation: t-horn-blast 4.8s cubic-bezier(0.2, 0.6, 0.35, 1) 1.5s infinite;
+      &:nth-child(2) { animation-delay: 1.8s; }
+      &:nth-child(3) { animation-delay: 2.1s; }
+    }
+  }
+}
+@keyframes t-horn-in {
+  from { opacity: 0; transform: translate3d(14%, -12%, 0) rotate(7deg) scale(0.9); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes t-horn-float {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(0, -7px, 0) rotate(-1.2deg); }
+}
+@keyframes t-horn-shine {
+  0%, 55% { opacity: 0; background-position: 140% 0; }
+  60% { opacity: 1; }
+  85% { opacity: 1; background-position: -40% 0; }
+  90%, 100% { opacity: 0; background-position: -40% 0; }
+}
+@keyframes t-horn-glow {
+  0%, 100% { opacity: 0.7; scale: 1; }
+  12% { opacity: 1; scale: 1.08; }
+}
+@keyframes t-horn-blast {
+  0% { opacity: 0; transform: scale(0.35); }
+  8% { opacity: 0.9; }
+  45% { opacity: 0; transform: scale(1.65); }
+  100% { opacity: 0; transform: scale(1.65); }
+}
+.t-hero {
+
+  &__scroll {
+    position: absolute;
+    left: 50%;
+    bottom: 1.25rem;
+    translate: -50% 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    &::after {
+      content: "";
+      width: 1px;
+      height: 36px;
+      background: linear-gradient(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0));
+      animation: t-scroll-cue 2s ease-in-out infinite;
+      transform-origin: top;
+    }
+    &:hover { color: $white; }
+    @include media-breakpoint-down(lg) { display: none; }
+  }
+}
+@keyframes t-scroll-cue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+
+// Last word of a hero title in gold italic
+.t-intro-title--accent-last .t-w:last-child > span { color: $terin-gold; font-style: italic; font-weight: 500; }
+
+// ---------- Scripture ribbon (marquee) ----------
+.t-ribbon {
+  position: relative;
+  overflow: hidden;
+  padding: 1.1rem 0;
+  background: $terin-navy;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: $white;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+
+  &__track { display: flex; width: max-content; }
+  &__list {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    padding-right: 3rem;
+    margin: 0;
+    list-style: none;
+    padding-left: 0;
+  }
+  &__item {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    white-space: nowrap;
+    font-family: var(--t-font-display);
+    font-style: italic;
+    font-size: 1.25rem;
+    &::before { content: "✦"; font-style: normal; font-size: 0.8rem; color: $terin-gold; align-self: center; }
+    cite { font-family: var(--t-font-sans); font-style: normal; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: $terin-gold; }
+  }
+
+  html.motion-ok & .t-ribbon__track { animation: t-marquee 60s linear infinite; }
+  html.motion-ok &:hover .t-ribbon__track { animation-play-state: paused; }
+  // Without motion: one static, wrapped list (no scrolling strip)
+  html:not(.motion-ok) & {
+    -webkit-mask-image: none;
+    mask-image: none;
+    .t-ribbon__list[aria-hidden] { display: none; }
+    .t-ribbon__track { width: auto; }
+    .t-ribbon__list { flex-wrap: wrap; justify-content: center; gap: 0.75rem 2.5rem; padding: 0 1rem; }
+    .t-ribbon__item { white-space: normal; font-size: 1.0625rem; }
+  }
+}
+@keyframes t-marquee { to { transform: translate3d(-50%, 0, 0); } }
+
+// ---------- Split media + text ----------
+.t-media {
+  position: relative;
+  border-radius: $radius-xl;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  box-shadow: $shadow-lg;
+  > img, > picture img, > .t-ph { width: 100%; height: 100%; object-fit: cover; }
+  &--wide { aspect-ratio: 16 / 11; }
+  &__badge {
+    position: absolute;
+    left: 1rem;
+    bottom: 1rem;
+    right: 1rem;
+    padding: 1rem 1.25rem;
+    border-radius: $radius;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    color: $terin-navy;
+    font-size: 0.9375rem;
+    box-shadow: $shadow;
+    strong { display: block; font-family: var(--t-font-display); font-size: 1.25rem; }
+  }
+}
+.t-ph__label--center { position: static; display: block; max-width: 18ch; text-align: center; margin-top: 0.75rem; }
+
+// ---------- Pillars ----------
+.t-pillars {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  @include media-breakpoint-up(md) { grid-template-columns: repeat(3, 1fr); }
+}
+.t-pillar {
+  padding: 1.5rem;
+  border-radius: $radius-lg;
+  background: $terin-parchment;
+  border: 1px solid $terin-parchment-2;
+  .t-feature__icon { margin-bottom: 1rem; background: $terin-navy; color: $terin-gold; }
+  h3 { font-size: 1.125rem; margin-bottom: 0.35rem; }
+  p { margin: 0 0 0.75rem; font-size: 0.9375rem; color: $terin-slate; }
+  .t-ref { margin-top: 0; }
+}
+
+// ---------- Mission scene ----------
+.t-mission {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: var(--t-section-space) 0;
+  background: var(--t-dawn);
+  overflow: hidden;
+  isolation: isolate;
+  @include media-breakpoint-down(lg) { min-height: auto; }
+
+  &__text {
+    font-family: var(--t-font-display);
+    font-size: clamp(1.75rem, 1rem + 2.6vw, 3.4rem);
+    line-height: 1.22;
+    letter-spacing: -0.015em;
+    color: $white;
+    max-width: 22ch * 1.6;
+    margin: 0;
+  }
+  .t-sw { transition: none; }
+  &__vision {
+    margin-top: clamp(2rem, 5vw, 3.5rem);
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    max-width: 52rem;
+    p:not(.t-eyebrow) { font-size: clamp(1.125rem, 1rem + 0.6vw, 1.4rem); color: rgba(255, 255, 255, 0.88); margin-bottom: 1rem; }
+  }
+}
+
+// ---------- Horizontal rail (values, sermons on phones) ----------
+.t-rail {
+  overflow-x: auto;
+  &:focus-visible { outline-offset: 4px; }
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  margin-inline: calc(-1 * var(--bs-gutter-x, 0.75rem));
+  &::-webkit-scrollbar { display: none; }
+
+  &__track {
+    display: flex;
+    gap: 1.25rem;
+    padding: 0.25rem calc(var(--bs-gutter-x, 0.75rem)) 1rem;
+    width: max-content;
+  }
+  &__item { scroll-snap-align: start; width: min(82vw, 360px); flex-shrink: 0; }
+}
+.t-rail--lg-grid {
+  @include media-breakpoint-up(lg) {
+    overflow: visible;
+    margin-inline: 0;
+    .t-rail__track { display: grid; grid-template-columns: repeat(3, 1fr); width: auto; padding: 0; gap: 1.5rem; }
+    .t-rail__item { width: auto; }
+  }
+}
+[data-hscroll].is-pinned {
+  .t-rail { overflow: visible; }
+  .t-rail__track { will-change: transform; }
+}
+.t-hscroll { overflow: hidden; }
+.t-hscroll.is-pinned { min-height: 100svh; display: flex; align-items: center; }
+.t-rail-hint { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.8125rem; font-weight: 600; color: var(--t-fg-muted); }
+
+// ---------- Reach (counters on dark) ----------
+.t-reach {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  &__globe { position: absolute; right: -8%; top: 50%; width: min(620px, 60vw); translate: 0 -50%; color: rgba($terin-mist, 0.18); z-index: -1; }
+  &__hq { display: inline-flex; gap: 0.6rem; align-items: center; margin-top: 1.25rem; color: $terin-mist; .t-icon { color: $terin-gold; flex: none; } }
+  &__stats { max-width: 60rem; }
+  // The regions, as a quiet row of names under the counters
+  &__regions {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 2.25rem 0 0;
+    padding: 0;
+    li {
+      padding: 0.35rem 0.85rem;
+      border: 1px solid rgba($terin-gold, 0.35);
+      border-radius: 50rem;
+      background: rgba($white, 0.04);
+      color: $white;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+  }
+}
+
+// ---------- Know Jesus band ----------
+.t-kj-band {
+  position: relative;
+  padding: clamp(4.5rem, 9vw, 8rem) 0;
+  background: radial-gradient(70% 90% at 50% 0%, rgba($terin-gold, 0.18), transparent 70%), $terin-navy;
+  text-align: center;
+  overflow: hidden;
+  isolation: isolate;
+  .t-dove { width: min(240px, 60vw); margin: 0 auto 1.5rem; display: block; }
+  h2 { color: $white; max-width: 18ch; margin: 0 auto 1rem; font-size: clamp(2.25rem, 1rem + 4vw, 4rem); }
+  .lead { margin: 0 auto 2rem; max-width: 40rem; color: rgba(255, 255, 255, 0.85); }
+  .t-waves { position: absolute; left: 50%; top: 40%; width: min(1100px, 160vw); translate: -50% -50%; opacity: 0.25; z-index: -1; }
+}
+
+// ---------- Connect ----------
+.t-connect {
+  &__card {
+    height: 100%;
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    border-radius: $radius-lg;
+    border: 1px solid var(--t-rule);
+    background: var(--t-surface);
+  }
+  &__links { display: grid; gap: 0.75rem; margin-top: 1.5rem; }
+  &__link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.1rem;
+    border-radius: $radius;
+    border: 1px solid var(--t-rule);
+    color: $terin-navy;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color $dur-fast ease, border-color $dur-fast ease, transform $dur $ease-out;
+    .t-icon { font-size: 1.4rem; }
+    small { display: block; font-weight: 500; color: $terin-slate; }
+    .t-icon-arrow { margin-left: auto; font-size: 1rem; }
+    &:hover { background: $terin-parchment; border-color: $terin-parchment-2; transform: translateX(4px); color: $terin-navy; }
+  }
+}
+
+// ---------- Know Jesus hero ----------
+.t-hero--kj {
+  min-height: min(94svh, 900px);
+  text-align: center;
+  .t-hero__title { max-width: 12ch; }
+  .lead { max-width: 40rem; }
+  .t-hero__verse { display: flex; flex-wrap: wrap; }
+  @include media-breakpoint-down(lg) { padding-top: calc(#{$header-h} + 2.5rem); }
+}
+.t-hero .breadcrumb {
+  margin-bottom: 1.5rem;
+  font-size: 0.875rem;
+  --bs-breadcrumb-divider-color: rgba(255, 255, 255, 0.5);
+  --bs-breadcrumb-item-active-color: #{$terin-gold};
+  a { color: rgba(255, 255, 255, 0.78); text-decoration: none; &:hover { color: $white; text-decoration: underline; } }
+}
+.t-kj-hero__dove { display: block; width: min(220px, 52vw); margin: 0 auto 0.75rem; }
+.t-kj-hero__waves { position: absolute; left: 50%; top: 52%; width: min(1200px, 190vw); translate: -50% -50%; opacity: 0.28; z-index: -1; }
+.t-gospel { overflow: clip; }

@@ -1,0 +1,117 @@
+// Mobile menu — full-screen navy offcanvas with large tap targets.
+
+.t-mobile {
+  &.offcanvas {
+    --bs-offcanvas-width: min(440px, 100vw);
+    background: var(--t-dawn);
+    color: $white;
+    border-left: 0 !important;
+  }
+
+  .offcanvas-header {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .btn-close {
+    --bs-btn-close-color: #fff;
+    --bs-btn-close-opacity: 1;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 50%;
+    background: transparent;
+    display: inline-grid;
+    place-items: center;
+    color: $white;
+    font-size: 1.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    &:hover { background: rgba(255, 255, 255, 0.1); }
+  }
+
+  .offcanvas-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 1rem 1.25rem 1.5rem;
+  }
+
+  &__search {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: $radius;
+    background: rgba(255, 255, 255, 0.06);
+    color: rgba(255, 255, 255, 0.8);
+    text-align: left;
+    font-size: 0.9875rem;
+  }
+
+  &__nav { list-style: none; margin: 0; padding: 0; }
+  &__nav > li { border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+
+  &__link,
+  &__toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 56px;
+    padding: 0.5rem 0;
+    border: 0;
+    background: none;
+    color: $white;
+    font-family: var(--t-font-display);
+    font-size: 1.5rem;
+    font-weight: 500;
+    text-align: left;
+    text-decoration: none;
+    &:hover { color: $terin-gold; text-decoration: none; }
+    &[aria-current="page"] { color: $terin-gold; }
+  }
+  &__toggle .t-icon { font-size: 1rem; transition: transform $dur $ease-out; }
+  &__toggle[aria-expanded="true"] .t-icon { transform: rotate(180deg); }
+
+  &__sub {
+    list-style: none;
+    margin: 0 0 0.75rem;
+    padding: 0 0 0 0.25rem;
+    a {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-height: 46px;
+      color: rgba(255, 255, 255, 0.85);
+      font-weight: 600;
+      text-decoration: none;
+      .t-icon { color: $terin-gold; }
+      &:hover { color: $white; }
+    }
+  }
+
+  &__ctas { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: auto; }
+
+  &__contact {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    a {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.75rem 0.25rem;
+      border-radius: $radius;
+      background: rgba(255, 255, 255, 0.06);
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      text-decoration: none;
+      .t-icon { font-size: 1.2rem; color: $terin-gold; }
+    }
+  }
+  &__meet { font-size: 0.875rem; color: $terin-mist; margin: 0; }
+}

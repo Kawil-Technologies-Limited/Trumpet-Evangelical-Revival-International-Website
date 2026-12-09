@@ -1,0 +1,12 @@
+{#- Add-to-calendar menu. Needs: ev (event page from a collection) or the event page's own data (calData + calSlug). -#}
+{%- set _d = ev.data if ev else calData %}
+{%- set _slug = ev.page.fileSlug if ev else calSlug %}
+{%- if _d.tbc != "date" %}
+<details class="t-cal">
+  <summary class="btn btn-sm btn-outline-royal">{% icon "calendar-plus" %} Add to calendar<span class="visually-hidden">: {{ _d.title }}</span></summary>
+  <div class="t-cal__menu">
+    <a href="/calendar/events/{{ _slug }}.ics" download="TERIn-{{ _slug }}.ics" data-no-prefetch>{% icon "calendar-check" %} Phone or Outlook (.ics)</a>
+    <a href="{{ _d | gcalEvent }}" target="_blank" rel="noopener">{% icon "google" %} Google Calendar</a>
+  </div>
+</details>
+{%- endif %}

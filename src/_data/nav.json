@@ -1,0 +1,94 @@
+{
+  "main": [
+    {
+      "id": "about",
+      "label": "About",
+      "url": "/about/",
+      "mega": {
+        "intro": "A non-political, non-tribal Christian fellowship uniting congregations under one purpose: true revival in Christ.",
+        "links": [
+          { "label": "Who We Are", "url": "/about/", "icon": "people", "text": "Our identity, mission, vision and values" },
+          { "label": "What We Believe", "url": "/beliefs/", "icon": "book", "text": "Our statement of faith and Christian living" },
+          { "label": "Leadership & Structure", "url": "/leadership/", "icon": "diagram-3", "text": "Servant leadership, the first-century way" }
+        ],
+        "feature": {
+          "eyebrow": "1 John 4:8",
+          "title": "God is love",
+          "text": "Whoever you are, God is calling you home.",
+          "cta": { "label": "Know Jesus", "url": "/know-jesus/" }
+        }
+      }
+    },
+    {
+      "id": "ministries",
+      "label": "Ministries",
+      "url": "/ministries/",
+      "mega": {
+        "intro": "Every believer is a minister. Find your place in one of our departments.",
+        "columns": true,
+        "links": [
+          { "label": "Worship & Intercessors", "url": "/ministries/worship/", "icon": "music-note-beamed" },
+          { "label": "Youth", "url": "/ministries/youth/", "icon": "lightning-charge" },
+          { "label": "Women", "url": "/ministries/women/", "icon": "flower1" },
+          { "label": "Welfare & Family", "url": "/ministries/welfare/", "icon": "heart" },
+          { "label": "Farming & Livelihoods", "url": "/ministries/farming/", "icon": "basket2" },
+          { "label": "All Departments", "url": "/ministries/", "icon": "grid" }
+        ],
+        "feature": {
+          "eyebrow": "Matthew 5:16",
+          "title": "Outreach & Impact",
+          "text": "Crusades, a Christian school, care for the needy and livelihood projects.",
+          "cta": { "label": "See our work", "url": "/outreach/" }
+        }
+      }
+    },
+    {
+      "id": "media",
+      "label": "Media",
+      "url": "/sermons/",
+      "mega": {
+        "intro": "Hear the Word, read the news, see God at work.",
+        "links": [
+          { "label": "Sermons & Teachings", "url": "/sermons/", "icon": "play-circle", "text": "Watch, listen or read" },
+          { "label": "Weekly Devotionals", "url": "/devotionals/", "icon": "book", "text": "A verse, reflection and prayer every Monday" },
+          { "label": "News", "url": "/news/", "icon": "newspaper", "text": "Revival news and announcements" },
+          { "label": "Gallery", "url": "/gallery/", "icon": "images", "text": "Photos and videos" }
+        ],
+        "feature": {
+          "eyebrow": "Romans 10:17",
+          "title": "Faith cometh by hearing",
+          "text": "Listen to the latest message, even on low data.",
+          "cta": { "label": "Latest sermon", "url": "/sermons/" }
+        }
+      }
+    },
+    { "id": "events", "label": "Events", "url": "/events/" },
+    { "id": "congregations", "label": "Congregations", "url": "/congregations/" },
+    { "id": "contact", "label": "Contact", "url": "/contact/" }
+  ],
+  "cta": [
+    { "label": "Know Jesus", "url": "/know-jesus/", "style": "outline" },
+    { "label": "Give", "url": "/give/", "style": "gold" }
+  ],
+  "footer": {
+    "quick": [
+      { "label": "About Us", "url": "/about/" },
+      { "label": "What We Believe", "url": "/beliefs/" },
+      { "label": "Know Jesus", "url": "/know-jesus/" },
+      { "label": "Events", "url": "/events/" },
+      { "label": "Sermons & Teachings", "url": "/sermons/" },
+      { "label": "Weekly Devotionals", "url": "/devotionals/" },
+      { "label": "Get Involved", "url": "/get-involved/" },
+      { "label": "Prayer Request", "url": "/prayer/" },
+      { "label": "Give", "url": "/give/" }
+    ],
+    "ministries": [
+      { "label": "Worship & Intercessors", "url": "/ministries/worship/" },
+      { "label": "Youth", "url": "/ministries/youth/" },
+      { "label": "Women", "url": "/ministries/women/" },
+      { "label": "Welfare & Family", "url": "/ministries/welfare/" },
+      { "label": "Farming & Livelihoods", "url": "/ministries/farming/" },
+      { "label": "Outreach & Impact", "url": "/outreach/" }
+    ]
+  }
+}

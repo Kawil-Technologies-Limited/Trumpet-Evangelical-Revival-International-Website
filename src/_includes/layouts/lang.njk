@@ -1,0 +1,30 @@
+---
+layout: layouts/base.njk
+---
+{#- Pages in other languages. Needs: lang (from languages.built), pageKey. Text: i18n[lang.code] -#}
+{%- set t = i18n[lang.code] %}
+{% include "partials/page-hero.njk" %}
+
+<nav class="t-langbar" aria-label="{{ t.ui.languages }}">
+  <div class="container">
+    <ul class="t-langbar__here">
+      {%- for key in ["home", "knowJesus", "prayer"] %}
+      <li><a href="{{ lang.code | langUrl(key, i18n) }}"{% if key == pageKey %} aria-current="page"{% endif %}>{{ t.ui.nav[key] }}</a></li>
+      {%- endfor %}
+    </ul>
+    <ul class="t-langbar__langs">
+      <li><a href="{{ 'en' | langUrl(pageKey, i18n) }}" hreflang="en" lang="en-GB">English</a></li>
+      {%- for l in languages.built %}{% if l.code != lang.code %}
+      <li><a href="{{ l.code | langUrl(pageKey, i18n) }}" lang="{{ l.htmlLang }}"{% if l.hreflang %} hreflang="{{ l.hreflang }}"{% endif %}>{{ l.native }}</a></li>
+      {%- endif %}{% endfor %}
+    </ul>
+  </div>
+</nav>
+
+{%- if not lang.reviewed %}
+<div class="container">
+  <p class="t-langdraft" role="note">{% icon "translate" %}<span>{{ t.ui.draft }} <span class="t-tbc" lang="en-GB">draft translation</span></span></p>
+</div>
+{%- endif %}
+
+{{ content | safe }}

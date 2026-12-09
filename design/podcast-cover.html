@@ -1,0 +1,47 @@
+<!doctype html>
+<!-- Podcast cover art source (3000 × 3000 when captured at 2× from this 1500 × 1500 page).
+     Re-create: open in Chromium at 1500 × 1500, device scale 2, screenshot, save as JPEG (RGB) to
+     src/public/podcast/cover.jpg. Apple Podcasts: square, 1400–3000 px, JPEG or PNG, RGB. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TERIn Sermons podcast cover</title>
+<style>
+  @font-face { font-family: "Fraunces"; src: url("../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2") format("woff2"); font-weight: 300 800; }
+  @font-face { font-family: "Fraunces"; font-style: italic; src: url("../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-wght-italic.woff2") format("woff2"); font-weight: 300 800; }
+  @font-face { font-family: "Manrope"; src: url("../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; }
+  html, body { margin: 0; }
+  .cover {
+    position: relative; width: 1500px; height: 1500px; overflow: hidden; color: #fff;
+    font-family: "Manrope", sans-serif;
+    background:
+      radial-gradient(70% 55% at 50% 30%, rgba(240,192,88,.38), rgba(240,192,88,0) 70%),
+      linear-gradient(160deg, #0b1f3a 0%, #12305a 50%, #1d4e8c 100%);
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+  }
+  .rays { position: absolute; left: 50%; top: 30%; width: 3000px; height: 3000px; transform: translate(-50%, -50%);
+    background: repeating-conic-gradient(from 0deg, rgba(240,192,88,.10) 0deg 4deg, rgba(240,192,88,0) 4deg 15deg);
+    -webkit-mask: radial-gradient(circle, #000 0, #000 18%, transparent 46%); mask: radial-gradient(circle, #000 0, #000 18%, transparent 46%); }
+  .rings { position: absolute; left: 50%; top: 30%; transform: translate(-50%, -50%); }
+  .rings span { position: absolute; left: 50%; top: 50%; border: 3px solid rgba(147,187,197,.18); border-radius: 50%; transform: translate(-50%, -50%); }
+  .emblem { position: relative; margin-top: 150px; width: 560px; height: 560px; border-radius: 50%; background: #fff;
+    box-shadow: 0 30px 80px -20px rgba(0,0,0,.55), 0 0 0 14px rgba(255,255,255,.12); }
+  .emblem img { width: 100%; height: 100%; display: block; }
+  .eyebrow { position: relative; margin-top: 90px; color: #f0c058; font-weight: 800; letter-spacing: .32em; font-size: 46px; }
+  h1 { position: relative; margin: 26px 0 0; font-family: "Fraunces", serif; font-weight: 700; font-size: 210px; line-height: .95; letter-spacing: -.02em; }
+  .sub { position: relative; margin-top: 44px; font-family: "Fraunces", serif; font-style: italic; font-weight: 500; font-size: 62px; color: rgba(255,255,255,.88); }
+  .foot { position: absolute; bottom: 70px; left: 0; right: 0; color: #93bbc5; font-weight: 700; letter-spacing: .14em; font-size: 34px; }
+</style>
+</head>
+<body>
+  <div class="cover">
+    <div class="rays"></div>
+    <div class="rings"><span style="width:760px;height:760px"></span><span style="width:960px;height:960px"></span><span style="width:1160px;height:1160px"></span></div>
+    <div class="emblem"><img src="../src/assets/img/brand/terin-emblem.png" alt=""></div>
+    <div class="eyebrow">SERMONS &amp; TEACHINGS</div>
+    <h1>TERIn</h1>
+    <div class="sub">Faith cometh by hearing</div>
+    <div class="foot">TRUMPET EVANGELICAL REVIVAL INTERNATIONAL</div>
+  </div>
+</body>
+</html>

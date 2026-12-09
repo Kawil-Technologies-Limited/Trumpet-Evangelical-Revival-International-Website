@@ -1,0 +1,242 @@
+---
+title: About Us — Mission, Vision & Values
+hideFooterCta: true
+description: A non-political, non-tribal Christian fellowship uniting congregations to revive true Godliness in Christ. Our mission, vision and values.
+breadcrumb:
+  - label: About Us
+hero:
+  eyebrow: Who we are
+  title: A certain sound for a searching world
+  lead: Trumpet Evangelical Revival International (TERIn) is a fellowship of congregations united under one purpose and destiny, calling every believer back to true and sincere Godliness in Jesus Christ.
+  verse:
+    text: For if the trumpet give an uncertain sound, who shall prepare himself to the battle?
+    ref: 1 Corinthians 14:8
+---
+{#- ================= IDENTITY ================= -#}
+<section class="t-section" aria-labelledby="identity-title">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6">
+        <p class="t-eyebrow">Our identity</p>
+        <h2 id="identity-title" data-split>One body, from every walk of life</h2>
+        <p class="lead" data-animate="rise">{{ terin.preamble.text }}</p>
+        <p data-animate="rise">We gather for worship, prayer and the teaching of the Word, and we serve our communities with compassion. TERIn stands apart from politics and from tribe: in Christ, every believer is a brother or sister.</p>
+        <ul class="t-identity" data-animate="rise">
+          {%- for i in terin.preamble.identity %}<li>{% icon "check2" %}{{ i }}</li>{% endfor %}
+        </ul>
+      </div>
+      <div class="col-lg-6" data-animate="scale">
+        <div class="t-media t-media--wide">
+          <div class="t-ph t-ph--ocean"><span class="text-center">{% icon "camera" %}<span class="t-ph__label t-ph__label--center">Photo needed: members gathered together</span></span></div>
+          <div class="t-media__badge"><strong>{{ site.tagline }}</strong>“He that loveth not knoweth not God; for God is love.” 1 John 4:8</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{#- ================= MISSION & VISION ================= -#}
+<section class="t-section t-parchment" aria-labelledby="mv-title">
+  <div class="container">
+    <h2 id="mv-title" class="visually-hidden">Mission and vision</h2>
+    <div class="row g-4">
+      <div class="col-lg-6" data-animate="rise">
+        <article class="t-mv t-mv--dark t-dark">
+          {% set cls = "t-waves--pulse" %}{% include "svg/waves.njk" %}
+          <p class="t-eyebrow">Our mission</p>
+          <p class="t-mv__text">{{ site.mission }}</p>
+        </article>
+      </div>
+      <div class="col-lg-6" data-animate="rise">
+        <article class="t-mv t-mv--light">
+          <p class="t-eyebrow">Our vision</p>
+          <p class="t-mv__text">{{ site.vision }}</p>
+          <span class="t-ref">2 Timothy 3:16–17</span>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+{#- ================= STORY ================= -#}
+<section class="t-section" aria-labelledby="story-title">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-5">
+        <div class="t-section-head mb-4">
+          <p class="t-eyebrow">Our story</p>
+          <h2 id="story-title" data-split>How the trumpet began to sound</h2>
+          <p class="lead">From the Chosen Evangelical Revival to more than 7,000 members in Uganda, the DR Congo and South Sudan.</p>
+          <p class="text-slate mb-0">Source: TERIn Vision 2050 strategic plan (2026–2050).</p>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="t-timeline" data-timeline>
+          <span class="t-timeline__progress" aria-hidden="true"></span>
+          <ol class="t-timeline__list">
+            <li class="t-timeline__item">
+              <span class="t-timeline__dot" aria-hidden="true"></span>
+              <span class="t-timeline__when">1990 – 2008</span>
+              <h3 class="t-timeline__title">The Chosen Evangelical Revival</h3>
+              <p class="t-timeline__text">TERIn grew out of the Chosen Evangelical Revival (C.E.R), a revival fellowship within the Anglican Church of Uganda. Lazarus Owino led the fellowship in East and Central Africa.</p>
+            </li>
+            <li class="t-timeline__item">
+              <span class="t-timeline__dot" aria-hidden="true"></span>
+              <span class="t-timeline__when">2008 – 2020</span>
+              <h3 class="t-timeline__title">A new generation of leaders</h3>
+              <p class="t-timeline__text">Levi Okello led the fellowship in East and Central Africa, as the brethren continued to gather for revival and the teaching of God's Word.</p>
+            </li>
+            <li class="t-timeline__item">
+              <span class="t-timeline__dot" aria-hidden="true"></span>
+              <span class="t-timeline__when">2020</span>
+              <h3 class="t-timeline__title">Trumpet Evangelical Revival International is registered</h3>
+              <p class="t-timeline__text">When the government of Uganda began registering religious bodies, the fellowship was registered as TERIn: non-governmental, non-political and non-tribal. Stephen Issingoma became chairperson of the Central Assembly.</p>
+            </li>
+            <li class="t-timeline__item">
+              <span class="t-timeline__dot" aria-hidden="true"></span>
+              <span class="t-timeline__when">2020 – today</span>
+              <h3 class="t-timeline__title">From Uganda to the nations</h3>
+              <p class="t-timeline__text">TERIn spread to the Democratic Republic of Congo and South Sudan. Today it has 7 regions, 23 districts and 53 divisions, with Revival Camps for worship in every division.</p>
+            </li>
+            <li class="t-timeline__item">
+              <span class="t-timeline__dot" aria-hidden="true"></span>
+              <span class="t-timeline__when">28 August 2026</span>
+              <h3 class="t-timeline__title">The constitution is amended</h3>
+              <p class="t-timeline__text">Members adopt the amended constitution “for the good guidance of our Organisation”.</p>
+            </li>
+            <li class="t-timeline__item">
+              <span class="t-timeline__dot" aria-hidden="true"></span>
+              <span class="t-timeline__when">2026</span>
+              <h3 class="t-timeline__title">Vision 2050</h3>
+              <p class="t-timeline__text">The Central Assembly and the Central Planning Committee adopt TERIn's first strategic plan, guiding the work from 2026 to 2050 through nine strategic objectives, from evangelism to education and health.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{#- ================= CORE VALUES ================= -#}
+<section class="t-section t-parchment" aria-labelledby="values-title">
+  <div class="container">
+    <div class="t-section-head t-section-head--center">
+      <p class="t-eyebrow">Core values</p>
+      <h2 id="values-title" data-split>What shapes how we live and serve</h2>
+    </div>
+    <div class="row g-4 justify-content-center">
+      {%- for v in terin.values %}
+      <div class="col-md-6 col-xl-4" data-animate="rise">
+        <article class="t-value">
+          <span class="t-value__num" data-num="0{{ loop.index }}" aria-hidden="true"></span>
+          <span class="t-value__icon">{% icon v.icon %}</span>
+          <h3>{{ v.name }}</h3>
+          <p>{{ v.long }}</p>
+          <p class="t-value__verse mb-0">“{{ v.verse }}” <span class="d-block t-ref mt-1">{{ v.ref }}</span></p>
+        </article>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+{#- ================= OBJECTIVES ================= -#}
+<section class="t-section" aria-labelledby="objectives-title">
+  <div class="container">
+    <div class="t-section-head t-section-head--split">
+      <div>
+        <p class="t-eyebrow">Our objectives</p>
+        <h2 id="objectives-title" data-split>Seven commitments, one calling</h2>
+        <p class="lead mb-0">From worship to care for the needy, these are the aims set out in Article 5 of our constitution.</p>
+      </div>
+    </div>
+    <div class="row g-4 t-objectives">
+      {%- for o in terin.objectives %}
+      <div class="col-md-6 col-lg-4{% if loop.last %} col-lg-12 col-xl-4{% endif %}" data-animate="rise">
+        <article class="t-objective">
+          <span class="t-feature__icon">{% icon o.icon %}</span>
+          <h3>{{ o.title }}</h3>
+          <p>{{ o.text }}</p>
+          {%- if o.refs %}<span class="t-ref">{{ o.refs }}</span>{% endif %}
+        </article>
+      </div>
+      {%- endfor %}
+      <div class="col-md-6 col-lg-4 col-xl-8 d-none d-xl-block" data-animate="rise">
+        <figure class="t-scripture h-100 d-flex flex-column justify-content-center">
+          <blockquote><p class="t-verse">That the man of God may be perfect, throughly furnished unto all good works.</p></blockquote>
+          <figcaption class="t-ref">2 Timothy 3:17</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+{#- ================= FIRST-CENTURY WAY ================= -#}
+<section class="t-section t-section--dawn t-dark" aria-labelledby="fc-title">
+  <div class="t-rays" aria-hidden="true"></div>
+  <div class="container position-relative">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-5">
+        <p class="t-eyebrow">How we are led</p>
+        <h2 id="fc-title" data-split>The first-century way</h2>
+        <p class="lead" data-animate="rise">Jesus left twelve men to care for the first congregations. They were not lords over the flock but brothers, keeping the church faithful to the Word. TERIn follows the same model.</p>
+        <blockquote class="t-page-hero__verse mt-4" data-animate="rise">
+          <p class="mb-0">Neither as being lords over God's heritage, but being ensamples to the flock.</p>
+          <cite>1 Peter 5:3</cite>
+        </blockquote>
+        <a class="btn btn-gold mt-4" href="/leadership/" data-animate="rise">Leadership &amp; structure {% icon "arrow-right", "t-icon-arrow" %}</a>
+      </div>
+      <div class="col-lg-7" data-animate="rise">
+        <div class="t-fc">
+          {%- for f in terin.firstCentury %}
+          <div class="t-fc__item">
+            {% icon f.icon %}
+            <h3>{{ f.title }}</h3>
+            <p>{{ f.text }}</p>
+          </div>
+          {%- endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{#- ================= MEMBERSHIP ================= -#}
+<section class="t-section" aria-labelledby="member-title">
+  <div class="container">
+    <div class="t-section-head t-section-head--split">
+      <div>
+        <p class="t-eyebrow">Membership</p>
+        <h2 id="member-title" data-split>Becoming part of the family</h2>
+        <p class="lead mb-0">Membership is open to everyone who gives evidence of faith in the Lord Jesus Christ (Article 7).</p>
+      </div>
+      <a class="btn btn-primary" href="/get-involved/">Get involved {% icon "arrow-right", "t-icon-arrow" %}</a>
+    </div>
+    <ol class="t-steps" style="--steps: 5" data-animate="rise">
+      {%- for s in terin.membership %}
+      <li class="t-steps__item"><h3>{{ s.title }}</h3><p>{{ s.text }}</p></li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+{#- ================= CTA ================= -#}
+<section class="t-section pt-0" aria-labelledby="about-cta-title">
+  <div class="container">
+    <div class="t-cta-band t-dark" data-animate="scale">
+      <div class="t-rays" aria-hidden="true"></div>
+      {% set cls = "t-cta-band__waves t-waves--pulse" %}{% include "svg/waves.njk" %}
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-7">
+          <p class="t-eyebrow">You are welcome</p>
+          <h2 id="about-cta-title">Come and worship with us</h2>
+          <p class="lead mb-0">Find a TERIn congregation near you, or begin with the good news of Jesus Christ.</p>
+        </div>
+        <div class="col-lg-5 d-flex flex-wrap gap-3 justify-content-lg-end">
+          <a class="btn btn-gold btn-lg t-wave" href="/congregations/">Visit a congregation</a>
+          <a class="btn btn-outline-light btn-lg" href="/know-jesus/">Know Jesus</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,195 @@
+---
+title: Outreach & Impact
+description: "Faith that serves: how TERIn spreads the gospel and cares for communities through evangelism, Christian education, health care and livelihoods."
+hideFooterCta: true
+breadcrumb:
+  - label: Outreach & Impact
+hero:
+  eyebrow: Outreach & impact
+  title: Faith that serves
+  photo: crowd
+  lead: We preach Christ and serve our neighbours, so that the good news is both heard and seen, from Lira to every place God sends us.
+  verse:
+    text: Let your light so shine before men, that they may see your good works, and glorify your Father which is in heaven.
+    ref: Matthew 5:16
+---
+{#- ================= IMPACT NUMBERS ================= -#}
+<section class="t-section" aria-labelledby="impact-title">
+  <div class="container">
+    <div class="row g-5 align-items-end mb-4">
+      <div class="col-lg-7">
+        <p class="t-eyebrow">Our impact</p>
+        <h2 id="impact-title" data-split>What God is doing through His people</h2>
+      </div>
+      <div class="col-lg-5">
+        <p class="lead mb-0">Every number is a person met with the love of Christ. <span class="t-tbc">sample figures</span></p>
+      </div>
+    </div>
+    <div class="row g-4">
+      {%- for s in outreach.stats %}
+      <div class="col-6 col-lg-3">
+        <div class="t-stat"><span class="t-stat__num" data-counter="{{ s.value }}"{% if s.suffix %} data-suffix="{{ s.suffix }}"{% endif %}>{{ s.value.toLocaleString("en-US") }}{{ s.suffix }}</span><span class="t-stat__label">{{ s.label }}</span></div>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+{#- ================= FOUR AREAS ================= -#}
+<section class="t-section t-parchment pt-4" aria-labelledby="areas-title">
+  <div class="container">
+    <div class="t-section-head">
+      <p class="t-eyebrow">Areas of work</p>
+      <h2 id="areas-title" data-split>Four ways we serve</h2>
+      <p class="lead mb-0">Drawn from the objectives in our constitution: to win souls, to teach, to care and to build self-reliant families.</p>
+    </div>
+    {%- for a in outreach.areas %}
+    <article class="t-area" id="{{ a.id }}" aria-labelledby="area-{{ a.id }}">
+      <div class="t-area__media" data-animate="scale">
+        {% photo photos[a.photo], "(min-width: 992px) 50vw, 100vw", "", "lazy", 1.3333 %}
+        <span class="t-area__icon" aria-hidden="true">{% icon a.icon %}</span>
+      </div>
+      <div data-animate="rise">
+        <p class="t-eyebrow">0{{ loop.index }}</p>
+        <h3 id="area-{{ a.id }}">{{ a.title }}</h3>
+        <p class="lead">{{ a.lead }}</p>
+        <ul>
+          {%- for pt in a.points %}<li>{% icon "check2-circle" %}<span>{{ pt }}</span></li>{% endfor %}
+        </ul>
+        <p class="t-ref mb-0">{{ a.refs }}</p>
+      </div>
+    </article>
+    {%- endfor %}
+  </div>
+</section>
+
+{#- ================= PROJECTS TRACKER ================= -#}
+<section class="t-section" aria-labelledby="projects-title" data-filter>
+  <div class="container">
+    <div class="t-section-head t-section-head--split">
+      <div>
+        <p class="t-eyebrow">Projects</p>
+        <h2 id="projects-title" data-split>What we are building</h2>
+        <p class="lead mb-0">Follow each project from first prayer to completion. <span class="t-tbc">sample projects</span></p>
+      </div>
+      <div data-filter-bar hidden>
+        <ul class="t-pills t-pills--scroll" aria-label="Filter projects by status">
+          <li><button class="t-pills__btn" type="button" data-filter-btn="all" aria-pressed="true">All</button></li>
+          <li><button class="t-pills__btn" type="button" data-filter-btn="planned" aria-pressed="false">Planned</button></li>
+          <li><button class="t-pills__btn" type="button" data-filter-btn="ongoing" aria-pressed="false">Ongoing</button></li>
+          <li><button class="t-pills__btn" type="button" data-filter-btn="completed" aria-pressed="false">Completed</button></li>
+        </ul>
+        <p class="visually-hidden" role="status" data-filter-status></p>
+      </div>
+    </div>
+    <div class="row g-4">
+      {%- for p in outreach.projects %}
+      <div class="col-md-6 col-lg-4" data-filter-item data-cat="{{ p.status }}">
+        <article class="t-project">
+          <div class="t-project__top">
+            <span class="t-status t-status--{{ p.status }}">{{ p.status | capitalize }}</span>
+            <span class="t-tag">{{ p.area }}</span>
+          </div>
+          <h3>{{ p.title }}</h3>
+          <p>{{ p.text }}</p>
+          <div class="t-project__pct"><span>Progress</span><span>{{ p.progress }}%</span></div>
+          <div class="progress" role="progressbar" aria-label="{{ p.title }} progress" aria-valuenow="{{ p.progress }}" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-bar{% if p.status == 'completed' %} is-done{% endif %}" style="width: {{ p.progress }}%"></div>
+          </div>
+          <div class="t-project__meta">
+            <span>{% icon "geo-alt" %}{{ p.place }}</span>
+          </div>
+        </article>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+{#- ================= STORIES ================= -#}
+<section class="t-section t-parchment" aria-labelledby="stories-title">
+  <div class="container">
+    <div class="t-section-head t-section-head--split">
+      <div>
+        <p class="t-eyebrow">Stories</p>
+        <h2 id="stories-title" data-split>Reports from the field</h2>
+      </div>
+      <a class="btn btn-outline-royal" href="/news/?cat=revival-news#stories">All reports {% icon "arrow-right", "t-icon-arrow" %}</a>
+    </div>
+    <div class="row g-4">
+      {%- for a in collections.newsList | where("data.category", "revival-news") | limit(3) %}
+      <div class="col-md-6 col-lg-4" data-animate="rise">{% set showTime = false %}{% include "partials/article-card.njk" %}</div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+{#- ================= PARTNER ================= -#}
+<section class="t-section t-section--dawn t-dark" id="partner" aria-labelledby="partner-title">
+  <div class="t-rays" aria-hidden="true"></div>
+  <div class="container position-relative">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-5">
+        <p class="t-eyebrow">Partner with us</p>
+        <h2 id="partner-title" data-split>Labour with us in the harvest</h2>
+        <p class="lead" data-animate="rise">Churches, ministries and friends of the gospel can stand with us in prayer, in giving or by sending a team. Tell us how you would like to partner, and our General Secretary will reply.</p>
+        <div class="d-flex flex-wrap gap-3 mt-4" data-animate="rise">
+          <a class="btn btn-gold btn-lg t-wave" href="/give/">Give to a project {% icon "arrow-right", "t-icon-arrow" %}</a>
+          <a class="btn btn-outline-light btn-lg" href="/prayer/">Pray with us</a>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="t-respond" data-animate="rise">
+          <form class="t-form" {% set formName = "partner-enquiry" %}{% include "partials/netlify-form-attrs.njk" %} aria-label="Partnership enquiry">
+            <input type="hidden" name="form-name" value="partner-enquiry">
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <div class="form-floating">
+                  <input class="form-control" id="p-name" name="name" placeholder="Your name" autocomplete="name" required>
+                  <label for="p-name">Your name<span class="t-req" aria-hidden="true">*</span></label>
+                  <div class="invalid-feedback">Please tell us your name.</div>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="form-floating">
+                  <input class="form-control" id="p-org" name="organisation" placeholder="Church or organisation" autocomplete="organization">
+                  <label for="p-org">Church or organisation</label>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="form-floating">
+                  <input class="form-control" id="p-email" name="email" type="email" placeholder="Email" autocomplete="email" required>
+                  <label for="p-email">Email<span class="t-req" aria-hidden="true">*</span></label>
+                  <div class="invalid-feedback">Please enter a valid email address.</div>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="form-floating">
+                  <select class="form-select" id="p-area" name="area">
+                    <option value="Any">Any area of work</option>
+                    {%- for a in outreach.areas %}<option>{{ a.title }}</option>{% endfor %}
+                  </select>
+                  <label for="p-area">Area of interest</label>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="form-floating">
+                  <textarea class="form-control" id="p-msg" name="message" placeholder="How would you like to partner?" style="height: 110px" required></textarea>
+                  <label for="p-msg">How would you like to partner?<span class="t-req" aria-hidden="true">*</span></label>
+                  <div class="invalid-feedback">Please write a short message.</div>
+                </div>
+              </div>
+              <div class="t-hp" aria-hidden="true"><label>Leave empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+              <div class="col-12"><button class="btn btn-primary btn-lg w-100" type="submit">Send enquiry {% icon "arrow-right", "t-icon-arrow" %}</button></div>
+            </div>
+          </form>
+          <div class="t-form-success" data-success hidden>
+            <span class="t-form-success__icon">{% icon "check2" %}</span>
+            <h3>Thank you for reaching out</h3>
+            <p>Your enquiry has reached our office. We will reply by email soon.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

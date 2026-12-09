@@ -1,0 +1,256 @@
+---js
+{
+  title: "Get Involved: Membership & Serving",
+  description: "Become a member, be baptised, join a department, volunteer at crusades or start a fellowship. Find your place in the work of TERIn.",
+  hideFooterCta: true,
+  breadcrumb: [{ label: "Get Involved" }],
+  hero: {
+    eyebrow: "Get involved",
+    title: "Serve with us",
+    photo: "singer",
+    lead: "Every believer has a part in the Lord's work. Whether you are taking your first step or ready to serve, there is a place for you in TERIn.",
+    verse: { text: "Go ye therefore, and teach all nations, baptizing them in the name of the Father, and of the Son, and of the Holy Ghost.", ref: "Matthew 28:19" },
+  },
+  eleventyComputed: {
+    faq: (data) => data.involve?.faq,
+  },
+}
+---
+<nav class="t-subnav" aria-label="On this page" data-scrollspy>
+  <div class="container">
+    <ol>
+      <li><a href="#pathways">{% icon "signpost-split" %}Ways to serve</a></li>
+      <li><a href="#member">{% icon "person-plus" %}Membership</a></li>
+      <li><a href="#baptism">{% icon "droplet" %}Baptism &amp; marriage</a></li>
+      <li><a href="#volunteer">{% icon "hand-thumbs-up" %}Sign up</a></li>
+      <li><a href="#questions">{% icon "question-circle" %}Questions</a></li>
+    </ol>
+  </div>
+</nav>
+
+{#- ================= PATHWAYS ================= -#}
+<section class="t-section t-section--dawn t-dark" id="pathways" aria-labelledby="paths-title">
+  <div class="t-rays" aria-hidden="true"></div>
+  <div class="container position-relative">
+    <div class="t-section-head">
+      <p class="t-eyebrow">Five ways to take part</p>
+      <h2 id="paths-title" data-split>Where would you like to begin?</h2>
+      <p class="lead mb-0">All mature members are ministers (Article 17). Choose the step that fits where you are today.</p>
+    </div>
+    <div class="t-pathways">
+      {%- for p in involve.pathways %}
+      <a class="t-pathway" href="{{ p.link }}" data-animate="rise">
+        <span class="t-pathway__icon" aria-hidden="true">{% icon p.icon %}</span>
+        <h3>{{ p.title }}</h3>
+        <p>{{ p.text }}</p>
+        <span class="t-link-arrow">{{ p.cta }} {% icon "arrow-right" %}</span>
+      </a>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+{#- ================= MEMBERSHIP ================= -#}
+<section class="t-section" id="member" aria-labelledby="member-title">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-5">
+        <p class="t-eyebrow">Becoming a member</p>
+        <h2 id="member-title" data-split>Five steps into the family of God</h2>
+        <p class="lead" data-animate="rise">Membership is open to everyone who accepts Jesus Christ and follows His Word (Article 7). It is a walk of faith, not a form to fill in.</p>
+        <figure class="t-scripture mt-4" data-animate="rise">
+          <blockquote><p class="t-verse">That if thou shalt confess with thy mouth the Lord Jesus, and shalt believe in thine heart that God hath raised him from the dead, thou shalt be saved.</p></blockquote>
+          <figcaption class="t-ref">Romans 10:9</figcaption>
+        </figure>
+        <a class="btn btn-outline-royal mt-4" href="/know-jesus/" data-animate="rise">New to faith? Start here {% icon "arrow-right", "t-icon-arrow" %}</a>
+      </div>
+      <div class="col-lg-7">
+        <ol class="t-vsteps" data-animate="rise">
+          {%- for s in terin.membership %}
+          <li><h3>{{ s.title }}</h3><p>{{ s.text }}</p></li>
+          {%- endfor %}
+        </ol>
+        <div class="t-testimony-ph" data-animate="rise">
+          {% icon "file-earmark-arrow-down" %}
+          <div>
+            <h3>Membership form (PDF)</h3>
+            <p>A printable membership form will be available here to download. <span class="t-tbc">to be supplied</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{#- ================= BAPTISM & MARRIAGE ================= -#}
+<section class="t-section t-parchment" id="baptism" aria-labelledby="baptism-title">
+  <div class="container">
+    <div class="t-section-head t-section-head--center">
+      <p class="t-eyebrow">Ordinances</p>
+      <h2 id="baptism-title" data-split>Baptism and church marriage</h2>
+      <p class="lead">The Worship &amp; Intercessors department teaches candidates from the Word, prepares them and leads both services.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6" data-animate="rise">
+        <article class="t-objective h-100">
+          <span class="t-feature__icon">{% icon "droplet" %}</span>
+          <h3>Believer's baptism</h3>
+          <p>Baptism is a public testimony that you have repented and put your faith in Jesus Christ. Candidates meet with the Worship department to study what baptism means before the service.</p>
+          <span class="t-ref">Acts 2:38 · Matthew 28:19</span>
+        </article>
+      </div>
+      <div class="col-md-6" data-animate="rise">
+        <article class="t-objective h-100">
+          <span class="t-feature__icon">{% icon "heart" %}</span>
+          <h3>Church marriage</h3>
+          <p>Couples are prepared with teaching on Christian marriage and family life, then joined before God and the congregation, as the bylaws on marriage describe.</p>
+          <span class="t-ref">Hebrews 13:4 · Genesis 2:24</span>
+        </article>
+      </div>
+    </div>
+    <p class="text-center mt-4 mb-0"><a class="t-link-arrow" href="#volunteer">Tell us you would like to prepare {% icon "arrow-right" %}</a></p>
+  </div>
+</section>
+
+{#- ================= SIGN UP (multi-step) ================= -#}
+<section class="t-section" id="volunteer" aria-labelledby="vol-title">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <p class="t-eyebrow">Sign up</p>
+        <h2 id="vol-title" data-split>Tell us how you would like to serve</h2>
+        <p class="lead" data-animate="rise">Three short steps. A revival team leader or department leader near you will contact you, usually within a week.</p>
+        <ul class="list-unstyled d-grid gap-2 mt-4 text-slate" data-animate="rise">
+          <li class="d-flex gap-2"><span class="text-royal">{% icon "shield-check" %}</span><span>Your details are only shared with the leaders who will follow up.</span></li>
+          <li class="d-flex gap-2"><span class="text-royal">{% icon "cloud-check" %}</span><span>Your answers are saved on this device until you send them.</span></li>
+        </ul>
+      </div>
+      <div class="col-lg-8">
+        <div class="t-respond t-respond--outline">
+          <form class="t-form" {% set formName = "get-involved" %}{% include "partials/netlify-form-attrs.njk" %} data-steps data-draft="get-involved" aria-label="Get involved sign-up">
+            <input type="hidden" name="form-name" value="get-involved">
+            {% include "partials/draft-note.njk" %}
+            <ol class="t-stepper" data-steps-progress aria-label="Progress">
+              <li>About you</li>
+              <li>How you will serve</li>
+              <li>Review &amp; send</li>
+            </ol>
+
+            <fieldset class="t-step" data-step>
+              <legend>About you</legend>
+              <div class="row g-3">
+                <div class="col-sm-6">
+                  <div class="form-floating">
+                    <input class="form-control" id="g-name" name="name" placeholder="Your name" autocomplete="name" required>
+                    <label for="g-name">Your name<span class="t-req" aria-hidden="true">*</span></label>
+                    <div class="invalid-feedback">Please tell us your name.</div>
+                  </div>
+                </div>
+                <div class="col-sm-6">
+                  <div class="form-floating">
+                    <input class="form-control" id="g-phone" name="phone" type="tel" placeholder="Phone" autocomplete="tel" required pattern="[0-9+ \(\)\-]{9,18}">
+                    <label for="g-phone">Phone or WhatsApp<span class="t-req" aria-hidden="true">*</span></label>
+                    <div class="invalid-feedback">Please enter a number we can reach you on.</div>
+                  </div>
+                </div>
+                <div class="col-sm-6">
+                  <div class="form-floating">
+                    <input class="form-control" id="g-email" name="email" type="email" placeholder="Email" autocomplete="email">
+                    <label for="g-email">Email (optional)</label>
+                    <div class="invalid-feedback">Please check the email address.</div>
+                  </div>
+                </div>
+                <div class="col-sm-6">
+                  <div class="form-floating">
+                    <input class="form-control" id="g-cong" name="congregation" placeholder="Congregation or area" required>
+                    <label for="g-cong">Your congregation or area<span class="t-req" aria-hidden="true">*</span></label>
+                    <div class="invalid-feedback">Please tell us where you worship or live.</div>
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="t-step" data-step>
+              <legend>How you will serve</legend>
+              <fieldset class="t-chips mb-4" data-required-group data-review-label="I would like to">
+                <legend>I would like to<span class="t-req" aria-hidden="true">*</span></legend>
+                {%- for c in ["Become a member", "Be baptised", "Prepare for church marriage", "Join a department", "Volunteer at events", "Start a fellowship"] %}
+                <input type="checkbox" id="g-want-{{ loop.index }}" name="interest" value="{{ c }}"><label for="g-want-{{ loop.index }}">{% icon "check2" %}{{ c }}</label>
+                {%- endfor %}
+                <div class="invalid-feedback w-100">Please choose at least one.</div>
+              </fieldset>
+              <fieldset class="t-chips mb-4" data-review-label="Departments">
+                <legend>Departments (optional)</legend>
+                {%- for d in terin.departments %}
+                <input type="checkbox" id="g-dept-{{ loop.index }}" name="departments" value="{{ d.name }}"><label for="g-dept-{{ loop.index }}">{% icon "check2" %}{{ d.name }}</label>
+                {%- endfor %}
+              </fieldset>
+              <fieldset class="t-chips" data-review-label="Ways to help">
+                <legend>Ways to help at events (optional)</legend>
+                {%- for r in involve.roles %}
+                <input type="checkbox" id="g-role-{{ loop.index }}" name="roles" value="{{ r }}"><label for="g-role-{{ loop.index }}">{% icon "check2" %}{{ r }}</label>
+                {%- endfor %}
+              </fieldset>
+            </fieldset>
+
+            <fieldset class="t-step" data-step>
+              <legend>Review &amp; send</legend>
+              <fieldset class="t-chips mb-3" data-review-label="Available">
+                <legend>When are you usually available?</legend>
+                {%- for a in involve.availability %}
+                <input type="checkbox" id="g-av-{{ loop.index }}" name="availability" value="{{ a }}"><label for="g-av-{{ loop.index }}">{% icon "check2" %}{{ a }}</label>
+                {%- endfor %}
+              </fieldset>
+              <div class="form-floating mb-3">
+                <textarea class="form-control" id="g-skills" name="skills" placeholder="Skills" style="height: 110px" maxlength="600" data-charcount></textarea>
+                <label for="g-skills">Skills or anything else we should know (optional)</label>
+              </div>
+              <p class="t-eyebrow mb-2">Your answers</p>
+              <dl class="t-review" data-review></dl>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="g-consent" name="consent" value="yes" required>
+                <label class="form-check-label" for="g-consent">TERIn leaders may contact me about serving.</label>
+                <div class="invalid-feedback">Please confirm so we can reach you.</div>
+              </div>
+            </fieldset>
+
+            <div class="t-hp" aria-hidden="true"><label>Leave empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+            <div class="t-step-nav">
+              <button class="btn btn-outline-royal" type="button" data-step-prev hidden>{% icon "arrow-left" %} Back</button>
+              <button class="btn btn-primary" type="button" data-step-next hidden>Next {% icon "arrow-right", "t-icon-arrow" %}</button>
+              <button class="btn btn-primary" type="submit">Send {% icon "arrow-right", "t-icon-arrow" %}</button>
+            </div>
+          </form>
+          <div class="t-form-success" data-success hidden>
+            <span class="t-form-success__icon">{% icon "check2" %}</span>
+            <h3>Thank you for answering the call</h3>
+            <p>A leader near you will be in touch soon. "Whatsoever ye do, do it heartily, as to the Lord" (Colossians 3:23).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{#- ================= FAQ ================= -#}
+<section class="t-section t-parchment" id="questions" aria-labelledby="gifaq-title">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <p class="t-eyebrow">Questions</p>
+        <h2 id="gifaq-title" data-split>Before you sign up</h2>
+        <p class="lead">Anything else? <a href="/contact/">Contact us</a> or message us on WhatsApp.</p>
+      </div>
+      <div class="col-lg-8">
+        <div class="accordion t-accordion" id="giFaq">
+          {%- for f in faq %}
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button{% if not loop.first %} collapsed{% endif %}" type="button" data-bs-toggle="collapse" data-bs-target="#gfaq{{ loop.index }}" aria-expanded="{{ 'true' if loop.first else 'false' }}" aria-controls="gfaq{{ loop.index }}">{{ f.q }}</button></h3>
+            <div id="gfaq{{ loop.index }}" class="accordion-collapse collapse{% if loop.first %} show{% endif %}" data-bs-parent="#giFaq"><div class="accordion-body">{{ f.a }}</div></div>
+          </div>
+          {%- endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,280 @@
+// =========================================================
+// Phase 2: leadership tiers, people, ministries, outreach
+// =========================================================
+
+// ---------- Images (stand-ins and placeholders) ----------
+.t-photo,
+.t-ph-img { display: block; width: 100%; height: auto; background: $terin-navy-2; }
+
+// ---------- Page hero with a background photo ----------
+.t-page-hero--image {
+  .t-page-hero__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -3;
+    img { width: 100%; height: 100%; object-fit: cover; }
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba($terin-navy, 0.94) 0%, rgba($terin-navy, 0.78) 45%, rgba($terin-navy, 0.35) 100%),
+        linear-gradient(0deg, rgba($terin-navy, 0.7), rgba($terin-navy, 0) 50%);
+    }
+    @include media-breakpoint-down(md) { &::after { background: rgba($terin-navy, 0.82); } }
+  }
+  .t-page-hero__globe { display: none; }
+}
+
+// ---------- Five assemblies (tabs shaped as a pyramid) ----------
+.t-tiers {
+  display: grid;
+  gap: 2rem;
+  align-items: start;
+  @include media-breakpoint-up(lg) { grid-template-columns: 0.9fr 1.1fr; gap: 3.5rem; }
+
+  &__nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    li { width: 100%; display: flex; justify-content: center; }
+  }
+  &__btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: var(--w, 100%);
+    min-height: 64px;
+    padding: 0.85rem 1.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: $radius;
+    background: rgba(255, 255, 255, 0.06);
+    color: $white;
+    font-weight: 700;
+    text-align: left;
+    transition: background-color $dur ease, border-color $dur ease, transform $dur $ease-out, color $dur ease;
+    small { display: block; font-weight: 500; font-size: 0.8125rem; color: $terin-mist; }
+    .t-tiers__lvl { font-family: var(--t-font-display); font-size: 1.25rem; color: $terin-gold; }
+    &:hover { background: rgba(255, 255, 255, 0.12); transform: translateY(-2px); }
+    &.active,
+    &[aria-selected="true"] {
+      background: $terin-gold;
+      border-color: $terin-gold;
+      color: $terin-navy;
+      small, .t-tiers__lvl { color: $terin-navy; }
+    }
+    @include media-breakpoint-down(sm) { width: 100%; }
+  }
+
+  &__panel {
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    border-radius: $radius-lg;
+    background: $white;
+    color: $terin-ink;
+    box-shadow: $shadow-lg;
+    --t-heading: #{$terin-navy};
+    --t-focus: #{$terin-royal};
+    --t-fg-muted: #{$terin-slate};
+    .t-eyebrow { color: $terin-brass; }
+    h3 { font-family: var(--t-font-display); font-size: clamp(1.6rem, 1rem + 1.4vw, 2.2rem); font-weight: 600; margin-bottom: 0.75rem; }
+    .t-tiers__meta { display: flex; gap: 0.75rem; padding: 0.85rem 1rem; margin: 1rem 0 1.25rem; border-radius: $radius-sm; background: $terin-parchment; font-size: 0.9375rem; .t-icon { color: $terin-brass; margin-top: 0.25rem; } }
+    ul { padding-left: 0; list-style: none; margin: 0; display: grid; gap: 0.6rem; }
+    li { display: flex; gap: 0.6rem; .t-icon { color: $terin-royal; margin-top: 0.3rem; flex-shrink: 0; } }
+  }
+}
+
+// ---------- Person card with duty ----------
+.t-person {
+  &__photo { box-shadow: $shadow-sm; }
+  &__duty { margin: 0.5rem auto 0; max-width: 28ch; font-size: 0.875rem; color: var(--t-fg-muted); }
+  &--compact .t-person__photo { max-width: 160px; margin-inline: auto; border-radius: 50%; }
+  &__office { display: block; margin-top: 0.15rem; font-weight: 500; color: var(--t-fg-muted); }
+  // An office waiting to be filled
+  &__vacant {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(135deg, rgba($terin-navy, 0.035) 0 10px, transparent 10px 20px), var(--t-surface);
+    border: 2px dashed rgba($terin-navy, 0.18);
+    border-radius: inherit;
+    color: rgba($terin-navy, 0.35);
+    font-size: clamp(2.5rem, 6vw, 4rem);
+  }
+  &--vacant .t-person__photo { box-shadow: none; }
+  &--vacant .t-person__name { color: var(--t-fg-muted); font-style: italic; font-weight: 500; }
+}
+
+// ---------- Small role list (CPC, department committees) ----------
+.t-roster {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  @include media-breakpoint-up(sm) { grid-template-columns: repeat(2, 1fr); }
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.85rem 1rem;
+    border-radius: $radius;
+    border: 1px solid var(--t-rule);
+    background: var(--t-surface);
+  }
+  &__avatar {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: $terin-navy;
+    color: $terin-gold;
+    font-family: var(--t-font-display);
+    font-weight: 600;
+    font-size: 1.05rem;
+  }
+  strong { display: block; color: var(--t-heading); font-size: 0.9875rem; }
+  span.t-roster__role { display: block; font-size: 0.8125rem; color: var(--t-fg-muted); }
+}
+
+// ---------- Ministry cards (hub) ----------
+.t-ministry {
+  .t-card__media { aspect-ratio: 16 / 10; }
+  &__icon {
+    position: absolute;
+    left: 1rem;
+    bottom: -22px;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    background: $terin-navy;
+    color: $terin-gold;
+    font-size: 1.3rem;
+    box-shadow: $shadow;
+  }
+  .t-card__media { overflow: visible; }
+  .t-card__media > img, .t-card__media > .t-ph { border-radius: $radius-lg $radius-lg 0 0; }
+  .t-card__body { padding-top: 2.1rem; }
+}
+
+// ---------- Service panels ----------
+.t-service {
+  height: 100%;
+  padding: 1.75rem;
+  border-radius: $radius-lg;
+  border: 1px solid var(--t-rule);
+  background: var(--t-surface);
+  .t-feature__icon { margin-bottom: 1rem; }
+  h3 { font-size: 1.1875rem; margin-bottom: 0.4rem; }
+  p { color: var(--t-fg-muted); font-size: 0.9875rem; }
+}
+
+// ---------- Programme list ----------
+.t-programme {
+  display: flex;
+  gap: 1rem;
+  padding: 1.25rem;
+  border-radius: $radius;
+  background: $white;
+  border: 1px solid $terin-parchment-2;
+  height: 100%;
+  flex-direction: column;
+  gap: 0.35rem;
+  &__when { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: $terin-brass; &::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: $terin-gold; } }
+  h3 { font-size: 1.0625rem; margin-bottom: 0.2rem; }
+  p { margin: 0; color: $terin-slate; font-size: 0.9375rem; }
+}
+
+// ---------- Gallery strip ----------
+.t-gallery-strip {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(2, 1fr);
+  @include media-breakpoint-up(md) { grid-template-columns: repeat(3, 1fr); }
+  .t-tile { aspect-ratio: 4 / 3; }
+}
+
+// ---------- Testimony placeholder (no invented quotes) ----------
+.t-testimony-ph {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+  padding: 1.75rem;
+  border: 2px dashed rgba($terin-amber, 0.7);
+  border-radius: $radius-lg;
+  background: rgba($terin-gold, 0.08);
+  .t-icon { font-size: 2rem; color: $terin-brass; flex-shrink: 0; }
+  h3 { font-size: 1.125rem; margin-bottom: 0.25rem; }
+  p { margin: 0; color: $terin-slate; }
+}
+
+// ---------- Outreach areas (alternating media + text) ----------
+.t-area {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+  padding: clamp(2rem, 4vw, 3rem) 0;
+  @include media-breakpoint-up(lg) {
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    &:nth-child(even) .t-area__media { order: 2; }
+  }
+  & + & { border-top: 1px solid var(--t-rule); }
+  &__media {
+    position: relative;
+    border-radius: $radius-xl;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    box-shadow: $shadow-lg;
+    img { width: 100%; height: 100%; object-fit: cover; }
+  }
+  &__icon { position: absolute; left: 1.25rem; top: 1.25rem; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 18px; background: rgba($terin-navy, 0.85); backdrop-filter: blur(6px); color: $terin-gold; font-size: 1.4rem; }
+  h3 { font-family: var(--t-font-display); font-weight: 600; font-size: clamp(1.75rem, 1rem + 1.8vw, 2.5rem); margin-bottom: 0.75rem; }
+  ul { list-style: none; padding: 0; margin: 1.25rem 0; display: grid; gap: 0.5rem; }
+  li { display: flex; gap: 0.6rem; .t-icon { color: $terin-royal; margin-top: 0.3rem; } }
+}
+
+// ---------- Project tracker ----------
+.t-project {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1.5rem;
+  border-radius: $radius-lg;
+  border: 1px solid var(--t-rule);
+  background: var(--t-surface);
+  transition: transform 0.5s $ease-out, box-shadow 0.5s $ease-out;
+  &:hover { transform: translateY(-4px); box-shadow: $shadow; }
+  &__top { display: flex; justify-content: space-between; gap: 0.75rem; align-items: center; margin-bottom: 1rem; }
+  h3 { font-size: 1.125rem; margin-bottom: 0.4rem; }
+  p { color: var(--t-fg-muted); font-size: 0.9375rem; }
+  &__meta { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin-top: auto; padding-top: 0.75rem; font-size: 0.8125rem; color: var(--t-fg-muted); .t-icon { color: var(--t-accent); margin-right: 0.3rem; } }
+  .progress { --bs-progress-height: 8px; --bs-progress-bg: #{$terin-parchment-2}; --bs-progress-bar-bg: #{$terin-royal}; border-radius: 50rem; margin-top: 0.5rem; }
+  .progress-bar.is-done { background-color: #1a6b43; }
+  &__pct { display: flex; justify-content: space-between; font-size: 0.8125rem; font-weight: 700; color: $terin-navy; }
+}
+.t-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 50rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  &::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  &--planned { background: rgba($terin-gold, 0.2); color: $terin-brass; }
+  &--ongoing { background: rgba($terin-royal, 0.1); color: $terin-royal; }
+  &--completed { background: rgba(#1f7a4d, 0.12); color: #1a6b43; }
+}

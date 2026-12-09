@@ -1,0 +1,50 @@
+<div class="offcanvas offcanvas-end t-mobile t-dark" tabindex="-1" id="mobileMenu" aria-label="Menu" data-lenis-prevent{{ chromeLang | safe }}>
+  <div class="offcanvas-header">
+    <a class="t-brand" href="/">
+      {% image "src/assets/img/brand/terin-emblem.png", "", "44px", "lazy", "t-brand__mark", [52, 104, 156] %}
+      <span class="t-brand__text"><span class="t-brand__short">{{ site.shortName }}</span><span class="visually-hidden"> {{ site.name }}</span></span>
+    </a>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close menu">{% icon "x-lg" %}</button>
+  </div>
+  <div class="offcanvas-body">
+    <button class="t-mobile__search" type="button" data-bs-toggle="modal" data-bs-target="#searchModal">{% icon "search" %} Search the site</button>
+
+    <nav aria-label="Mobile">
+      <ul class="t-mobile__nav">
+        {%- for item in nav.main %}
+        <li>
+          {%- if item.mega %}
+          <button class="t-mobile__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#m-{{ item.id }}" aria-expanded="false" aria-controls="m-{{ item.id }}">{{ item.label }} {% icon "chevron-down" %}</button>
+          <div class="collapse" id="m-{{ item.id }}">
+            <ul class="t-mobile__sub">
+              {%- for link in item.mega.links %}
+              <li><a href="{{ link.url }}"{% if page.url == link.url %} aria-current="page"{% endif %}>{% icon link.icon %}{{ link.label }}</a></li>
+              {%- endfor %}
+              <li><a href="{{ item.mega.feature.cta.url }}">{% icon "arrow-right" %}{{ item.mega.feature.title }}</a></li>
+            </ul>
+          </div>
+          {%- else %}
+          <a class="t-mobile__link" href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.label }}</a>
+          {%- endif %}
+        </li>
+        {%- endfor %}
+        <li><a class="t-mobile__link" href="/prayer/">Prayer Request</a></li>
+      </ul>
+    </nav>
+
+    <div class="t-mobile__ctas">
+      <a class="btn btn-outline-light" href="/know-jesus/">Know Jesus</a>
+      <a class="btn btn-gold" href="/give/">Give</a>
+    </div>
+
+    <div class="t-mobile__contact">
+      <a href="{{ site.contact.phone | telHref }}">{% icon "telephone" %}Call</a>
+      <a href="{{ site.contact.whatsapp | waHref }}">{% icon "whatsapp" %}WhatsApp</a>
+      <a href="mailto:{{ site.contact.email }}">{% icon "envelope" %}Email</a>
+    </div>
+    {%- if languages.built.length %}
+    <div class="t-mobile__langs">{% set lsClass = "t-langswitch--mobile" %}{% include "partials/lang-switch.njk" %}</div>
+    {%- endif %}
+    <p class="t-mobile__meet">{% for m in site.meetings %}{{ m.label }} · {{ m.time }}{% if not loop.last %}<br>{% endif %}{% endfor %}</p>
+  </div>
+</div>

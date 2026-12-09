@@ -1,0 +1,29 @@
+# Rebuilds the live site once a week so "upcoming" and "past" events, countdowns and calendar files stay exact.
+# Visitors' browsers already hide events that have ended between builds.
+#
+# Setup (once): Netlify → Site configuration → Build & deploy → Build hooks → Add build hook
+# ("Weekly rebuild", branch main), then in GitHub → Settings → Secrets and variables → Actions
+# add a secret named NETLIFY_BUILD_HOOK with the hook URL.
+#
+# Each production deploy uses 15 Netlify credits (Free plan: 300 a month), so keep this weekly, not daily.
+# Run it by hand any time from the Actions tab ("Run workflow").
+
+name: Weekly rebuild
+
+on:
+  schedule:
+    - cron: "30 21 * * 0" # Sunday 21:30 UTC = Monday 00:30 in Kampala, after the weekend's services
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger a Netlify production build
+        env:
+          HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then echo "NETLIFY_BUILD_HOOK secret is not set"; exit 1; fi
+          curl -fsS -X POST -d '{}' "$HOOK"

@@ -1,0 +1,36 @@
+// Visible focus for keyboard users — royal on light, gold on dark.
+:focus-visible {
+  outline: 3px solid var(--t-focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.btn:focus-visible,
+.btn:first-child:active:focus-visible { outline: 3px solid var(--t-focus); outline-offset: 4px; box-shadow: none; } // Bootstrap removes the outline on buttons; keep one ring everywhere
+.form-control:focus-visible,
+.form-select:focus-visible { outline: none; } // these use the Bootstrap focus ring
+
+// Skip link
+.t-skip {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 2000;
+  padding: 0.75rem 1.25rem;
+  border-radius: $radius-sm;
+  background: $terin-gold;
+  color: $terin-navy;
+  font-weight: 700;
+  text-decoration: none;
+  &:focus { top: 1rem; }
+}
+
+// Icons inherit size from font-size
+.t-icon {
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+  vertical-align: -0.125em;
+  fill: currentColor;
+}
+
+[hidden] { display: none !important; }

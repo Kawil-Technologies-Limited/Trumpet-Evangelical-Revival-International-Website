@@ -1,0 +1,74 @@
+{#- Every page sets: title, description. Optional: fullTitle, ogImage, ogType, noindex, breadcrumb, schema, pageType -#}
+{%- set pageTitle = fullTitle if fullTitle else ((title + " | " + site.shortName) if title else site.name) -%}
+{%- set pageDesc = description or site.description -%}
+{%- set canonical = page.url | absoluteUrl(site.url) -%}
+{#- Share image: explicit ogImage → the page's photo (1200×630 crop) → the sermon's YouTube thumbnail → default -#}
+{%- set ogPhotoKey = photo or (hero.photo if hero else "") -%}
+{%- set ogPhoto = photos[ogPhotoKey] if ogPhotoKey else null -%}
+{%- set ytId = (youtube | youtubeId) if youtube else "" -%}
+{#- A photo uploaded through the admin wins over the stand-ins -#}
+{%- set ogUp = ((image or (hero.image if hero else "")) | uploadUrl(1200)) if (image or (hero and hero.image)) else null -%}
+{%- if ogUp and not ogImage %}{% set ogPhoto = null %}{% endif -%}
+{%- set ogImg = (ogImage | absoluteUrl(site.url)) if ogImage else ((ogUp.url | absoluteUrl(site.url)) if ogUp else (("https://images.unsplash.com/" + ogPhoto.id + "?auto=format&fit=crop&w=1200&h=630&q=75") if ogPhoto else (("https://i.ytimg.com/vi/" + ytId + "/maxresdefault.jpg") if ytId else ("/og/terin-default.jpg" | absoluteUrl(site.url))))) -%}
+{%- set ogW = (ogUp.width if (ogUp and not ogImage) else (1280 if (ytId and not ogImage and not ogPhoto) else 1200)) -%}
+{%- set ogH = (ogUp.height if (ogUp and not ogImage) else (720 if (ytId and not ogImage and not ogPhoto) else 630)) -%}
+{%- set ogAlt = ogImageAlt or ((alt or title) if (ogUp and not ogImage) else (ogPhoto.alt if (ogPhoto and not ogImage) else (site.name + " — " + site.tagline))) -%}
+  <title>{{ pageTitle }}</title>
+  <meta name="description" content="{{ pageDesc }}">
+  <link rel="canonical" href="{{ canonical }}">
+  {#- Translations: English + every published language with a two-letter code (see _data/languages.js) -#}
+  {%- if translationKey and languages.built.length %}
+  {%- set altLangs = languages.built | where("reviewed", true) %}
+  {%- if altLangs.length %}
+  <link rel="alternate" hreflang="en" href="{{ ('en' | langUrl(translationKey, i18n)) | absoluteUrl(site.url) }}">
+  {%- for l in altLangs %}{% if l.hreflang %}
+  <link rel="alternate" hreflang="{{ l.hreflang }}" href="{{ (l.code | langUrl(translationKey, i18n)) | absoluteUrl(site.url) }}">
+  {%- endif %}{% endfor %}
+  <link rel="alternate" hreflang="x-default" href="{{ ('en' | langUrl(translationKey, i18n)) | absoluteUrl(site.url) }}">
+  {%- endif %}
+  {%- endif %}
+  {%- if noindex or not site.isProduction %}
+  <meta name="robots" content="noindex, nofollow">
+  {%- else %}
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  {%- endif %}
+  <meta property="og:type" content="{{ ogType or 'website' }}">
+  <meta property="og:site_name" content="{{ site.name }}">
+  {%- if not htmlLang %}
+  <meta property="og:locale" content="{{ site.locale }}">
+  {%- elif ogLocale %}
+  <meta property="og:locale" content="{{ ogLocale }}">
+  {%- endif %}
+  <meta property="og:title" content="{{ ogTitle or pageTitle }}">
+  <meta property="og:description" content="{{ pageDesc }}">
+  <meta property="og:url" content="{{ canonical }}">
+  <meta property="og:image" content="{{ ogImg }}">
+  <meta property="og:image:width" content="{{ ogW }}">
+  <meta property="og:image:height" content="{{ ogH }}">
+  <meta property="og:image:alt" content="{{ ogAlt }}">
+  {%- if ogType == "article" and page.date %}
+  <meta property="article:published_time" content="{{ page.date | isoDate }}">
+  {%- if catalog.newsCategories[category] %}<meta property="article:section" content="{{ catalog.newsCategories[category].label }}">{% endif %}
+  {%- endif %}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ ogTitle or pageTitle }}">
+  <meta name="twitter:description" content="{{ pageDesc }}">
+  <meta name="twitter:image" content="{{ ogImg }}">
+  <meta name="twitter:image:alt" content="{{ ogAlt }}">
+  <link rel="alternate" type="application/atom+xml" title="TERIn news and devotionals" href="/feed.xml">
+  {%- if page.url | startsWith("/devotionals/") %}
+  <link rel="alternate" type="application/rss+xml" title="TERIn weekly devotional" href="/devotionals/feed.xml">
+  {%- endif %}
+  {%- if page.url | startsWith("/sermons/") %}
+  <link rel="alternate" type="application/rss+xml" title="TERIn sermons podcast" href="/podcast.xml">
+  {%- endif %}
+  {%- if site.verification.google %}
+  <meta name="google-site-verification" content="{{ site.verification.google }}">
+  {%- endif %}
+  {%- if site.verification.bing %}
+  <meta name="msvalidate.01" content="{{ site.verification.bing }}">
+  {%- endif %}
+  {%- if site.isProduction and site.analytics.ga4 %}
+  <meta name="terin-ga4" content="{{ site.analytics.ga4 }}">
+  {%- endif %}
+  <script type="application/ld+json">{{ { url: page.url, title: pageTitle, description: pageDesc, breadcrumb: breadcrumb, schema: schema, pageType: pageType, faq: faq } | schemaGraph(site) | safe }}</script>

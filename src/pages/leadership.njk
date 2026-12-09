@@ -1,0 +1,227 @@
+---
+title: Leadership & Structure
+description: "Servant leadership the first-century way: TERIn's five assemblies, its Executive Committee, Central Planning Committee and regional chairpersons."
+hideFooterCta: true
+breadcrumb:
+  - label: About
+    url: /about/
+  - label: Leadership & Structure
+hero:
+  eyebrow: Leadership & structure
+  title: Brethren who serve
+  lead: TERIn is led the first-century way. Faithful members are chosen by their congregations to serve, without titles, salaries or special garb, so that the church stays true to the Word.
+  verse:
+    text: Neither as being lords over God's heritage, but being ensamples to the flock.
+    ref: 1 Peter 5:3
+---
+{#- ================= FIRST-CENTURY MODEL ================= -#}
+<section class="t-section" aria-labelledby="model-title">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6">
+        <p class="t-eyebrow">The first-century model</p>
+        <h2 id="model-title" data-split>Leaders who are brothers and sisters</h2>
+        <p class="lead" data-animate="rise">Jesus left twelve men in charge of the first congregations. They appointed elders such as young Timothy to see that what was decided was carried out, not as lords, but as brothers keeping the church faithful to Scripture.</p>
+        <p data-animate="rise">For the sake of unity and good order, faithful, experienced and devoted members are elected as <strong>revival team leaders</strong>. From them, each assembly elects an executive: a Chairperson, Vice Chairperson, General Secretary, Vice Secretary and Treasurer. Leaders receive no salary (Article 15); only transport for essential duties may be refunded.</p>
+      </div>
+      <div class="col-lg-6" data-animate="rise">
+        <div class="t-fc t-dark">
+          {%- for f in terin.firstCentury %}
+          <div class="t-fc__item">
+            {% icon f.icon %}
+            <h3>{{ f.title }}</h3>
+            <p>{{ f.text }}</p>
+          </div>
+          {%- endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{#- ================= FIVE ASSEMBLIES ================= -#}
+<section class="t-section t-section--dawn t-dark" aria-labelledby="tiers-title">
+  <div class="t-rays" aria-hidden="true"></div>
+  <div class="container position-relative">
+    <div class="t-section-head">
+      <p class="t-eyebrow">Organisation structure</p>
+      <h2 id="tiers-title" data-split>Five assemblies, one body</h2>
+      <p class="lead mb-0">From the local branch to the Central Assembly, every level is led by revival team leaders. Choose a level to see who sits in it and what it does.</p>
+    </div>
+    <div class="t-tiers">
+      <ul class="t-tiers__nav" role="tablist" aria-label="Assemblies" aria-orientation="vertical">
+        {%- for a in leadership.assemblies %}
+        <li role="presentation">
+          <button class="t-tiers__btn{% if loop.first %} active{% endif %}" style="--w: {{ 48 + loop.index0 * 13 }}%" id="tier-{{ a.id }}-tab" data-bs-toggle="pill" data-bs-target="#tier-{{ a.id }}" type="button" role="tab" aria-controls="tier-{{ a.id }}" aria-selected="{{ 'true' if loop.first else 'false' }}"{% if not loop.first %} tabindex="-1"{% endif %}>
+            <span>{{ a.name }}<small>{{ "Highest organ" if loop.first else ("Local congregation" if loop.last else "Level " + loop.index) }}</small></span>
+            <span class="t-tiers__lvl" aria-hidden="true">{{ loop.index }}</span>
+          </button>
+        </li>
+        {%- endfor %}
+      </ul>
+      <div class="tab-content">
+        {%- for a in leadership.assemblies %}
+        <div class="tab-pane fade{% if loop.first %} show active{% endif %} t-tiers__panel" id="tier-{{ a.id }}" role="tabpanel" aria-labelledby="tier-{{ a.id }}-tab" tabindex="0">
+          <p class="t-eyebrow">Level {{ loop.index }} of 5</p>
+          <h3>{{ a.name }}</h3>
+          <p class="mb-0">{{ a.who }}</p>
+          <div class="t-tiers__meta">{% icon "calendar-event" %}<span><strong>Meets:</strong> {{ a.meets }}</span></div>
+          <ul>
+            {%- for d in a.does %}<li>{% icon "check2" %}<span>{{ d }}</span></li>{% endfor %}
+          </ul>
+        </div>
+        {%- endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{#- ================= EXECUTIVE COMMITTEE ================= -#}
+<section class="t-section" aria-labelledby="exec-title">
+  <div class="container">
+    <div class="t-section-head t-section-head--split">
+      <div>
+        <p class="t-eyebrow">Executive Committee</p>
+        <h2 id="exec-title" data-split>The Executive Committee</h2>
+        <p class="lead mb-0">Elected from the Central Assembly, the Executive Committee is the highest authority of TERIn, supported by the Central Planning Committee.</p>
+      </div>
+    </div>
+    <div class="row g-4">
+      {%- for p in leadership.executive %}
+      <div class="col-6 col-md-4 col-lg-3" data-animate="rise">
+        {%- set pTone = "navy" if loop.index0 % 2 == 0 else "royal" %}{% include "partials/person-card.njk" %}
+      </div>
+      {%- endfor %}
+    </div>
+    <div class="row g-4 mt-4">
+      <div class="col-lg-5">
+        <h3 class="h4">What the Executive Committee does</h3>
+      </div>
+      <div class="col-lg-7">
+        <ul class="list-unstyled d-grid gap-2 m-0">
+          {%- for d in leadership.executiveDuties %}
+          <li class="d-flex gap-2"><span class="text-royal">{% icon "check2-circle" %}</span><span>{{ d }}</span></li>
+          {%- endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+{#- ================= CPC ================= -#}
+<section class="t-section t-parchment" id="cpc" aria-labelledby="cpc-title">
+  <div class="container">
+    <div class="t-section-head t-section-head--split">
+      <div>
+        <p class="t-eyebrow">Department of Planning</p>
+        <h2 id="cpc-title" data-split>Central Planning Committee</h2>
+        <p class="lead mb-0">Formed at the Central Assembly, the CPC keeps TERIn's mission, vision and strategy clear, and its mobilisers carry the work into every region. It prepared Vision 2050, TERIn's strategic plan for 2026 to 2050.</p>
+      </div>
+    </div>
+    <div class="row g-4">
+      {%- for p in leadership.cpc.members %}
+      <div class="col-6 col-md-4 col-lg-3" data-animate="rise">
+        {%- set pTone = "royal" if loop.index0 % 2 == 0 else "navy" %}{% include "partials/person-card.njk" %}
+      </div>
+      {%- endfor %}
+    </div>
+    <h3 class="h4 mt-5 mb-4">What the CPC does</h3>
+    <div class="row g-3">
+      {%- for r in leadership.cpc.roles %}
+      <div class="col-sm-6 col-lg-4" data-animate="rise">
+        <div class="t-service">
+          <span class="t-feature__icon">{% icon r.icon %}</span>
+          <h4 class="h5">{{ r.title }}</h4>
+          <p class="mb-0">{{ r.text }}</p>
+        </div>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+{#- ================= REGIONAL ASSEMBLY CHAIRPERSONS (not executives) ================= -#}
+<section class="t-section" id="regions" aria-labelledby="regions-title">
+  <div class="container">
+    <div class="t-section-head t-section-head--split">
+      <div>
+        <p class="t-eyebrow">Regional Assembly chairpersons</p>
+        <h2 id="regions-title" data-split>Shepherding the regions</h2>
+        <p class="lead mb-0">Each Regional Assembly chooses a chairperson to lead the revival team leaders of its districts. Regional chairpersons serve their regions; they are not members of the Executive Committee.</p>
+      </div>
+      <a class="btn btn-outline-royal" href="/contact/#regions">Contact a region {% icon "arrow-right", "t-icon-arrow" %}</a>
+    </div>
+    <div class="row g-4 justify-content-center">
+      {%- for r in leadership.regional %}
+      {%- set p = { name: r.name, role: r.regionName, photo: r.photo, vacant: r.vacant } %}
+      <div class="col-6 col-md-4 col-lg-3" data-animate="rise">
+        {%- set pTone = "navy" if loop.index0 % 2 == 0 else "royal" %}{% set pCompact = true %}{% include "partials/person-card.njk" %}{% set pCompact = false %}
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+{#- ================= QUALIFICATIONS & TERMS ================= -#}
+<section class="t-section t-parchment" aria-labelledby="qual-title">
+  <div class="container">
+    <div class="t-section-head t-section-head--center">
+      <p class="t-eyebrow">Who may lead</p>
+      <h2 id="qual-title" data-split>Capable, faithful men and women of God</h2>
+    </div>
+    <div class="row g-4">
+      {%- for q in leadership.qualifications %}
+      <div class="col-md-4" data-animate="rise">
+        <article class="t-objective">
+          <span class="t-feature__icon">{% icon "patch-check" %}</span>
+          <h3>{{ q.title }}</h3>
+          <p>{{ q.text }}</p>
+          <span class="t-ref">{{ q.ref }}</span>
+        </article>
+      </div>
+      {%- endfor %}
+    </div>
+    <div class="t-scripture mt-5" data-animate="rise">
+      <blockquote><p class="t-verse">Let no man despise thy youth; but be thou an example of the believers, in word, in conversation, in charity, in spirit, in faith, in purity.</p></blockquote>
+      <p class="t-ref mb-0">1 Timothy 4:12</p>
+    </div>
+    <p class="text-slate mt-4 mb-0 t-measure">A leader serves for as long as they can carry out their duties well. A leader who falls into serious sin or cannot do the work gives up the post, and illness or old age may also lead a leader to step down (Article 13).</p>
+  </div>
+</section>
+
+{#- ================= ELECTIONS ================= -#}
+<section class="t-section" aria-labelledby="elect-title">
+  <div class="container">
+    <div class="t-section-head">
+      <p class="t-eyebrow">Elections</p>
+      <h2 id="elect-title" data-split>How leaders are chosen</h2>
+      <p class="lead mb-0">Every office bearer is nominated and elected by the members of their own assembly, in a simple and prayerful way (Article 14).</p>
+    </div>
+    <ol class="t-steps" style="--steps: 5" data-animate="rise">
+      {%- for s in leadership.election %}
+      <li class="t-steps__item"><h3>{{ s.title }}</h3><p>{{ s.text }}</p></li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+{#- ================= CTA ================= -#}
+<section class="t-section" aria-labelledby="lead-cta-title">
+  <div class="container">
+    <div class="t-cta-band t-dark" data-animate="scale">
+      <div class="t-rays" aria-hidden="true"></div>
+      {% set cls = "t-cta-band__waves t-waves--pulse" %}{% include "svg/waves.njk" %}
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-7">
+          <p class="t-eyebrow">Get in touch</p>
+          <h2 id="lead-cta-title">Write to the General Secretary</h2>
+          <p class="lead mb-0">For church matters, delegates' questions or pastoral visits, contact the office of the General Secretary.</p>
+        </div>
+        <div class="col-lg-5 d-flex flex-wrap gap-3 justify-content-lg-end">
+          <a class="btn btn-gold btn-lg t-wave" href="/contact/">Contact us {% icon "arrow-right", "t-icon-arrow" %}</a>
+          <a class="btn btn-outline-light btn-lg" href="mailto:{{ site.contact.email }}">Email</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

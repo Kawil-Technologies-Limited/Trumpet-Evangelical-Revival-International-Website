@@ -1,0 +1,133 @@
+---
+title: Privacy Notice
+description: How TERIn collects, uses and protects the personal information you share through this website, in line with Uganda's Data Protection and Privacy Act, 2019.
+hideFooterCta: true
+breadcrumb:
+  - label: Privacy
+hero:
+  eyebrow: Privacy
+  title: Your information, handled with care
+  lead: We ask only for what we need to pray with you, reply to you and serve you, and we never sell or share it for advertising.
+  verse:
+    text: Providing for honest things, not only in the sight of the Lord, but also in the sight of men.
+    ref: 2 Corinthians 8:21
+privacyForms:
+  - name: Prayer request (Prayer page and Home)
+    collects: Your request, and if you choose, your name, phone or WhatsApp number and how you would like to be contacted. You may stay anonymous.
+    who: The Revival Team Intercessors. If you allow it, your congregation may pray for the request, without your contact details.
+    keep: 6 months, then deleted
+  - name: Praise report
+    collects: Your report and, if you choose, your name and congregation.
+    who: The intercessors and the office of the General Secretary. It is published as a testimony only with your written permission.
+    keep: 12 months, or as long as a published testimony stays online
+  - name: Know Jesus response
+    collects: Your choice, name, phone or WhatsApp number, area and message.
+    who: A revival team leader near you, to follow up.
+    keep: 12 months
+  - name: Contact, partnership and fellowship requests
+    collects: Your name, how to reply, place and message.
+    who: The office of the General Secretary and the leaders of the region concerned.
+    keep: 12 months
+  - name: Get Involved, join a ministry and event registration
+    collects: Your name, phone, email (optional), congregation, interests, availability and any requests (such as transport).
+    who: Department and regional leaders, and event organisers.
+    keep: Event registrations 3 months after the event; other sign-ups 24 months
+  - name: Pledge
+    collects: Your name, phone, email (optional), cause, amount, frequency and date.
+    who: The Fundraising Committee and the Treasurer.
+    keep: As long as the law requires for financial records
+  - name: Weekly devotional
+    collects: Your email address.
+    who: The devotional team.
+    keep: Until you unsubscribe
+---
+{%- set sections = [
+  { id: "who", t: "Who we are" },
+  { id: "collect", t: "What we collect and why" },
+  { id: "forms", t: "Form by form" },
+  { id: "where", t: "Where it is stored" },
+  { id: "cookies", t: "Cookies and your device" },
+  { id: "services", t: "Outside services" },
+  { id: "children", t: "Children" },
+  { id: "rights", t: "Your rights" },
+  { id: "security", t: "Keeping it safe" },
+  { id: "changes", t: "Changes and contact" }
+] %}
+<section class="t-section" aria-label="Privacy notice">
+  <div class="container">
+    <div class="t-article__grid has-toc">
+      <aside class="t-toc" aria-labelledby="ptoc-title">
+        <details open>
+          <summary id="ptoc-title">On this page</summary>
+          <ol>{% for s in sections %}<li><a href="#{{ s.id }}">{{ s.t }}</a></li>{% endfor %}</ol>
+        </details>
+      </aside>
+      <div class="t-article__body">
+        <div class="t-prose t-prose--lg">
+          <p class="t-privacy"><span>{% icon "info-circle" %}</span><span><strong>Last updated 21 October 2026.</strong> This notice is a draft for TERIn's leadership to review before launch. <span class="t-tbc">to be approved</span></span></p>
+
+          <h2 id="who">Who we are</h2>
+          <p>This website belongs to <strong>{{ site.name }}</strong> ("TERIn"), {{ site.contact.address }}. TERIn decides how the personal information collected here is used, and is responsible for it under Uganda's <strong>Data Protection and Privacy Act, 2019</strong> and its regulations.</p>
+          <p>For any question about your information, write to <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>. TERIn's registration with the Personal Data Protection Office: <span class="t-tbc">registration number TBC</span></p>
+
+          <h2 id="collect">What we collect and why</h2>
+          <p>We collect only what you type into a form, so that we can pray with you, reply to you, follow up a decision for Christ, plan events and record pledges. We do not buy information about you, we do not sell or rent it, and we do not use it for advertising.</p>
+          <p>We rely on your <strong>consent</strong>, which you give with the tick box on each form. Some messages may reveal your religious beliefs or health, which the law treats with special care; we use these only for the purpose you shared them for, and only the people named below see them.</p>
+
+          <h2 id="forms">Form by form</h2>
+          <div class="t-table-wrap" role="region" aria-label="What each form collects" tabindex="0">
+            <table class="t-table" role="table">
+              <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Form</th><th role="columnheader" scope="col">What it collects</th><th role="columnheader" scope="col">Who sees it</th><th role="columnheader" scope="col">How long we keep it</th></tr></thead>
+              <tbody role="rowgroup">
+                {%- for f in privacyForms %}
+                <tr role="row"><th role="rowheader" scope="row">{{ f.name }}</th><td role="cell" data-label="What it collects">{{ f.collects }}</td><td role="cell" data-label="Who sees it">{{ f.who }}</td><td role="cell" data-label="How long we keep it">{{ f.keep }}</td></tr>
+                {%- endfor %}
+              </tbody>
+            </table>
+          </div>
+          <p>Retention periods are proposed and will be confirmed by TERIn. <span class="t-tbc">to be confirmed</span></p>
+
+          <h2 id="where">Where it is stored</h2>
+          <p>Form messages are received through <strong>Netlify</strong>, which hosts this website, and are sent by email to {{ site.contact.email }}. Netlify is a company based in the United States and stores submissions on servers outside Uganda. By sending a form you agree to this transfer. We choose established providers with strong security, limit who can read submissions and keep information only as long as set out above.</p>
+
+          <h2 id="cookies">Cookies and your device</h2>
+          <ul>
+            <li><strong>No advertising or tracking cookies.</strong></li>
+            <li><strong>Form drafts:</strong> while you type a long form, your words are saved in your own browser (local storage) so they are not lost if your connection drops. They never leave your device until you press send, and are removed once you do. Use "Clear draft" to remove them at any time.</li>
+            <li><strong>Offline pages:</strong> pages you visit may be saved on your device so they open without a connection.</li>
+            <li><strong>Visitor statistics:</strong> if enabled, we use a privacy-friendly service that does not set cookies. If we ever use Google Analytics, it will load only after you agree.</li>
+          </ul>
+
+          <h2 id="services">Outside services</h2>
+          <p>Some features use other providers. They only receive information when you use that feature:</p>
+          <ul>
+            <li><strong>KawilPay</strong> processes online gifts on its own secure page. TERIn never sees your card number or Mobile Money PIN.</li>
+            <li><strong>YouTube</strong> videos load only when you press play, using YouTube's privacy-enhanced mode.</li>
+            <li><strong>Maps</strong> are drawn with OpenStreetMap data and CARTO map tiles, which receive your IP address when the map loads. "Get directions" opens Google Maps.</li>
+            <li><strong>WhatsApp, Google Calendar and social sharing</strong> links open those services, under their own privacy policies.</li>
+            <li><strong>Search</strong> runs inside your browser; your searches are not sent to anyone.</li>
+          </ul>
+
+          <h2 id="children">Children</h2>
+          <p>Children under 18 should ask a parent or guardian before sending any form. We publish photos of children only with a parent's or guardian's written consent.</p>
+
+          <h2 id="rights">Your rights</h2>
+          <p>Under the Data Protection and Privacy Act, 2019 you may:</p>
+          <ul>
+            <li>ask what information we hold about you, and receive a copy;</li>
+            <li>ask us to correct information that is wrong;</li>
+            <li>ask us to delete your information, or to stop using it;</li>
+            <li>withdraw your consent at any time, without affecting anything done before.</li>
+          </ul>
+          <p>Write to <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a> and we will respond as soon as we can, and within the time the law allows. If you are not satisfied, you may complain to the <strong>Personal Data Protection Office</strong> at the National Information Technology Authority, Uganda (NITA-U).</p>
+
+          <h2 id="security">Keeping it safe</h2>
+          <p>The whole website uses secure HTTPS connections. Forms are protected against spam, and only the leaders named above can read submissions. If a breach ever puts your information at risk, we will act quickly and inform those affected and the authorities as the law requires.</p>
+
+          <h2 id="changes">Changes and contact</h2>
+          <p>We will update this notice when our practices change, and show the date at the top. Questions are always welcome at <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

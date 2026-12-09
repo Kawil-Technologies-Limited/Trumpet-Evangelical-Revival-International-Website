@@ -1,0 +1,23 @@
+{#- One event in the agenda list. Needs: ev (from collections.upcomingEvents), catalog, ministries, photos -#}
+{%- set er_e = ev.data %}
+{%- set er_type = catalog.eventTypes[er_e.category] %}
+{%- set er_dept = ministries.pages | findBy("slug", er_e.department) %}
+<article class="t-agenda-item" data-item data-f-type="{{ er_e.category }}" data-f-month="{{ er_e.start | monthKey }}" data-f-q="{{ [er_e.title, er_e.summary, er_e.venue.name, er_type.label, er_dept.name if er_dept] | join(' ') | lower }}" data-starts="{{ er_e.start | isoOffset }}" data-ends="{{ (er_e.end or er_e.start) | isoOffset }}"{% if er_e.sample %} data-sample{% endif %}>
+  {%- set er_b = er_e.start | evBadge(er_e.tbc) %}
+  <div class="t-event__date{% if er_e.tbc == 'date' %} t-event__date--month{% endif %}" aria-hidden="true"><span class="d">{{ er_b.d }}</span><span class="m">{{ er_b.m }}</span></div>
+  <div class="t-agenda-item__body">
+    <div class="t-agenda-item__tags">
+      <span class="t-tag">{% icon er_type.icon %}{{ er_type.label }}</span>
+      {%- if er_dept %}<span class="t-tag t-tag--soft">{{ er_dept.name }}</span>{% endif %}
+      <span class="t-live-badge">Happening now</span>
+    </div>
+    <h3 class="t-agenda-item__title"><a href="{{ ev.url }}">{{ er_e.title }}</a></h3>
+    <p class="t-agenda-item__meta"><span>{% icon "calendar-event" %}{{ er_e.start | evRange(er_e.end, er_e.tbc) }}</span><span>{% icon "clock" %}{{ er_e.start | evTimeRange(er_e.end, er_e.tbc) }}</span><span>{% icon "geo-alt" %}{{ er_e.venue.name }}</span></p>
+    <p class="t-agenda-item__text">{{ er_e.summary }}</p>
+    <div class="t-agenda-item__actions">
+      {% include "partials/add-to-calendar.njk" %}
+      <span class="t-link-arrow" aria-hidden="true">Details {% icon "arrow-right" %}</span>
+    </div>
+  </div>
+  <div class="t-agenda-item__media">{% media er_e, photos, "(min-width: 992px) 220px, 0px", 1.25 %}</div>
+</article>

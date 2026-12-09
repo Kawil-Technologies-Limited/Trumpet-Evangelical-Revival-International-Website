@@ -1,0 +1,139 @@
+---
+layout: layouts/base.njk
+---
+{%- set seriesInfo = catalog.sermonSeries[series] %}
+{%- set vid = youtube | youtubeId %}
+{%- set shareUrl = site.url + page.url %}
+{%- set shareTitle = title + " · " + speaker %}
+{%- set notesHtml = content | headingIds %}
+{%- set inSeries = collections.sermonList | where("data.series", series) %}
+
+{%- set heroExtra %}
+<ul class="t-hero-meta">
+  <li>{% icon "person" %}<span>{{ speaker }}{% if speakerRole %}, {{ speakerRole }}{% endif %}</span></li>
+  <li>{% icon "calendar-event" %}<span>{{ page.date | shortDate }}</span></li>
+  <li>{% icon "book" %}<span>{{ scripture | join(" · ") }}</span></li>
+  {%- if duration %}<li>{% icon "clock" %}<span>{{ duration }}</span></li>{% endif %}
+  {%- if sample %}<li><span class="t-tbc">sample sermon</span></li>{% endif %}
+</ul>
+{%- endset %}
+{% include "partials/page-hero.njk" %}
+
+{#- ================= PLAYER ================= -#}
+<section class="t-section t-section--tight" id="watch" aria-labelledby="watch-title">
+  <div class="container">
+    <h2 id="watch-title" class="visually-hidden">Watch or listen</h2>
+    <div class="row g-4 justify-content-center">
+      <div class="col-xl-10">
+        <div class="t-video">
+          <button class="t-video__btn{% if not vid %} t-video__btn--poster{% endif %}" type="button" data-video="{{ vid }}" data-title="{{ title }}">
+            {%- if vid %}
+            <img src="https://i.ytimg.com/vi/{{ vid }}/maxresdefault.jpg" width="1280" height="720" alt="" loading="eager" decoding="async">
+            {%- else %}
+            {%- set pTitle = title %}{% set pSeries = seriesInfo.title %}{% set pSpeaker = speaker %}{% set pTone = seriesInfo.tone %}
+            {% include "partials/poster.njk" %}
+            {%- endif %}
+            <span class="t-video__play" aria-hidden="true">{% icon "play-fill" %}</span>
+            <span class="t-video__label">{% icon "youtube" %} {{ "Watch on YouTube" if vid else "Video coming soon" }}<span class="visually-hidden">: {{ title }}</span></span>
+          </button>
+        </div>
+        {%- if audio %}
+        <div class="t-listen" id="listen">
+          <div class="t-listen__head">
+            <h3 class="h6 m-0">{% icon "headphones" %} Listen only <span class="text-slate fw-normal">· uses far less data</span></h3>
+            <a class="t-link-arrow" href="{{ audio }}" download data-no-prefetch>{% icon "download" %} Download MP3</a>
+          </div>
+          {%- set audioSrc = audio %}{% set audioTitle = title %}{% set audioArtist = speaker %}{% set audioDuration = duration %}
+          {% include "partials/audio-player.njk" %}
+          <p class="t-listen__podcast">{% icon "broadcast" %} <a href="/sermons/#podcast">Get every sermon in your podcast app</a></p>
+        </div>
+        {%- endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{#- ================= NOTES + ASIDE ================= -#}
+<section class="t-section pt-0" aria-labelledby="notes-eyebrow notes-title">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-7">
+        <p class="t-eyebrow" id="notes-eyebrow">Sermon notes</p>
+        <h2 id="notes-title" class="mb-4">{{ title }}</h2>
+        <div class="t-prose">{{ notesHtml | safe }}</div>
+        <div class="mt-4">{% include "partials/share.njk" %}</div>
+      </div>
+      <div class="col-lg-5">
+        <aside class="t-sermon-aside d-grid gap-4" aria-label="Key verses and details">
+          {%- for v in keyVerses %}
+          <figure class="t-scripture m-0">
+            <blockquote><p class="t-verse">{{ v.text }}</p></blockquote>
+            <figcaption class="t-ref">{{ v.ref }}</figcaption>
+          </figure>
+          {%- endfor %}
+          <div class="t-glance">
+            <h3 class="h6">About this message</h3>
+            <dl>
+              <div><dt>{% icon "collection-play" %}Series</dt><dd><a href="/sermons/?series={{ series }}">{{ seriesInfo.title }}</a>{% if part %}<span>Part {{ part }} of {{ inSeries.length }}</span>{% endif %}</dd></div>
+              <div><dt>{% icon "person" %}Speaker</dt><dd>{{ speaker }}{% if speakerRole %}<span>{{ speakerRole }}</span>{% endif %}</dd></div>
+              <div><dt>{% icon "book" %}Scripture</dt><dd>{{ scripture | join(", ") }}</dd></div>
+              {%- if topics %}<div><dt>{% icon "tags" %}Topics</dt><dd>{{ topics | join(", ") | capitalize }}</dd></div>{% endif %}
+            </dl>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+{#- ================= DISCUSSION ================= -#}
+{%- if questions and questions.length %}
+<section class="t-section t-parchment" aria-labelledby="q-title">
+  <div class="container">
+    <div class="row g-5 align-items-start">
+      <div class="col-lg-4">
+        <p class="t-eyebrow">For home fellowships</p>
+        <h2 id="q-title" data-split>Discussion questions</h2>
+        <p class="lead">Talk these through with your family or fellowship group, and close in prayer.</p>
+      </div>
+      <div class="col-lg-8">
+        <ol class="t-questions">
+          {%- for q in questions %}<li>{{ q }}</li>{% endfor %}
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+{#- ================= SERIES NAV + MORE ================= -#}
+<section class="t-section" aria-labelledby="more-s-title">
+  <div class="container">
+    {%- if inSeries.length > 1 %}
+    <nav class="t-series-nav" aria-label="{{ seriesInfo.title }}">
+      {%- for s in inSeries %}
+        {%- if s.data.part == part - 1 %}
+        <a class="t-series-nav__link" href="{{ s.url }}">{% icon "arrow-left" %}<span><small>Previous in the series</small>{{ s.data.title }}</span></a>
+        {%- endif %}
+      {%- endfor %}
+      {%- for s in inSeries %}
+        {%- if s.data.part == part + 1 %}
+        <a class="t-series-nav__link t-series-nav__link--next" href="{{ s.url }}"><span><small>Next in the series</small>{{ s.data.title }}</span>{% icon "arrow-right" %}</a>
+        {%- endif %}
+      {%- endfor %}
+    </nav>
+    {%- endif %}
+    <div class="t-section-head t-section-head--split mt-5">
+      <div>
+        <p class="t-eyebrow">Keep listening</p>
+        <h2 id="more-s-title" data-split>More messages</h2>
+      </div>
+      <a class="btn btn-outline-royal" href="/sermons/">All sermons {% icon "arrow-right", "t-icon-arrow" %}</a>
+    </div>
+    <div class="row g-4">
+      {%- for s in collections.sermonList | without(page.url) | limit(3) %}
+      <div class="col-md-6 col-lg-4">{% include "partials/sermon-card.njk" %}</div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>

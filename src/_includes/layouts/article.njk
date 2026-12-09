@@ -1,0 +1,100 @@
+---
+layout: layouts/base.njk
+---
+{%- set catInfo = catalog.newsCategories[category] %}
+{%- set shareUrl = site.url + page.url %}
+{%- set shareTitle = title %}
+{%- set bodyHtml = content | headingIds %}
+{%- set contents = content | toc %}
+{%- set albumData = gallery.albums | findBy("id", album) %}
+
+<div class="t-reading" data-reading-progress aria-hidden="true"><span></span></div>
+
+{%- set heroExtra %}
+<ul class="t-hero-meta">
+  <li>{% icon "person" %}<span>{{ author }}</span></li>
+  <li>{% icon "calendar-event" %}<span><time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time></span></li>
+  <li>{% icon "clock" %}<span>{{ content | readingTime }}</span></li>
+  {%- if sample %}<li><span class="t-tbc">sample article</span></li>{% endif %}
+</ul>
+{%- endset %}
+{% include "partials/page-hero.njk" %}
+
+<article class="t-section t-article" aria-labelledby="page-title" data-reading-target>
+  <div class="container">
+    <figure class="t-article__figure">
+      {% media { image: image, alt: alt, photo: photo, ph: ph, title: title }, photos, "(min-width: 1200px) 1100px, 100vw", 2, "eager" %}
+    </figure>
+    <div class="t-article__grid{% if contents.length >= 3 %} has-toc{% endif %}">
+      {%- if contents.length >= 3 %}
+      <aside class="t-toc" aria-labelledby="toc-title">
+        <details open>
+          <summary id="toc-title">In this {{ "devotional" if category == "devotional" else "article" }}</summary>
+          <ol>
+            {%- for h in contents %}<li><a href="#{{ h.id }}">{{ h.text }}</a></li>{% endfor %}
+          </ol>
+        </details>
+      </aside>
+      {%- endif %}
+      <div class="t-article__body">
+        <div class="t-prose t-prose--lg">{{ bodyHtml | safe }}</div>
+
+        {%- if event or albumData %}
+        <div class="row g-3 mt-4">
+          {%- if event %}
+          <div class="col-sm-6"><a class="t-connect__link h-100" href="{{ event | toUrl('events') }}"><span class="text-royal">{% icon "calendar-event" %}</span><span>The event<small>Dates, venue and programme</small></span>{% icon "arrow-right", "t-icon-arrow" %}</a></div>
+          {%- endif %}
+          {%- if albumData %}
+          <div class="col-sm-6"><a class="t-connect__link h-100" href="/gallery/#{{ albumData.id }}"><span class="text-brass">{% icon "images" %}</span><span>{{ albumData.photos.length }} photos<small>{{ albumData.title }}</small></span>{% icon "arrow-right", "t-icon-arrow" %}</a></div>
+          {%- endif %}
+        </div>
+        {%- endif %}
+
+        <div class="t-article__foot">
+          {% include "partials/share.njk" %}
+          <a class="t-link-arrow" href="/news/?cat={{ category }}">More {{ catInfo.label | lower }} {% icon "arrow-right" %}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+{#- ================= RELATED ================= -#}
+{%- set related = collections.newsList | where("data.category", category) | without(page.url) | limit(3) %}
+{%- if related.length < 3 %}{% set related = collections.newsList | without(page.url) | limit(3) %}{% endif %}
+<section class="t-section t-parchment" aria-labelledby="rel-title">
+  <div class="container">
+    <div class="t-section-head t-section-head--split">
+      <div>
+        <p class="t-eyebrow">Keep reading</p>
+        <h2 id="rel-title" data-split>More from TERIn</h2>
+      </div>
+      <a class="btn btn-outline-royal" href="/news/">All news {% icon "arrow-right", "t-icon-arrow" %}</a>
+    </div>
+    <div class="row g-4">
+      {%- for a in related %}
+      <div class="col-md-6 col-lg-4">{% set showTime = false %}{% include "partials/article-card.njk" %}</div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="t-section" aria-labelledby="art-cta-title">
+  <div class="container">
+    <div class="t-cta-band t-dark" data-animate="scale">
+      <div class="t-rays" aria-hidden="true"></div>
+      {% set cls = "t-cta-band__waves t-waves--pulse" %}{% include "svg/waves.njk" %}
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-7">
+          <p class="t-eyebrow">God is love</p>
+          <h2 id="art-cta-title">Would you like to know Him?</h2>
+          <p class="lead mb-0">Whoever you are, God is calling you home. Discover how to begin a new life in Jesus Christ.</p>
+        </div>
+        <div class="col-lg-5 d-flex flex-wrap gap-3 justify-content-lg-end">
+          <a class="btn btn-gold btn-lg t-wave" href="/know-jesus/">Know Jesus {% icon "arrow-right", "t-icon-arrow" %}</a>
+          <a class="btn btn-outline-light btn-lg" href="/prayer/">Ask for prayer</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

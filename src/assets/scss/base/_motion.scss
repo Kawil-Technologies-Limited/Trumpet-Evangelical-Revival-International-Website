@@ -1,0 +1,43 @@
+// Motion states. Content is always visible without JS, with reduced motion, and on first paint.
+// The reveal script marks only elements still BELOW the screen as .is-pending; those wait for their reveal.
+
+html.motion-ok:not(.motion-fallback) [data-animate].is-pending {
+  opacity: 0;
+  will-change: transform, opacity;
+}
+html.motion-ok:not(.motion-fallback) [data-animate="rise"].is-pending { transform: translate3d(0, 24px, 0); }
+html.motion-ok:not(.motion-fallback) [data-animate="scale"].is-pending { transform: scale(0.96); }
+html.motion-ok:not(.motion-fallback) [data-animate="left"].is-pending { transform: translate3d(-32px, 0, 0); }
+html.motion-ok:not(.motion-fallback) [data-animate="right"].is-pending { transform: translate3d(32px, 0, 0); }
+
+// Split headlines: words rise from a clipped line
+.t-split-line { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+
+// Lenis smooth scroll
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+// Split headlines below the screen wait transparent (still read by screen readers) until their words rise in
+html.motion-ok:not(.motion-fallback) [data-split].is-pending { opacity: 0; }
+
+// ---------- Page-load intro (CSS only, safe for LCP) ----------
+.t-intro-title .t-w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+.t-intro-title .t-w > span { display: inline-block; }
+html.motion-ok .t-intro-title .t-w > span {
+  animation: t-word-rise 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 55ms + 60ms);
+}
+html.motion-ok .t-intro { animation: t-fade-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: var(--d, 0ms); }
+@keyframes t-word-rise { from { transform: translate3d(0, 108%, 0); } to { transform: none; } }
+@keyframes t-fade-rise { from { opacity: 0; transform: translate3d(0, 18px, 0); } to { opacity: 1; transform: none; } }

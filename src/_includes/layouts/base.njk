@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="{{ htmlLang or 'en-GB' }}" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  {#- The two inline scripts are captured first so the security policy can allow exactly them (by hash) -#}
+  {%- set headScript %}
+    /* Motion & data flags before first paint. Content stays visible if JS fails (3s fallback). */
+    (function (d) {
+      /* Content admin: invitation and password emails link here; send them on to /admin/ */
+      if (/(invite|recovery|confirmation|email_change)_token=/.test(location.hash)) { location.replace("/admin/" + location.hash); return; }
+      var h = d.documentElement, c = navigator.connection || {};
+      h.classList.remove("no-js"); h.classList.add("js");
+      var lowData = c.saveData || /(^|-)2g|3g/.test(c.effectiveType || "");
+      if (lowData) h.classList.add("save-data");
+      if (!lowData && !matchMedia("(prefers-reduced-motion: reduce)").matches) h.classList.add("motion-ok");
+      setTimeout(function () { if (!window.__terinReady) h.classList.add("motion-fallback"); }, 3000);
+    })(document);
+  {% endset %}
+  {%- set specRules %}
+  {"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/*.ics","/*.pdf","/*.zip","/pagefind/*"]}},{"not":{"selector_matches":"[target=_blank], [download], [rel~=nofollow], [data-no-prefetch]"}}]},"eagerness":"moderate"}]}
+  {% endset %}
+  <meta http-equiv="Content-Security-Policy" content="{{ [headScript, specRules] | csp(site) }}">
+  <script>{{ headScript | safe }}</script>
+  {% include "partials/seo-head.njk" %}
+  {%- if hero and hero.photo %}
+  <link rel="preconnect" href="https://images.unsplash.com">
+  {%- endif %}
+  <link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/scss/main.scss">
+  {%- if pageStyles %}
+  <link rel="stylesheet" href="{{ pageStyles }}">
+  {%- endif %}
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="{{ site.themeColor }}">
+  <script type="module" src="/assets/js/main.js"></script>
+  {#- Instant navigation: fetch a page when a visitor hovers or presses a link (browsers without support ignore this) #}
+  <script type="speculationrules">{{ specRules | safe }}</script>
+</head>
+<body class="{{ bodyClass }}">
+  {#- On pages in other languages the site's menus stay in English: mark them so screen readers switch voice -#}
+  {%- set chromeLang = ' lang="en-GB"' if htmlLang else '' %}
+  <a class="t-skip" href="#main"{{ chromeLang | safe }}>Skip to main content</a>
+  {% include "partials/header.njk" %}
+  {% include "partials/mobile-menu.njk" %}
+  <main id="main" tabindex="-1"{% if not noindex %} data-pagefind-body{% endif %}>
+    {{ content | safe }}
+  </main>
+  {% include "partials/footer.njk" %}
+  {% include "partials/floating.njk" %}
+  {% include "partials/tabbar.njk" %}
+  {% include "partials/search-modal.njk" %}
+  {% include "partials/toast.njk" %}
+  {%- if site.isProduction and site.analytics.ga4 %}{% include "partials/consent.njk" %}{% endif %}
+  {%- if site.isProduction and site.analytics.cloudflare %}
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ site.analytics.cloudflare }}"}'></script>
+  {%- endif %}
+</body>
+</html>

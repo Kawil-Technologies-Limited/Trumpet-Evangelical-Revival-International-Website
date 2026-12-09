@@ -1,0 +1,147 @@
+// Kiswahili (Swahili). DRAFT translation: to be checked line by line by a native speaker before
+// languages.js marks it reviewed. Scripture follows the Swahili Union Version (Biblia Takatifu); check each
+// verse against a printed copy. Form option VALUES stay in English so the follow-up team can read them.
+export default {
+  bible: "Biblia Takatifu (Swahili Union Version)",
+  slugs: { knowJesus: "mjue-yesu", prayer: "maombi" },
+  ui: {
+    languages: "Lugha",
+    englishSite: "Tovuti kwa Kiingereza",
+    inEnglish: "kwa Kiingereza",
+    draft: "Tafsiri ya majaribio: inakaguliwa na wazungumzaji wa Kiswahili. Maandiko yatalinganishwa na Biblia Takatifu.",
+    nav: { home: "Karibu", knowJesus: "Mjue Yesu", prayer: "Maombi" },
+    call: "Piga simu",
+    email: "Barua pepe",
+    optional: "si lazima",
+    sending: "Inatuma…",
+    invalid: "Tafadhali sahihisha sehemu zilizowekwa alama.",
+    error: "Samahani, ujumbe wako haukutumwa. Tafadhali jaribu tena au wasiliana nasi kwa WhatsApp.",
+  },
+  meetings: { "Sunday Service": "Ibada ya Jumapili", "Friday Fellowship": "Ushirika wa Ijumaa" },
+
+  home: {
+    title: "Karibu: Mungu ni Upendo",
+    description: "Trumpet Evangelical Revival International (TERIn) ni ushirika wa Kikristo unaomwelekeza kila mtu kwa Yesu Kristo, Mwokozi.",
+    hero: {
+      eyebrow: "Karibu",
+      title: "Mungu ni Upendo",
+      lead: "Sisi ni ushirika wa Kikristo usiofungamana na siasa wala ukabila, unaotangaza uamsho wa kweli wa utauwa na kumwelekeza kila mtu kwa Yesu Kristo, Mwokozi.",
+      verse: { text: "Yeye asiyependa hakumjua Mungu, kwa maana Mungu ni upendo.", ref: "1 Yohana 4:8" },
+    },
+    about: {
+      eyebrow: "Sisi ni nani",
+      title: "Tarumbeta ya uamsho",
+      paras: [
+        "TERIn ilianzishwa ili kupiga tarumbeta ya ujumbe wa uamsho wa kweli wa utauwa, ikiwaelekeza wanadamu wote kwa Yesu Kristo kama Mwokozi, na kwa yale anayowaamuru wafuasi wake kufanya.",
+        "Makao makuu yetu yako Abori ‘A’ Cell, Adekokwok, Lira, Uganda, na tuna makusanyiko katika mikoa mbalimbali.",
+      ],
+    },
+    meetingsTitle: "Nyakati za ibada",
+    cards: {
+      knowJesus: { title: "Mjue Yesu", text: "Habari njema kwa ajili yako: jinsi ya kupata amani na Mungu.", cta: "Anza hapa" },
+      prayer: { title: "Tuombee", text: "Tuma ombi lako la maombi. Waombezi wetu wataomba pamoja nawe.", cta: "Tuma ombi" },
+      congregations: { title: "Tafuta kusanyiko", text: "Tafuta kusanyiko la TERIn lililo karibu nawe.", cta: "Tafuta" },
+    },
+    contact: { title: "Wasiliana nasi", text: "Tuandikie kwa WhatsApp, tupigie simu au tutumie barua pepe." },
+    englishCta: "Soma zaidi kwa Kiingereza",
+  },
+
+  knowJesus: {
+    title: "Mjue Yesu: Pata Amani na Mungu",
+    description: "Mungu ni upendo, na anakuita. Jifunze jinsi ya kuokolewa kupitia Yesu Kristo, omba sala rahisi ya imani na uchukue hatua yako ya kwanza.",
+    hero: {
+      eyebrow: "Habari njema",
+      title: "Mungu ni Upendo",
+      lead: "Wewe ni nani au umefanya nini, Mungu anakuita urudi nyumbani. Chukua dakika chache kusikia habari njema kuliko zote duniani.",
+      verse: { text: "Kwa maana jinsi hii Mungu aliupenda ulimwengu, hata akamtoa Mwanawe pekee, ili kila mtu amwaminiye asipotee, bali awe na uzima wa milele.", ref: "Yohana 3:16" },
+    },
+    gospel: { eyebrow: "Habari njema", title: "Kweli tano zinazoweza kubadilisha maisha yako" },
+    scenes: [
+      { icon: "heart", title: "Mungu alikuumba na anakupenda", text: "Wewe si ajali. Mungu alikuumba, anakujua kwa jina na anakupenda kwa upendo wa milele. Anataka umjue yeye mwenyewe.", verse: "Kwa maana jinsi hii Mungu aliupenda ulimwengu, hata akamtoa Mwanawe pekee, ili kila mtu amwaminiye asipotee, bali awe na uzima wa milele.", ref: "Yohana 3:16" },
+      { icon: "slash-circle", title: "Dhambi hututenga na Mungu", text: "Kila mmoja wetu amegeukia njia yake mwenyewe. Dhambi huvunja uhusiano wetu na Mungu mtakatifu na kutuacha bila amani, bila tumaini, na bila uwezo wa kujiokoa.", verse: "Kwa sababu wote wamefanya dhambi, na kupungukiwa na utukufu wa Mungu.", ref: "Warumi 3:23" },
+      { icon: "cross", title: "Yesu alikufa na kufufuka kwa ajili yako", text: "Yesu, Mwana pekee wa Mungu, alibeba adhabu ya dhambi zetu msalabani. Siku ya tatu alifufuka kutoka kwa wafu. Kupitia yeye, njia ya kurudi kwa Mungu iko wazi.", verse: "Kristo alikufa kwa ajili ya dhambi zetu, kama yanenavyo maandiko; na ya kuwa alizikwa; na ya kuwa alifufuka siku ya tatu, kama yanenavyo maandiko.", ref: "1 Wakorintho 15:3–4" },
+      { icon: "hand-index", title: "Tubu na uamini", text: "Wokovu ni zawadi inayopokelewa kwa imani. Geuka kutoka kwa dhambi yako, amini kwamba Mungu alimfufua Yesu kutoka kwa wafu, na umkiri waziwazi kuwa Bwana na Mwokozi wako.", verse: "Kwa sababu, ukimkiri Yesu kwa kinywa chako ya kuwa ni Bwana, na kuamini moyoni mwako ya kuwa Mungu alimfufua katika wafu, utaokoka.", ref: "Warumi 10:9" },
+      { icon: "brightness-high", title: "Maisha mapya yanaanza", text: "Unapomwamini Kristo, dhambi zako zinasamehewa na Roho Mtakatifu anakuja kukaa ndani yako. Unakuwa sehemu ya familia ya Mungu, ukiwa na moyo mpya na tumaini lililo hai.", verse: "Hata imekuwa, mtu akiwa ndani ya Kristo amekuwa kiumbe kipya; ya kale yamepita tazama! Yamekuwa mapya.", ref: "2 Wakorintho 5:17" },
+    ],
+    prayer: {
+      eyebrow: "Mwitikie Mungu",
+      title: "Unaweza kuomba sasa hivi",
+      lead: "Hakuna maneno maalum. Mungu anatazama moyo ulio wa kweli. Ikiwa uko tayari, unaweza kuomba hivi:",
+      text: "Bwana Yesu, ninaamini kwamba wewe ni Mwana wa Mungu, kwamba ulikufa msalabani kwa ajili ya dhambi zangu na ukafufuka kutoka kwa wafu. Ninaziacha dhambi zangu na kuomba msamaha wako. Ninakupokea kama Bwana na Mwokozi wangu. Nisaidie kukufuata kila siku ya maisha yangu.",
+      amen: "Amina.",
+    },
+    respond: {
+      eyebrow: "Tujulishe",
+      title: "Tuambie kuhusu hatua yako ya imani",
+      lead: "Iwe umeomba sasa hivi, unataka kujua zaidi, au unahitaji maombi tu, kiongozi wa timu ya uamsho aliye karibu nawe atawasiliana nawe.",
+      verse: { text: "Kuna furaha mbele ya malaika wa Mungu kwa ajili ya mwenye dhambi mmoja atubuye.", ref: "Luka 15:10" },
+    },
+    form: {
+      title: "Ningependa…",
+      choices: [
+        { value: "I have decided to follow Jesus", icon: "heart", label: "Nimeamua kumfuata Yesu", sub: "Nimeomba na ninataka msaada kwa hatua inayofuata" },
+        { value: "I want to know more", icon: "book", label: "Kujua zaidi kuhusu Yesu", sub: "Nina maswali na ningependa kuzungumza" },
+        { value: "Please pray for me", icon: "chat-heart", label: "Kuombewa", sub: "Tafadhali ombeni pamoja nami" },
+      ],
+      chooseOne: "Tafadhali chagua moja.",
+      name: "Jina lako",
+      nameErr: "Tafadhali tuambie jina lako.",
+      phone: "Simu au WhatsApp",
+      phoneErr: "Tafadhali andika namba tunayoweza kukupata.",
+      area: "Mji au eneo (ili kiongozi wa karibu akupate)",
+      message: "Jambo lolote ungependa kushiriki (si lazima)",
+      consent: "TERIn inaweza kuwasiliana nami kuhusu ombi hili. Taarifa zangu zitabaki siri.",
+      consentErr: "Tafadhali thibitisha ili tuweze kukufikia.",
+      submit: "Tuma",
+      successTitle: "Asante. Tutawasiliana nawe hivi karibuni.",
+      successText: "Ndugu kutoka kusanyiko lililo karibu nawe atawasiliana nawe. Wakati huo, anza kusoma Injili ya Yohana.",
+    },
+    next: {
+      title: "Kua katika maisha yako mapya",
+      congregation: { title: "Tafuta kusanyiko", text: "Abudu, omba na ujifunze pamoja na ndugu walio karibu nawe." },
+      read: { title: "Soma Injili ya Yohana", text: "Anza na Yohana sura ya 1, kisha usome sura moja kila siku." },
+    },
+  },
+
+  prayer: {
+    title: "Ombi la Maombi: Tutaomba Pamoja Nawe",
+    description: "Tuma ombi lako la maombi kwa TERIn. Waombezi wa Timu ya Uamsho wataomba pamoja nawe kwa siri. Unaweza kuomba bila kutaja jina lako.",
+    hero: {
+      eyebrow: "Maombi",
+      title: "Tutaomba pamoja nawe",
+      lead: "Chochote unachokipitia, hauko peke yako. Tuma ombi lako na waombezi wetu wataomba pamoja nawe, kwa siri.",
+      verse: { text: "Njooni kwangu, ninyi nyote msumbukao na wenye kulemewa na mizigo, nami nitawapumzisha.", ref: "Mathayo 11:28" },
+    },
+    formTitle: "Ombi lako",
+    form: {
+      request: "Ombi lako la maombi",
+      requestErr: "Tafadhali andika maneno machache ili tuweze kuomba pamoja nawe.",
+      anon: "Niombeeni bila kutaja jina langu",
+      anonSub: "Tutaomba, lakini hatutaweza kukujibu.",
+      name: "Jina lako (si lazima)",
+      phone: "Simu au WhatsApp (si lazima)",
+      phoneErr: "Tafadhali hakiki namba.",
+      followLegend: "Ungependa mtu awasiliane nawe?",
+      follow: [
+        { value: "Yes, on WhatsApp", label: "Ndiyo, kwa WhatsApp" },
+        { value: "Yes, by phone call", label: "Ndiyo, kwa simu" },
+        { value: "No, just pray", label: "Hapana, ombeni tu" },
+      ],
+      shareLegend: "Nani anaweza kusoma ombi hili?",
+      share: [
+        { value: "Only the intercessors", label: "Waombezi pekee" },
+        { value: "My congregation may pray too (without my contact details)", label: "Kusanyiko langu linaweza kuomba pia" },
+      ],
+      consent: "TERIn inaweza kuhifadhi ombi hili ili waombezi waniombee.",
+      consentErr: "Tafadhali thibitisha ili tupokee ombi lako.",
+      submit: "Tuma ombi langu",
+      successTitle: "Tunaomba pamoja nawe",
+      successText: "Ombi lako limewafikia Waombezi wa Timu ya Uamsho. “Huku mkimtwika yeye fadhaa zenu zote, kwa kuwa yeye hujishughulisha sana na mambo yenu” (1 Petro 5:7).",
+    },
+    promise: {
+      title: "Ahadi kwa ajili yako",
+      verse: { text: "Msijisumbue kwa neno lo lote; bali katika kila neno kwa kusali na kuomba, pamoja na kushukuru, haja zenu na zijulikane na Mungu.", ref: "Wafilipi 4:6" },
+    },
+    other: { title: "Njia nyingine", text: "Unaweza pia kutuandikia kwa WhatsApp au kutupigia simu. Waombezi wetu huomba kila wiki." },
+  },
+};

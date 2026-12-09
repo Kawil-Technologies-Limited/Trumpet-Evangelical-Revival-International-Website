@@ -1,0 +1,123 @@
+// Floating helpers: WhatsApp chat + back-to-top with scroll-progress ring
+
+.t-float {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 1020;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.t-whatsapp {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #1f8f4e; // WhatsApp-green, darkened for 4.5:1 with white
+  color: $white;
+  font-size: 1.6rem;
+  box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.45);
+  transition: transform $dur $ease-out;
+  &:hover { color: $white; transform: scale(1.06); }
+}
+
+.t-totop {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: $white;
+  color: $terin-navy;
+  font-size: 1.1rem;
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity $dur ease, transform $dur $ease-out, visibility 0s linear $dur;
+
+  &.is-visible { opacity: 1; visibility: visible; transform: none; transition: opacity $dur ease, transform $dur $ease-out, visibility 0s; }
+  svg.t-totop__ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+  circle { fill: none; stroke-width: 3; }
+  .t-totop__track { stroke: rgba($terin-navy, 0.1); }
+  .t-totop__bar { stroke: $terin-gold; stroke-linecap: round; stroke-dasharray: 138.2; stroke-dashoffset: calc(138.2 * (1 - var(--p, 0))); }
+}
+
+// Search modal + Pagefind theme
+.t-search {
+  .modal-dialog { max-width: 760px; margin-top: 8vh; }
+  .modal-content { border: 0; padding: 0.5rem; }
+  .modal-header { border: 0; }
+  --pagefind-ui-scale: 0.95;
+  --pagefind-ui-primary: #{$terin-royal};
+  --pagefind-ui-text: #{$terin-ink};
+  --pagefind-ui-background: #fff;
+  --pagefind-ui-border: #{$terin-line};
+  --pagefind-ui-tag: #{$terin-parchment};
+  --pagefind-ui-border-width: 1px;
+  --pagefind-ui-border-radius: 12px;
+  --pagefind-ui-font: var(--t-font-sans);
+  &__empty { color: $terin-slate; padding: 1rem 0.5rem; }
+}
+
+// ---------- Tab bar (phones and tablets) ----------
+// Fixed to the bottom, above the home indicator. Hidden while a text field is focused (the keyboard is up).
+$tabbar-h: 62px;
+.t-tabbar {
+  display: none;
+  @include media-breakpoint-down(lg) {
+    display: block;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1030;
+    padding-bottom: env(safe-area-inset-bottom);
+    background: rgba($terin-navy, 0.94);
+    backdrop-filter: saturate(160%) blur(14px);
+    -webkit-backdrop-filter: saturate(160%) blur(14px);
+    border-top: 1px solid rgba($terin-gold, 0.22);
+    box-shadow: 0 -10px 30px -18px rgba(0, 0, 0, 0.6);
+    transition: transform 0.35s $ease-out;
+    html.is-typing & { transform: translateY(110%); }
+    @media print { display: none; }
+  }
+  ul { display: grid; grid-template-columns: repeat(5, 1fr); margin: 0 auto; padding: 0; max-width: 640px; list-style: none; }
+  a {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+    height: $tabbar-h;
+    color: rgba($white, 0.72);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    .t-icon { font-size: 1.3rem; transition: transform 0.25s $ease-out; }
+    &:hover, &:focus-visible { color: $white; }
+    &:active .t-icon { transform: scale(0.9); }
+    &[aria-current="page"] {
+      color: $terin-gold;
+      &::before { content: ""; position: absolute; top: 0; left: 28%; right: 28%; height: 3px; border-radius: 0 0 3px 3px; background: $terin-gold; }
+    }
+    &:focus-visible { outline: 2px solid $terin-gold; outline-offset: -4px; border-radius: 10px; }
+  }
+}
+@include media-breakpoint-down(lg) {
+  // Room for the tab bar, so nothing at the bottom of a page is hidden behind it
+  body { padding-bottom: calc(#{$tabbar-h} + env(safe-area-inset-bottom)); }
+  .t-float { bottom: calc(#{$tabbar-h} + env(safe-area-inset-bottom) + 0.85rem); }
+  .t-toast-wrap { bottom: calc(#{$tabbar-h} + env(safe-area-inset-bottom)) !important; }
+  .t-consent { bottom: calc(#{$tabbar-h} + env(safe-area-inset-bottom) + 0.75rem) !important; }
+  .t-whatsapp { width: 52px; height: 52px; font-size: 1.45rem; }
+}

@@ -1,0 +1,183 @@
+---
+layout: layouts/base.njk
+---
+{#- Weekly devotional: verse → read → reflect → pray → live it this week. Fields: see devotionals.11tydata.js -#}
+{%- set shareUrl = site.url + page.url %}
+{%- set shareTitle = title + " · " + verse.ref %}
+{%- set bodyHtml = content | headingIds %}
+{%- set liveList = collections.devotionalList %}
+{%- set around = liveList | neighbours(page.url) %}
+{%- set older = around.older %}
+{%- set newer = around.newer %}
+
+<div class="t-reading" data-reading-progress aria-hidden="true"><span></span></div>
+
+{%- set heroExtra %}
+<ul class="t-hero-meta">
+  <li>{% icon "book" %}<span>Read {{ reading }}</span></li>
+  <li>{% icon "clock" %}<span>{{ content | readingTime }}</span></li>
+  <li>{% icon "person" %}<span>{{ author }}</span></li>
+  {%- if sample %}<li><span class="t-tbc">sample devotional</span></li>{% endif %}
+</ul>
+<div class="t-hero-actions">
+  <button class="btn btn-gold" type="button" data-verse-card data-verse-text="{{ verse.text }}" data-verse-ref="{{ verse.ref }}" data-verse-title="{{ title }}" data-verse-url="{{ shareUrl }}">{% icon "image" %} Share the verse as a picture</button>
+  <a class="btn btn-outline-light" href="{{ reading | bibleHref }}" target="_blank" rel="noopener">{% icon "book-half" %} Open {{ reading }}<span class="visually-hidden"> (KJV, opens Bible Gateway)</span></a>
+</div>
+{%- endset %}
+{%- set hero = { eyebrow: page.date | weekOf, title: title, lead: summary, image: image, photo: photo } %}
+{% include "partials/page-hero.njk" %}
+
+<article class="t-section t-devo" aria-labelledby="page-title" data-reading-target>
+  <div class="container">
+    {%- if scheduled %}
+    <div class="t-devo__scheduled" role="note">
+      {% icon "calendar2-week" %}
+      <p class="mb-0"><strong>Scheduled for {{ page.date | evDate }}.</strong> This preview is only on test builds. The live site publishes it at that Monday's weekly update.</p>
+    </div>
+    {%- endif %}
+    <div class="row g-5">
+      <div class="col-lg-8">
+        {#- 1. Verse of the week (the same design as the shareable picture) -#}
+        <figure class="t-versecard t-dark" data-animate="scale">
+          <div class="t-rays" aria-hidden="true"></div>
+          <p class="t-versecard__label">Verse of the week</p>
+          <blockquote class="t-versecard__text"><p>{{ verse.text }}</p></blockquote>
+          <figcaption class="t-versecard__ref">{{ verse.ref }} <span>KJV</span></figcaption>
+          <div class="t-versecard__foot">
+            <img src="/icons/icon-192.png" width="40" height="40" alt="" loading="lazy">
+            <span>terin.org.ug</span>
+          </div>
+        </figure>
+        <div class="t-versecard__actions">
+          <button class="btn btn-primary" type="button" data-verse-card data-verse-text="{{ verse.text }}" data-verse-ref="{{ verse.ref }}" data-verse-title="{{ title }}" data-verse-url="{{ shareUrl }}">{% icon "download" %} Save or share this picture</button>
+          <button class="btn btn-outline-royal" type="button" data-copy="“{{ verse.text }}” {{ verse.ref }} (KJV)" data-copy-label="Verse">{% icon "copy" %} Copy the verse</button>
+        </div>
+
+        {#- 2. Read -#}
+        <section class="t-devo__step" aria-labelledby="devo-read">
+          <span class="t-devo__num" aria-hidden="true">1</span>
+          <div>
+            <h2 id="devo-read" class="h4">Read</h2>
+            <p>Before you go on, read <a href="{{ reading | bibleHref }}" target="_blank" rel="noopener">{{ reading }}<span class="visually-hidden"> (opens Bible Gateway)</span></a> in your own Bible, slowly and prayerfully.</p>
+          </div>
+        </section>
+
+        {#- 3. Reflect -#}
+        <section class="t-devo__step" aria-labelledby="devo-reflect">
+          <span class="t-devo__num" aria-hidden="true">2</span>
+          <div class="flex-grow-1 min-w-0">
+            <h2 id="devo-reflect" class="h4">Reflect</h2>
+            <div class="t-prose t-prose--lg">{{ bodyHtml | safe }}</div>
+          </div>
+        </section>
+
+        {#- 4. Pray -#}
+        <section class="t-devo__step" aria-labelledby="devo-pray">
+          <span class="t-devo__num" aria-hidden="true">3</span>
+          <div class="flex-grow-1 min-w-0">
+            <h2 id="devo-pray" class="h4">Pray</h2>
+            <div class="t-devo__prayer">
+              {% icon "quote", "t-devo__prayer-mark" %}
+              <p class="mb-0">{{ pray }}</p>
+            </div>
+          </div>
+        </section>
+
+        {#- 5. Live it this week (ticks are kept on this device only) -#}
+        {%- if apply and apply.length %}
+        <section class="t-devo__step" aria-labelledby="devo-apply">
+          <span class="t-devo__num" aria-hidden="true">4</span>
+          <div class="flex-grow-1 min-w-0">
+            <h2 id="devo-apply" class="h4">Live it this week</h2>
+            <ul class="t-apply" data-apply="{{ page.url }}">
+              {%- for a in apply %}
+              <li><label><input type="checkbox" value="{{ loop.index0 }}"><span>{{ a }}</span></label></li>
+              {%- endfor %}
+            </ul>
+            <p class="t-apply__status small text-slate" data-apply-status aria-live="polite" hidden></p>
+          </div>
+        </section>
+        {%- endif %}
+
+        <div class="t-article__foot">
+          {% include "partials/share.njk" %}
+        </div>
+
+        {%- if older or newer %}
+        <nav class="t-devo__pager" aria-label="Other devotionals">
+          {%- if older %}<a class="t-devo__pager-link" href="{{ older.url }}" rel="prev"><small>{% icon "arrow-left" %} Last week</small><span>{{ older.data.title }}</span></a>{% else %}<span></span>{% endif %}
+          {%- if newer %}<a class="t-devo__pager-link t-devo__pager-link--next" href="{{ newer.url }}" rel="next"><small>Next week {% icon "arrow-right" %}</small><span>{{ newer.data.title }}</span></a>{% endif %}
+        </nav>
+        {%- endif %}
+      </div>
+
+      <aside class="col-lg-4 d-grid gap-4 align-content-start" aria-label="About this devotional">
+        {%- if audio %}
+        <div class="t-glance">
+          <h2 class="h6 mb-3">Listen</h2>
+          {%- set audioSrc = audio %}{% set audioTitle = title %}{% set audioArtist = author %}{% set audioDuration = audioDuration %}
+          {% include "partials/audio-player.njk" %}
+        </div>
+        {%- endif %}
+        <div class="t-glance">
+          <h2 class="h5">A new devotional every Monday</h2>
+          <p class="text-slate">A verse, a short reflection and a prayer for the week, written for TERIn's congregations.</p>
+          <div class="d-grid gap-2">
+            <a class="btn btn-primary" href="#devotional">{% icon "envelope" %} Get it by email</a>
+            {%- if site.social.whatsappChannel %}
+            <a class="btn btn-outline-royal" href="{{ site.social.whatsappChannel }}" target="_blank" rel="noopener">{% icon "whatsapp" %} Follow the WhatsApp Channel</a>
+            {%- else %}
+            <span class="btn btn-outline-royal disabled" aria-disabled="true">{% icon "whatsapp" %} WhatsApp Channel <span class="t-tbc">coming soon</span></span>
+            {%- endif %}
+            <a class="btn btn-link" href="/devotionals/feed.xml">{% icon "rss" %} Devotional feed (RSS)</a>
+          </div>
+        </div>
+        <div class="t-glance">
+          <h2 class="h6">Use it with your fellowship</h2>
+          <p class="small text-slate mb-0">Read the passage together, share one thing that spoke to you, then pray the prayer and choose one point to live out before you meet again.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</article>
+
+{#- ================= MORE ================= -#}
+{%- set more = liveList | without(page.url) | limit(3) %}
+{%- if more.length %}
+<section class="t-section t-parchment" aria-labelledby="more-devo-title">
+  <div class="container">
+    <div class="t-section-head t-section-head--split">
+      <div>
+        <p class="t-eyebrow">Keep growing</p>
+        <h2 id="more-devo-title" data-split>More devotionals</h2>
+      </div>
+      <a class="btn btn-outline-royal" href="/devotionals/">All devotionals {% icon "arrow-right", "t-icon-arrow" %}</a>
+    </div>
+    <div class="row g-4">
+      {%- for a in more %}
+      <div class="col-md-6 col-lg-4">{% set showTime = false %}{% include "partials/article-card.njk" %}</div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+<section class="t-section" aria-labelledby="devo-cta-title">
+  <div class="container">
+    <div class="t-cta-band t-dark" data-animate="scale">
+      <div class="t-rays" aria-hidden="true"></div>
+      {% set cls = "t-cta-band__waves t-waves--pulse" %}{% include "svg/waves.njk" %}
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-7">
+          <p class="t-eyebrow">God is love</p>
+          <h2 id="devo-cta-title">Would you like to know Him?</h2>
+          <p class="lead mb-0">Whoever you are, God is calling you home. Discover how to begin a new life in Jesus Christ.</p>
+        </div>
+        <div class="col-lg-5 d-flex flex-wrap gap-3 justify-content-lg-end">
+          <a class="btn btn-gold btn-lg t-wave" href="/know-jesus/">Know Jesus {% icon "arrow-right", "t-icon-arrow" %}</a>
+          <a class="btn btn-outline-light btn-lg" href="/prayer/">Ask for prayer</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

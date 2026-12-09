@@ -1,0 +1,63 @@
+// =========================================================
+// Page hero — compact dawn hero used on every inner page.
+// Header sits on top of it (transparent), so it starts below.
+// =========================================================
+
+.t-page-hero {
+  position: relative;
+  padding: calc(#{$header-h} + #{$utility-h} + clamp(3.5rem, 7vw, 6rem)) 0 clamp(3.5rem, 7vw, 6rem);
+  background: var(--t-dawn);
+  color: rgba(255, 255, 255, 0.86);
+  overflow: hidden;
+  isolation: isolate;
+
+  @include media-breakpoint-down(lg) {
+    padding-top: calc(#{$header-h} + 3rem);
+  }
+
+  h1 { color: $white; margin-bottom: 1.25rem; max-width: 16ch; }
+  .lead { color: rgba(255, 255, 255, 0.84); max-width: 60ch; }
+
+  .breadcrumb {
+    margin-bottom: 1.5rem;
+    font-size: 0.875rem;
+    --bs-breadcrumb-divider-color: rgba(255, 255, 255, 0.5);
+    --bs-breadcrumb-item-active-color: #{$terin-gold};
+    a { color: rgba(255, 255, 255, 0.78); text-decoration: none; &:hover { color: $white; text-decoration: underline; } }
+  }
+
+  &__verse {
+    margin-top: 2rem;
+    padding-left: 1.25rem;
+    border-left: 2px solid $terin-gold;
+    max-width: 48ch;
+    font-family: var(--t-font-display);
+    font-style: italic;
+    font-size: 1.125rem;
+    color: $white;
+    cite { display: block; margin-top: 0.4rem; font-family: var(--t-font-sans); font-style: normal; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: $terin-gold; }
+  }
+
+  // Decorative layers
+  .t-rays { z-index: -2; }
+  &__waves {
+    position: absolute;
+    right: -6%;
+    bottom: -30%;
+    width: min(720px, 70vw);
+    opacity: 0.35;
+    z-index: -1;
+    pointer-events: none;
+  }
+  &__globe {
+    position: absolute;
+    right: 4%;
+    top: 50%;
+    width: min(460px, 40vw);
+    transform: translateY(-40%);
+    opacity: 0.22;
+    z-index: -1;
+    pointer-events: none;
+    @include media-breakpoint-down(md) { display: none; }
+  }
+}

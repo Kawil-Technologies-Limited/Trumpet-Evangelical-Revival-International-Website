@@ -1,0 +1,112 @@
+{%- if not hideFooterCta %}
+<section class="t-footer-cta t-dark" aria-label="Get connected">
+  <div class="t-rays" aria-hidden="true"></div>
+  <div class="container">
+    <div class="row g-3 g-lg-4">
+      <div class="col-md-6" data-animate="rise">
+        <a class="t-footer-cta__card" href="/congregations/">
+          <span class="t-footer-cta__icon">{% icon "geo-alt" %}</span>
+          <div>
+            <h2>Find a congregation</h2>
+            <p>Meeting places and times near you.</p>
+          </div>
+          <span class="t-footer-cta__arrow">{% icon "arrow-right" %}</span>
+        </a>
+      </div>
+      <div class="col-md-6" data-animate="rise">
+        <a class="t-footer-cta__card" href="/prayer/">
+          <span class="t-footer-cta__icon">{% icon "heart" %}</span>
+          <div>
+            <h2>Pray with us</h2>
+            <p>Send a request; our intercessors will pray.</p>
+          </div>
+          <span class="t-footer-cta__arrow">{% icon "arrow-right" %}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+<footer class="t-footer t-dark"{{ chromeLang | safe }}>
+  {% set cls = "t-footer__globe" %}{% include "svg/globe.njk" %}
+  <div class="container t-footer__main">
+    <div class="row g-4 g-lg-5">
+      <div class="col-lg-4">
+        <a class="t-footer__brand" href="/">
+          {% image "src/assets/img/brand/terin-emblem.png", "", "64px", "lazy", "", [64, 128, 192] %}
+          <span class="t-footer__brand-text"><strong>{{ site.shortName }}</strong><span class="t-footer__brand-full">{{ site.name }}</span></span>
+        </a>
+        <p class="mb-0">A non-political, non-tribal Christian fellowship trumpeting true and sincere revival of Godliness and pointing all people to Jesus Christ.</p>
+        <span class="t-footer__motto">{{ site.tagline }}</span>
+        <div class="t-footer__social">
+          <a href="{{ site.social.youtube or '#' }}" aria-label="YouTube">{% icon "youtube" %}</a>
+          <a href="{{ site.social.facebook or '#' }}" aria-label="Facebook">{% icon "facebook" %}</a>
+          <a href="{{ site.contact.whatsapp | waHref }}" aria-label="WhatsApp">{% icon "whatsapp" %}</a>
+          <a href="{{ site.social.instagram or '#' }}" aria-label="Instagram">{% icon "instagram" %}</a>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <h2 class="t-footer__title">Quick links</h2>
+        <ul class="t-footer__list">
+          {%- for l in nav.footer.quick %}<li><a href="{{ l.url }}">{{ l.label }}</a></li>{% endfor %}
+        </ul>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <h2 class="t-footer__title">Ministries</h2>
+        <ul class="t-footer__list">
+          {%- for l in nav.footer.ministries %}<li><a href="{{ l.url }}">{{ l.label }}</a></li>{% endfor %}
+        </ul>
+      </div>
+      <div class="col-md-4 col-lg-3">
+        <h2 class="t-footer__title">Contact</h2>
+        <ul class="t-footer__list t-footer__contact">
+          <li>{% icon "geo-alt" %}<span>{{ site.contact.address }}</span></li>
+          {%- for n in site.phones %}
+          {%- set nIcon = "telephone" if loop.first else "whatsapp" %}
+          <li>{% icon nIcon %}<span><a href="{{ n.number | telHref }}">{{ n.number }}</a>{% if n.label %}<br><small class="text-mist">{{ n.label }} · phone and WhatsApp</small>{% else %}<br><small class="text-mist">Phone and WhatsApp</small>{% endif %}</span></li>
+          {%- endfor %}
+          <li>{% icon "envelope" %}<a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></li>
+          {%- for m in site.meetings %}
+          <li>{% icon "clock" %}<span>{{ m.label }}<br><small class="text-mist">{{ m.time }}</small></span></li>
+          {%- endfor %}
+        </ul>
+      </div>
+    </div>
+
+    <div class="t-footer__subscribe" id="devotional">
+      <div class="row g-3 align-items-center">
+        <div class="col-lg-6">
+          <h2>Receive the weekly devotional</h2>
+          <p>A short word from Scripture each week, by email.</p>
+        </div>
+        <div class="col-lg-6">
+          <form class="t-form d-flex flex-column flex-sm-row gap-2" {% set formName = "devotional-signup" %}{% include "partials/netlify-form-attrs.njk" %} aria-label="Devotional sign-up">
+            <input type="hidden" name="form-name" value="devotional-signup">
+            <label class="visually-hidden" for="footer-email">Email address</label>
+            <input class="form-control" id="footer-email" name="email" type="email" autocomplete="email" placeholder="Your email address" required>
+            <div class="t-hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+            <button class="btn btn-gold flex-shrink-0" type="submit">Subscribe</button>
+          </form>
+          <p class="mt-2 mb-0 small" data-success hidden>Thank you — please check your inbox to confirm.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container t-footer__verse">
+    <q>Cry aloud, spare not, lift up thy voice like a trumpet</q>
+    <cite>Isaiah 58:1</cite>
+  </div>
+
+  <div class="t-footer__bottom">
+    <div class="container d-flex flex-column flex-md-row gap-2 justify-content-between">
+      <p class="mb-0">© {% year %} {{ site.legalName }}. All rights reserved.</p>
+      <ul>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li>Built by <a href="{{ site.developer.url }}" rel="noopener">{{ site.developer.name }}</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>

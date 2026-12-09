@@ -1,0 +1,49 @@
+// =========================================================
+// TERIn brand tokens — every colour is sampled from the logo.
+// Use these (or the CSS custom properties in base/_root.scss);
+// never hard-code hex values inside components.
+// =========================================================
+
+// Colour
+$terin-royal: #1d4e8c; // logo ring & lettering — headings/links on light
+$terin-navy: #0b1f3a; // night sky — dark sections, footer
+$terin-navy-2: #12305a; // raised surfaces on navy
+$terin-ocean: #367e9f; // cross & oceans — icons, accents (large text only on white)
+$terin-ocean-deep: #2a6a88; // small text links on white
+$terin-mist: #93bbc5; // muted text & lines on navy
+$terin-gold: #f0c058; // the sun — primary CTAs on dark
+$terin-amber: #e8a030; // sun rays — gold hover/active
+$terin-brass: #7a5a1e; // gold-family text on light
+$terin-parchment: #fbf5e9; // Bible pages — alternate sections
+$terin-parchment-2: #f3e7cc; // parchment borders/rules
+$terin-ink: #1b2533; // body text
+$terin-slate: #4a5668; // secondary text on light (7.3:1 on white)
+$terin-line: #e3e6ec; // hairlines on white
+$white: #fff;
+
+// Type
+$font-display: "Fraunces", Georgia, "Times New Roman", serif;
+$font-sans: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+// Shape
+$radius-sm: 0.5rem;
+$radius: 1rem;
+$radius-lg: 1.5rem;
+$radius-xl: 2rem;
+
+// Elevation (navy-tinted)
+$shadow-sm: 0 2px 8px -2px rgba($terin-navy, 0.12);
+$shadow: 0 12px 32px -14px rgba($terin-navy, 0.28);
+$shadow-lg: 0 24px 60px -24px rgba($terin-navy, 0.38);
+
+// Motion
+$ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+$ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+$dur-fast: 0.18s;
+$dur: 0.35s;
+$dur-slow: 0.7s;
+
+// Layout
+$section-space: clamp(4rem, 8vw, 8rem);
+$header-h: 76px;
+$utility-h: 38px;

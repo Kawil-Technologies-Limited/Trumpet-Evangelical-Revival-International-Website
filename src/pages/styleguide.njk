@@ -1,0 +1,587 @@
+---
+title: Style Guide
+description: The TERIn design system — colours, typography, components and motion used across the website.
+noindex: true
+sitemap: false
+pageStyles: /assets/scss/pages/styleguide.scss
+breadcrumb:
+  - label: Style Guide
+hero:
+  eyebrow: Design system · Phase 0
+  title: The TERIn Style Guide
+  lead: Every colour, type style and component the website is built from, in one place. Each page we design reuses these parts, so the whole site stays consistent.
+  verse:
+    text: Let all things be done decently and in order.
+    ref: 1 Corinthians 14:40
+colors:
+  - { name: Royal, token: --t-royal, hex: "#1D4E8C", from: "Logo ring & lettering", use: "Headings and links on light, primary buttons", contrast: "8.3:1 on white", fg: "#fff" }
+  - { name: Navy, token: --t-navy, hex: "#0B1F3A", from: "Night sky", use: "Dark sections, footer, header glass", contrast: "16.5:1 with white", fg: "#fff" }
+  - { name: Gold, token: --t-gold, hex: "#F0C058", from: "The sun", use: "Main CTAs and highlights on dark", contrast: "9.7:1 on navy", fg: "#0B1F3A" }
+  - { name: Amber, token: --t-amber, hex: "#E8A030", from: "Sun rays", use: "Gold hover and active states", contrast: "7.5:1 on navy", fg: "#0B1F3A" }
+  - { name: Ocean, token: --t-ocean, hex: "#367E9F", from: "Cross & oceans", use: "Icons and accents (large text only on white)", contrast: "4.5:1 on white", fg: "#fff" }
+  - { name: Ocean deep, token: --t-ocean-deep, hex: "#2A6A88", from: "Ocean, darkened", use: "Small links on white", contrast: "6.0:1 on white", fg: "#fff" }
+  - { name: Mist, token: --t-mist, hex: "#93BBC5", from: "Light oceans", use: "Muted text and lines on navy", contrast: "8.0:1 on navy", fg: "#0B1F3A" }
+  - { name: Brass, token: --t-brass, hex: "#7A5A1E", from: "Trumpet shading", use: "Gold-family text on light", contrast: "6.4:1 on white", fg: "#fff" }
+  - { name: Parchment, token: --t-parchment, hex: "#FBF5E9", from: "Bible pages", use: "Alternate sections, scripture cards", contrast: "14.2:1 with ink", fg: "#1B2533" }
+  - { name: Ink, token: --t-ink, hex: "#1B2533", from: "—", use: "Body text", contrast: "15.5:1 on white", fg: "#fff" }
+values:
+  - { name: Christ Centeredness, icon: brightness-high, text: "Jesus Christ is the centre of our worship, our teaching and our daily life.", ref: "Colossians 1:18", verse: "That in all things he might have the preeminence." }
+  - { name: Compassion, icon: heart, text: "We care for the needy, the sick, the elderly, widows and orphans.", ref: "Ephesians 4:32", verse: "Be ye kind one to another, tenderhearted, forgiving one another." }
+  - { name: Truth, icon: book, text: "The Bible is our only standard for faith and conduct.", ref: "John 8:32", verse: "Ye shall know the truth, and the truth shall make you free." }
+  - { name: Respect, icon: people, text: "We honour every person and serve one another as brethren.", ref: "1 Peter 2:17", verse: "Honour all men. Love the brotherhood. Fear God." }
+  - { name: Stewardship, icon: tree-fill, text: "We faithfully use the time, gifts and resources God entrusts to us.", ref: "1 Peter 4:10", verse: "As good stewards of the manifold grace of God." }
+departments:
+  - { name: Worship & Intercessors, icon: music-note-beamed, text: "Prayer, praise, baptism and church marriage.", size: lg, tone: "" }
+  - { name: Youth, icon: lightning-charge, text: "Training young servants of Christ.", size: wide, tone: ocean }
+  - { name: Women, icon: flower1, text: "Godly homes and living testimonies.", size: "", tone: warm }
+  - { name: Welfare & Family, icon: heart, text: "Peace, unity and care for the vulnerable.", size: "", tone: "" }
+  - { name: Farming & Livelihoods, icon: basket2, text: "Food security and self-reliance.", size: "", tone: ocean }
+  - { name: Planning (CPC), icon: kanban, text: "Strategy and mobilisation.", size: "", tone: "" }
+  - { name: Transport, icon: truck, text: "Getting the work where it is needed.", size: "", tone: warm }
+  - { name: Fundraising, icon: piggy-bank, text: "Supporting every activity of the church.", size: "", tone: ocean }
+---
+<section class="t-section">
+  <div class="container">
+    <div class="sg-layout">
+      <nav class="sg-nav" aria-label="Style guide sections">
+        <ol>
+          <li><a href="#colour">Colour</a></li>
+          <li><a href="#type">Typography</a></li>
+          <li><a href="#buttons">Buttons</a></li>
+          <li><a href="#headings">Section headings</a></li>
+          <li><a href="#scripture">Scripture</a></li>
+          <li><a href="#values">Value cards</a></li>
+          <li><a href="#bento">Bento grid</a></li>
+          <li><a href="#cards">Content cards</a></li>
+          <li><a href="#stats">Statistics</a></li>
+          <li><a href="#timeline">Timeline</a></li>
+          <li><a href="#steps">Steps</a></li>
+          <li><a href="#faq">Accordion</a></li>
+          <li><a href="#forms">Forms</a></li>
+          <li><a href="#cta">CTA band</a></li>
+          <li><a href="#motifs">Motifs</a></li>
+          <li><a href="#motion">Motion</a></li>
+          <li><a href="#navigation">Navigation parts</a></li>
+        </ol>
+      </nav>
+
+      <div>
+        <div class="sg-note mb-5">
+          {% icon "info-circle" %}
+          <div><strong>Placeholders.</strong> Phone, WhatsApp, meeting times, statistics, names and dates marked “sample” or “TBC” are stand-ins until TERIn confirms them. The email (info@terin.org.ug) and head-office location are confirmed. Text quoted from the constitution and Scripture (KJV) is real.</div>
+        </div>
+
+        {#- ================= COLOUR ================= -#}
+        <section class="sg-block" id="colour" aria-labelledby="colour-h">
+          <p class="t-eyebrow">Tokens</p>
+          <h2 id="colour-h">Colour</h2>
+          <p class="lead t-measure">Every colour is sampled from the TERIn logo. Gold is never used for text on white, and gold buttons always carry navy text.</p>
+          <div class="row g-3 mt-2">
+            {%- for c in colors %}
+            <div class="col-6 col-md-4 col-xl-3">
+              <div class="sg-swatch">
+                <div class="sg-swatch__chip" style="background: {{ c.hex }}; color: {{ c.fg }}">{{ c.hex }}</div>
+                <div class="sg-swatch__body">
+                  <strong>{{ c.name }}</strong>
+                  <code>{{ c.token }}</code><br>
+                  {{ c.use }}<br>
+                  <span class="text-slate">From: {{ c.from }} · {{ c.contrast }}</span>
+                </div>
+              </div>
+            </div>
+            {%- endfor %}
+          </div>
+          <span class="sg-label">Signature dawn gradient</span>
+          <div class="rounded-xl bg-dawn position-relative overflow-hidden" style="height: 160px">
+            <div class="t-rays" aria-hidden="true"></div>
+          </div>
+        </section>
+
+        {#- ================= TYPE ================= -#}
+        <section class="sg-block" id="type" aria-labelledby="type-h">
+          <p class="t-eyebrow">Tokens</p>
+          <h2 id="type-h">Typography</h2>
+          <p class="lead t-measure">Fraunces, a warm modern serif, carries headings and Scripture. Manrope, a clean sans, carries everything else. Both are self-hosted.</p>
+          <div class="sg-type-row"><span>Display · Fraunces</span><p class="t-display-xl">God Is Love</p></div>
+          <div class="sg-type-row"><span>H1 · Fraunces 600</span><p class="h1">The Trumpet Has Sounded</p></div>
+          <div class="sg-type-row"><span>H2 · Fraunces 600</span><p class="h2">Every Believer, a Minister</p></div>
+          <div class="sg-type-row"><span>H3 · Manrope 700</span><p class="h3">Christ Centeredness</p></div>
+          <div class="sg-type-row"><span>H4 · Manrope 700</span><p class="h4">Central Assembly Conference</p></div>
+          <div class="sg-type-row"><span>Lead · Manrope</span><p class="lead mb-0">To trumpet a message of true and sincere revival of Godliness, pointing all humanity to Jesus Christ as the Saviour.</p></div>
+          <div class="sg-type-row"><span>Body · Manrope 17px</span><p class="t-measure">TERIn brings together congregations from different walks of life, united with love in faith and service and organised into regional congregations. Members gather for worship, prayer, the teaching of the Word and fellowship.</p></div>
+          <div class="sg-type-row"><span>Eyebrow</span><p class="t-eyebrow mb-0">Our mission</p></div>
+          <div class="sg-type-row"><span>Scripture</span><p class="t-verse mb-0">All scripture is given by inspiration of God.<span class="t-ref">2 Timothy 3:16</span></p></div>
+          <div class="sg-type-row"><span>Highlight</span><p class="h2 mb-0">A call to <span class="t-highlight">true</span> Godliness</p></div>
+        </section>
+
+        {#- ================= BUTTONS ================= -#}
+        <section class="sg-block" id="buttons" aria-labelledby="buttons-h">
+          <p class="t-eyebrow">Components</p>
+          <h2 id="buttons-h">Buttons</h2>
+          <p class="lead t-measure">Gold is the main call to action on dark backgrounds; royal on light. Hover a gold button to see the trumpet's sound-wave ripple.</p>
+          <span class="sg-label">On dark</span>
+          <div class="sg-stage t-dark d-flex flex-wrap gap-3 align-items-center">
+            <a class="btn btn-gold btn-lg t-wave" href="#buttons">Know Jesus {% icon "arrow-right", "t-icon-arrow" %}</a>
+            <a class="btn btn-gold" href="#buttons">Give</a>
+            <a class="btn btn-outline-light" href="#buttons">Find a Congregation</a>
+            <a class="t-link-arrow" href="#buttons">Read our story {% icon "arrow-right" %}</a>
+            <button class="t-play" type="button" aria-label="Play sample">{% icon "play-fill" %}</button>
+          </div>
+          <span class="sg-label">On light</span>
+          <div class="sg-stage d-flex flex-wrap gap-3 align-items-center">
+            <a class="btn btn-primary btn-lg t-wave" href="#buttons">Plan Your Visit {% icon "arrow-right", "t-icon-arrow" %}</a>
+            <a class="btn btn-primary" href="#buttons">Send Request</a>
+            <a class="btn btn-outline-royal" href="#buttons">Learn More</a>
+            <a class="btn btn-gold" href="#buttons">Give</a>
+            <a class="t-link-arrow" href="#buttons">All departments {% icon "arrow-right" %}</a>
+            <button class="btn btn-primary btn-sm" type="button">Small</button>
+          </div>
+        </section>
+
+        {#- ================= SECTION HEADINGS ================= -#}
+        <section class="sg-block" id="headings" aria-labelledby="headings-h">
+          <p class="t-eyebrow">Components</p>
+          <h2 id="headings-h">Section headings</h2>
+          <p class="lead t-measure">Every section opens with an eyebrow, a title and a short lead. Left-aligned by default; centred for feature sections.</p>
+          <div class="sg-stage t-parchment mt-4">
+            <div class="t-section-head t-section-head--center mb-0">
+              <p class="t-eyebrow">Our vision</p>
+              <p class="h2">Equipped for every good work</p>
+              <p class="lead">A congregation that teaches and prepares believers who genuinely obey the gospel of our Lord Jesus.</p>
+            </div>
+          </div>
+        </section>
+
+        {#- ================= SCRIPTURE ================= -#}
+        <section class="sg-block" id="scripture" aria-labelledby="scripture-h">
+          <p class="t-eyebrow">Components</p>
+          <h2 id="scripture-h">Scripture cards</h2>
+          <p class="lead t-measure">Parchment cards, like the open Bible in the logo, hold every quoted verse.</p>
+          <div class="row g-4 mt-1">
+            <div class="col-lg-6">
+              <figure class="t-scripture h-100">
+                <blockquote><p class="t-verse">He that loveth not knoweth not God; for God is love.</p></blockquote>
+                <figcaption class="t-ref">1 John 4:8</figcaption>
+              </figure>
+            </div>
+            <div class="col-lg-6">
+              <div class="sg-stage t-dark h-100 p-0 overflow-hidden">
+                <figure class="t-scripture t-scripture--dark h-100 m-0 rounded-0 border-0">
+                  <blockquote><p class="t-verse">For if the trumpet give an uncertain sound, who shall prepare himself to the battle?</p></blockquote>
+                  <figcaption class="t-ref">1 Corinthians 14:8</figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {#- ================= VALUE CARDS ================= -#}
+        <section class="sg-block" id="values" aria-labelledby="values-h">
+          <p class="t-eyebrow">Components</p>
+          <h2 id="values-h">Value cards</h2>
+          <p class="lead t-measure">TERIn's five core values (Article 4), each with its meaning and a verse.</p>
+          <div class="row g-4 mt-1">
+            {%- for v in values %}
+            <div class="col-md-6 col-xl-4" data-animate="rise">
+              <article class="t-value">
+                <span class="t-value__num" data-num="0{{ loop.index }}" aria-hidden="true"></span>
+                <span class="t-value__icon">{% icon v.icon %}</span>
+                <h3>{{ v.name }}</h3>
+                <p>{{ v.text }}</p>
+                <p class="t-value__verse mb-0">“{{ v.verse }}” <span class="d-block t-ref mt-1">{{ v.ref }}</span></p>
+              </article>
+            </div>
+            {%- endfor %}
+          </div>
+        </section>
+
+        {#- ================= BENTO ================= -#}
+        <section class="sg-block" id="bento" aria-labelledby="bento-h">
+          <p class="t-eyebrow">Components</p>
+          <h2 id="bento-h">Bento grid</h2>
+          <p class="lead t-measure">The eight departments of Article 17. Large tiles lead; photos replace the placeholders once TERIn supplies them.</p>
+          <div class="t-bento mt-4">
+            {%- for d in departments %}
+            <a class="t-bento__tile{% if d.size %} t-bento__tile--{{ d.size }}{% endif %}" href="#bento" data-animate="scale">
+              <span class="t-ph{% if d.tone %} t-ph--{{ d.tone }}{% endif %}" aria-hidden="true">{% icon d.icon %}</span>
+              <h3>{{ d.name }} {% icon "arrow-right", "t-icon-arrow" %}</h3>
+              <p>{{ d.text }}</p>
+            </a>
+            {%- endfor %}
+          </div>
+        </section>
+
+        {#- ================= CONTENT CARDS ================= -#}
+        <section class="sg-block" id="cards" aria-labelledby="cards-h">
+          <p class="t-eyebrow">Components</p>
+          <h2 id="cards-h">Content cards</h2>
+          <p class="lead t-measure">Sermons, events, people and gallery tiles. The whole card is clickable; content here is sample.</p>
+
+          <span class="sg-label">Sermon cards</span>
+          <div class="row g-4">
+            <div class="col-md-6 col-xl-4">
+              <article class="t-card t-sermon">
+                <div class="t-card__media">
+                  <span class="t-ph" aria-hidden="true"></span>
+                  <span class="t-play" aria-hidden="true">{% icon "play-fill" %}</span>
+                  <span class="t-sermon__dur">42:10</span>
+                </div>
+                <div class="t-card__body">
+                  <div class="t-card__meta"><span>{% icon "calendar-event" %}Sample date</span><span>{% icon "person" %}Speaker TBC</span></div>
+                  <h3 class="t-card__title"><a href="#cards">Blow the Trumpet in Zion</a></h3>
+                  <p class="t-sermon__ref mb-0">Joel 2:1</p>
+                </div>
+              </article>
+            </div>
+            <div class="col-md-6 col-xl-4">
+              <article class="t-card t-sermon">
+                <div class="t-card__media">
+                  <span class="t-ph t-ph--ocean" aria-hidden="true"></span>
+                  <span class="t-play" aria-hidden="true">{% icon "play-fill" %}</span>
+                  <span class="t-sermon__dur">Audio · 35:02</span>
+                </div>
+                <div class="t-card__body">
+                  <div class="t-card__meta"><span>{% icon "calendar-event" %}Sample date</span><span>{% icon "person" %}Speaker TBC</span></div>
+                  <h3 class="t-card__title"><a href="#cards">Equipped for Every Good Work</a></h3>
+                  <p class="t-sermon__ref mb-0">2 Timothy 3:16–17</p>
+                </div>
+              </article>
+            </div>
+            <div class="col-md-6 col-xl-4">
+              <article class="t-card is-link">
+                <div class="t-card__media"><span class="t-ph t-ph--warm" aria-hidden="true">{% icon "newspaper" %}</span></div>
+                <div class="t-card__body">
+                  <span class="t-tag align-self-start">Devotional</span>
+                  <h3 class="t-card__title"><a href="#cards">Not Forsaking the Assembling of Ourselves Together</a></h3>
+                  <p class="t-card__text">Why gathering as a congregation still matters, and how to make room for it this week.</p>
+                  <div class="t-card__foot t-card__meta"><span>{% icon "clock" %}4 min read</span></div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <span class="sg-label">Event cards</span>
+          <div class="row g-4">
+            <div class="col-lg-6">
+              <article class="t-event">
+                <div class="t-event__date" aria-hidden="true"><span class="d">15</span><span class="m">Nov</span></div>
+                <div>
+                  <span class="t-tag mb-2">Convention · sample</span>
+                  <h3 class="t-event__title"><a href="#cards">Central Assembly Conference</a></h3>
+                  <p class="t-event__meta"><span>{% icon "clock" %}9:00 AM</span><span>{% icon "geo-alt" %}Venue TBC</span></p>
+                  <a class="t-link-arrow t-event__cal small" href="#cards">{% icon "calendar-event" %} Add to calendar</a>
+                </div>
+              </article>
+            </div>
+            <div class="col-lg-6">
+              <article class="t-event">
+                <div class="t-event__date" aria-hidden="true"><span class="d">06</span><span class="m">Dec</span></div>
+                <div>
+                  <span class="t-tag mb-2">Crusade · sample</span>
+                  <h3 class="t-event__title"><a href="#cards">Revival Crusade &amp; Mission Day</a></h3>
+                  <p class="t-event__meta"><span>{% icon "clock" %}2:00 PM</span><span>{% icon "geo-alt" %}Venue TBC</span></p>
+                  <a class="t-link-arrow t-event__cal small" href="#cards">{% icon "calendar-event" %} Add to calendar</a>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <span class="sg-label">Person cards (name and role — no titles)</span>
+          <div class="row g-4">
+            {%- for role in ["Chairperson", "Vice Chairperson", "General Secretary", "Treasurer"] %}
+            <div class="col-6 col-lg-3">
+              <div class="t-person">
+                <div class="t-person__photo"><span class="t-ph t-ph--parch" aria-hidden="true">{% icon "person" %}</span></div>
+                <h3 class="t-person__name">Name TBC</h3>
+                <p class="t-person__role">{{ role }}, Executive Committee</p>
+              </div>
+            </div>
+            {%- endfor %}
+          </div>
+
+          <span class="sg-label">Gallery tiles</span>
+          <div class="row g-3">
+            {%- for tone in ["", "warm", "ocean", ""] %}
+            <div class="col-6 col-md-3">
+              <a class="t-tile" href="#cards" aria-label="Open sample photo {{ loop.index }}">
+                <span class="t-ph{% if tone %} t-ph--{{ tone }}{% endif %}" aria-hidden="true">{% icon "image" %}</span>
+                <span class="t-tile__zoom" aria-hidden="true">{% icon "arrows-fullscreen" %}</span>
+              </a>
+            </div>
+            {%- endfor %}
+          </div>
+        </section>
+
+        {#- ================= STATS ================= -#}
+        <section class="sg-block" id="stats" aria-labelledby="stats-h">
+          <p class="t-eyebrow">Components</p>
+          <h2 id="stats-h">Statistics</h2>
+          <p class="lead t-measure">Numbers count up once when they come into view. These are <strong>sample figures</strong>; TERIn's real numbers go here.</p>
+          <div class="sg-stage t-dark mt-4">
+            <div class="row g-4">
+              <div class="col-6 col-lg-3"><div class="t-stat"><span class="t-stat__num" data-counter="120" data-suffix="+">120+</span><span class="t-stat__label">Congregations (sample)</span></div></div>
+              <div class="col-6 col-lg-3"><div class="t-stat"><span class="t-stat__num" data-counter="12">12</span><span class="t-stat__label">Regions (sample)</span></div></div>
+              <div class="col-6 col-lg-3"><div class="t-stat"><span class="t-stat__num" data-counter="8500" data-suffix="+">8,500+</span><span class="t-stat__label">Members (sample)</span></div></div>
+              <div class="col-6 col-lg-3"><div class="t-stat"><span class="t-stat__num" data-counter="640">640</span><span class="t-stat__label">Baptisms this year (sample)</span></div></div>
+            </div>
+          </div>
+        </section>
+
+        {#- ================= TIMELINE ================= -#}
+        <section class="sg-block" id="timeline" aria-labelledby="timeline-h">
+          <p class="t-eyebrow">Components</p>
+          <h2 id="timeline-h">Timeline</h2>
+          <p class="lead t-measure">The gold line fills as you scroll. Used for TERIn's story on the About page.</p>
+          <div class="t-timeline mt-4" data-timeline>
+            <span class="t-timeline__progress" aria-hidden="true"></span>
+            <ol class="t-timeline__list">
+            <li class="t-timeline__item">
+              <span class="t-timeline__dot" aria-hidden="true"></span>
+              <span class="t-timeline__when">Year TBC</span>
+              <h3 class="t-timeline__title">TERIn is founded</h3>
+              <p class="t-timeline__text">The first congregations gather under one purpose and destiny.</p>
+            </li>
+            <li class="t-timeline__item">
+              <span class="t-timeline__dot" aria-hidden="true"></span>
+              <span class="t-timeline__when">Year TBC</span>
+              <h3 class="t-timeline__title">Regional assemblies formed</h3>
+              <p class="t-timeline__text">Branches organise into divisions, districts and regions.</p>
+            </li>
+            <li class="t-timeline__item">
+              <span class="t-timeline__dot" aria-hidden="true"></span>
+              <span class="t-timeline__when">28 August 2026</span>
+              <h3 class="t-timeline__title">Constitution amended</h3>
+              <p class="t-timeline__text">Members adopt the amended constitution for the good guidance of the organisation.</p>
+            </li>
+            </ol>
+          </div>
+        </section>
+
+        {#- ================= STEPS ================= -#}
+        <section class="sg-block" id="steps" aria-labelledby="steps-h">
+          <p class="t-eyebrow">Components</p>
+          <h2 id="steps-h">Steps</h2>
+          <p class="lead t-measure">Becoming a member, from Article 7 of the constitution.</p>
+          <ol class="t-steps mt-4" style="--steps: 5">
+            <li class="t-steps__item"><h3>Confess Christ</h3><p>Publicly accept Jesus as Lord and Saviour.</p></li>
+            <li class="t-steps__item"><h3>Repent</h3><p>Turn from sin and ask God's forgiveness.</p></li>
+            <li class="t-steps__item"><h3>Follow the Word</h3><p>Abide by the teachings of the Bible.</p></li>
+            <li class="t-steps__item"><h3>Gather</h3><p>Attend the congregation's activities regularly.</p></li>
+            <li class="t-steps__item"><h3>Serve &amp; give</h3><p>Support the work of God freely.</p></li>
+          </ol>
+        </section>
+
+        {#- ================= ACCORDION ================= -#}
+        <section class="sg-block" id="faq" aria-labelledby="faq-h">
+          <p class="t-eyebrow">Components</p>
+          <h2 id="faq-h">Accordion</h2>
+          <p class="lead t-measure">For questions and answers; also marked up as FAQ structured data on real pages.</p>
+          <div class="accordion t-accordion mt-3" id="sgFaq">
+            <div class="accordion-item">
+              <h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true" aria-controls="faq1">Why do TERIn's leaders have no titles?</button></h3>
+              <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#sgFaq"><div class="accordion-body">TERIn follows the first-century model. Leaders are brothers and sisters elected to serve, not lords over the flock, so there are no titles such as "Reverend", no paid clergy and no special garb.</div></div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">How do I become a member?</button></h3>
+              <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#sgFaq"><div class="accordion-body">Membership is open to everyone who publicly accepts and confesses Jesus Christ as Lord and Saviour, repents of their sins, and is willing to follow the Bible's teaching.</div></div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">What does TERIn believe about the Bible?</button></h3>
+              <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#sgFaq"><div class="accordion-body">The Bible is the only divinely inspired word of God and the absolute standard for every believer's behaviour.</div></div>
+            </div>
+          </div>
+          <span class="sg-label">Filter pills</span>
+          <ul class="t-pills t-pills--scroll" aria-label="Filter events (demo)">
+            {%- for f in ["All", "Crusades", "Conventions", "Fellowships", "Mission Days"] %}
+            <li><button class="t-pills__btn" type="button" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ f }}</button></li>
+            {%- endfor %}
+          </ul>
+        </section>
+
+        {#- ================= FORMS ================= -#}
+        <section class="sg-block" id="forms" aria-labelledby="forms-h">
+          <p class="t-eyebrow">Components</p>
+          <h2 id="forms-h">Forms</h2>
+          <p class="lead t-measure">Clear labels, large fields, choice chips and friendly errors. Try sending it empty, then filled in.</p>
+          <div class="row g-4 g-lg-5 mt-1">
+            <div class="col-lg-7">
+              <form class="t-form" data-validate aria-labelledby="forms-demo-title">
+                <h3 id="forms-demo-title" class="h4 mb-3">Prayer request (demo)</h3>
+                <div class="row g-3">
+                  <div class="col-sm-6">
+                    <div class="form-floating">
+                      <input class="form-control" id="pr-name" name="name" placeholder="Your name" autocomplete="name">
+                      <label for="pr-name">Your name (optional)</label>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-floating">
+                      <input class="form-control" id="pr-phone" name="phone" type="tel" placeholder="Phone" autocomplete="tel" required pattern="[0-9+ ]{9,16}">
+                      <label for="pr-phone">Phone or WhatsApp<span class="t-req" aria-hidden="true">*</span></label>
+                      <div class="invalid-feedback">Please enter a phone number we can reach you on.</div>
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <fieldset class="t-chips" data-required-group>
+                      <legend>What should we pray about?<span class="t-req" aria-hidden="true">*</span></legend>
+                      {%- for c in ["Salvation", "Healing", "Family", "Provision", "Guidance", "Thanksgiving"] %}
+                      <input type="checkbox" id="chip-{{ loop.index }}" name="topic" value="{{ c }}"><label for="chip-{{ loop.index }}">{% icon "check2" %}{{ c }}</label>
+                      {%- endfor %}
+                      <div class="invalid-feedback w-100">Please choose at least one.</div>
+                    </fieldset>
+                  </div>
+                  <div class="col-12">
+                    <div class="form-floating">
+                      <textarea class="form-control" id="pr-msg" name="message" placeholder="Your request" required minlength="10"></textarea>
+                      <label for="pr-msg">Your prayer request<span class="t-req" aria-hidden="true">*</span></label>
+                      <div class="invalid-feedback">Please share a few words so we can pray with you.</div>
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" id="pr-consent" required>
+                      <label class="form-check-label" for="pr-consent">Only the Revival Team Intercessors may read my request.</label>
+                      <div class="invalid-feedback">Please confirm so we can receive your request.</div>
+                    </div>
+                  </div>
+                  <div class="t-hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+                  <div class="col-12">
+                    <button class="btn btn-primary btn-lg" type="submit">Send request {% icon "arrow-right", "t-icon-arrow" %}</button>
+                  </div>
+                </div>
+              </form>
+              <div class="t-form-success" data-success hidden>
+                <span class="t-form-success__icon">{% icon "check2" %}</span>
+                <h3>We will pray with you</h3>
+                <p>Thank you for trusting us with your request. “The effectual fervent prayer of a righteous man availeth much.” — James 5:16</p>
+              </div>
+            </div>
+            <div class="col-lg-5">
+              <span class="sg-label mt-0">Plain inputs</span>
+              <div class="t-form">
+                <label class="form-label" for="sg-email">Email address</label>
+                <input class="form-control mb-3" id="sg-email" type="email" placeholder="name@example.com">
+                <label class="form-label" for="sg-region">Region</label>
+                <select class="form-select mb-3" id="sg-region"><option>Choose a region…</option><option>Region TBC</option></select>
+                <div class="form-check mb-2"><input class="form-check-input" type="radio" name="sg-r" id="sg-r1" checked><label class="form-check-label" for="sg-r1">Call me</label></div>
+                <div class="form-check mb-4"><input class="form-check-input" type="radio" name="sg-r" id="sg-r2"><label class="form-check-label" for="sg-r2">Message me on WhatsApp</label></div>
+              </div>
+              <span class="sg-label">Toast</span>
+              <button class="btn btn-outline-royal" type="button" data-toast="#sgToast">Show a toast</button>
+            </div>
+          </div>
+          <div class="toast-container position-fixed bottom-0 start-0 p-3">
+            <div class="toast t-toast" id="sgToast" role="status" aria-live="polite" aria-atomic="true">
+              <div class="toast-body">{% icon "check-circle-fill" %} Copied MTN MoMo code to clipboard.<button type="button" class="btn-close btn-close-white ms-auto" data-bs-dismiss="toast" aria-label="Close"></button></div>
+            </div>
+          </div>
+        </section>
+
+        {#- ================= CTA BAND ================= -#}
+        <section class="sg-block" id="cta" aria-labelledby="cta-h">
+          <p class="t-eyebrow">Components</p>
+          <h2 id="cta-h">CTA band</h2>
+          <div class="t-cta-band t-dark mt-4">
+            <div class="t-rays" aria-hidden="true"></div>
+            {% set cls = "t-cta-band__waves t-waves--pulse" %}{% include "svg/waves.njk" %}
+            <div class="row g-4 align-items-center">
+              <div class="col-lg-7">
+                <p class="t-eyebrow">God is love</p>
+                <p class="h2">Have you found peace with God?</p>
+                <p class="lead mb-0">Whoever you are, whatever you have done, He is calling you home.</p>
+              </div>
+              <div class="col-lg-5 d-flex flex-wrap gap-3 justify-content-lg-end">
+                <a class="btn btn-gold btn-lg t-wave" href="#cta">Begin With Jesus {% icon "arrow-right", "t-icon-arrow" %}</a>
+                <a class="btn btn-outline-light btn-lg" href="#cta">Pray With Us</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {#- ================= MOTIFS ================= -#}
+        <section class="sg-block" id="motifs" aria-labelledby="motifs-h">
+          <p class="t-eyebrow">Brand</p>
+          <h2 id="motifs-h">Signature motifs</h2>
+          <p class="lead t-measure">Drawn from the logo: the sun's rays, the trumpet's sound waves, the globe, the dove and the open Bible.</p>
+          <div class="row g-4 mt-1">
+            <div class="col-md-6 col-xl-4">
+              <div class="sg-stage t-dark position-relative overflow-hidden d-flex flex-column align-items-center justify-content-end" style="height: 240px">
+                <div class="t-rays" aria-hidden="true"></div>
+                <p class="position-relative small text-mist mb-0">Light rays</p>
+              </div>
+            </div>
+            <div class="col-md-6 col-xl-4">
+              <div class="sg-stage t-dark d-flex flex-column align-items-center justify-content-center" style="height: 240px">
+                {% set cls = "t-waves--pulse" %}<div style="width: 160px">{% include "svg/waves.njk" %}</div>
+                <p class="small text-mist mb-0 mt-2">Sound-wave rings</p>
+              </div>
+            </div>
+            <div class="col-md-6 col-xl-4">
+              <div class="sg-stage t-dark d-flex flex-column align-items-center justify-content-center text-mist" style="height: 240px">
+                {% set cls = "" %}<div style="width: 150px; opacity: .6">{% include "svg/globe.njk" %}</div>
+                <p class="small mb-0 mt-2">Wireframe globe</p>
+              </div>
+            </div>
+            <div class="col-md-6 col-xl-4">
+              <div class="sg-stage t-dark d-flex flex-column align-items-center justify-content-center" style="height: 240px">
+                {% set cls = "" %}{% set draw = true %}<div style="width: 200px">{% include "svg/dove.njk" %}</div>{% set draw = false %}
+                <p class="small text-mist mb-0 mt-2">Dove (draws itself)</p>
+              </div>
+            </div>
+            <div class="col-md-6 col-xl-4">
+              <div class="sg-stage d-flex flex-column align-items-center justify-content-center text-royal" style="height: 240px">
+                {% set cls = "" %}<div style="width: 180px">{% include "svg/trumpet.njk" %}</div>
+                <p class="small text-slate mb-0 mt-3">Trumpet mark</p>
+              </div>
+            </div>
+            <div class="col-md-6 col-xl-4">
+              <div class="sg-stage t-parchment d-flex flex-column align-items-center justify-content-center" style="height: 240px">
+                <p class="t-verse text-center mb-0">“Thy word is a lamp unto my feet”<span class="t-ref">Psalm 119:105</span></p>
+                <p class="small text-slate mb-0 mt-3">Parchment</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {#- ================= MOTION ================= -#}
+        <section class="sg-block" id="motion" aria-labelledby="motion-h">
+          <p class="t-eyebrow">Motion</p>
+          <h2 id="motion-h" data-split>Content arrives gently, never in the way</h2>
+          <p class="lead t-measure">Smooth scrolling, word-by-word headlines and soft reveals. All of it switches off for visitors who prefer reduced motion or are saving data.</p>
+          <div class="row g-3 mt-2">
+            {%- for m in [["rise", "Rise"], ["scale", "Scale"], ["left", "From left"], ["right", "From right"]] %}
+            <div class="col-6 col-lg-3">
+              <div class="sg-stage t-parchment text-center fw-bold text-navy" data-animate="{{ m[0] }}">{{ m[1] }}</div>
+            </div>
+            {%- endfor %}
+          </div>
+        </section>
+
+        {#- ================= NAVIGATION ================= -#}
+        <section class="sg-block" id="navigation" aria-labelledby="navigation-h">
+          <p class="t-eyebrow">Components</p>
+          <h2 id="navigation-h">Navigation parts</h2>
+          <p class="lead t-measure">The header, mega menus, mobile menu, footer, page hero, back-to-top ring and WhatsApp button are live on this page. Below: breadcrumb and pagination.</p>
+          <span class="sg-label">Breadcrumb</span>
+          <nav aria-label="Breadcrumb example">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="#navigation">Home</a></li>
+              <li class="breadcrumb-item"><a href="#navigation">Ministries</a></li>
+              <li class="breadcrumb-item active" aria-current="page">Youth</li>
+            </ol>
+          </nav>
+          <span class="sg-label">Pagination</span>
+          <nav aria-label="Pagination example">
+            <ul class="pagination">
+              <li class="page-item"><a class="page-link" href="#navigation" aria-label="Previous page">{% icon "chevron-left" %}</a></li>
+              <li class="page-item active"><a class="page-link" href="#navigation" aria-current="page">1</a></li>
+              <li class="page-item"><a class="page-link" href="#navigation">2</a></li>
+              <li class="page-item"><a class="page-link" href="#navigation">3</a></li>
+              <li class="page-item"><a class="page-link" href="#navigation" aria-label="Next page">{% icon "chevron-right" %}</a></li>
+            </ul>
+          </nav>
+        </section>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,23 @@
+{#- Verse of the week from this week's devotional. Needs: votwId (heading id). Optional: votwHeading -#}
+{%- set vw = collections.devotionalList[0] %}
+{%- if vw %}
+<div class="t-votw">
+  <figure class="t-versecard t-dark" data-animate="scale">
+    <div class="t-rays" aria-hidden="true"></div>
+    <p class="t-versecard__label">Verse of the week</p>
+    <blockquote class="t-versecard__text"><p>{{ vw.data.verse.text }}</p></blockquote>
+    <figcaption class="t-versecard__ref">{{ vw.data.verse.ref }} <span>KJV</span></figcaption>
+  </figure>
+  <div class="t-votw__side" data-animate="rise">
+    <p class="t-eyebrow">{{ vw.date | weekOf }}</p>
+    <h2 id="{{ votwId }}">{{ votwHeading or "This week's devotional" }}</h2>
+    <p class="h4 mb-2"><a class="text-reset" href="{{ vw.url }}">{{ vw.data.title }}</a>{% if vw.data.sample %} <span class="t-tbc">sample</span>{% endif %}</p>
+    <p class="text-slate">{{ vw.data.summary }}</p>
+    <a class="t-link-arrow" href="{{ vw.url }}">Read, reflect and pray {% icon "arrow-right" %}</a>
+    <div class="t-votw__actions">
+      <button class="btn btn-primary" type="button" data-verse-card data-verse-text="{{ vw.data.verse.text }}" data-verse-ref="{{ vw.data.verse.ref }}" data-verse-title="{{ vw.data.title }}" data-verse-url="{{ site.url }}{{ vw.url }}">{% icon "image" %} Share the verse</button>
+      <a class="btn btn-outline-royal" href="#devotional">{% icon "envelope" %} Every Monday by email</a>
+    </div>
+  </div>
+</div>
+{%- endif %}

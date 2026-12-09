@@ -1,0 +1,32 @@
+// Brand text/background helpers not covered by Bootstrap's theme map
+.text-royal { color: $terin-royal !important; }
+.text-ocean { color: $terin-ocean-deep !important; }
+.text-brass { color: $terin-brass !important; }
+.text-mist { color: $terin-mist !important; }
+.text-slate { color: $terin-slate !important; }
+.bg-royal { background-color: $terin-royal !important; }
+.bg-dawn { background: var(--t-dawn) !important; }
+.rounded-xl { border-radius: $radius-lg !important; }
+.rounded-xxl { border-radius: $radius-xl !important; }
+.shadow-brand { box-shadow: $shadow !important; }
+.shadow-brand-lg { box-shadow: $shadow-lg !important; }
+.font-display { font-family: var(--t-font-display) !important; }
+.z-1 { z-index: 1; }
+
+// ---------- Touch screens and phones: comfortable 44px tap targets ----------
+// (Apple and Google guidance; WCAG 2.5.5). Applies on touch devices and on any screen narrower than 992px.
+@media (pointer: coarse), (max-width: 991.98px) {
+  .btn,
+  .t-cal > summary { min-height: 44px; }
+  .t-link-arrow { min-height: 44px; }
+  .form-check-input { width: 1.35em; height: 1.35em; margin-top: 0.05em; }
+  .form-check-label { padding-left: 0.2rem; }
+  .t-footer__list:not(.t-footer__contact) {
+    li + li { margin-top: 0; }
+    a { display: inline-flex; align-items: center; min-height: 44px; }
+  }
+  .t-footer__contact a { display: inline-block; padding-block: 0.55rem; }
+  a.t-tag { min-height: 44px; padding-inline: 0.85rem; }
+  .t-album__links a,
+  .t-past__links a { min-height: 44px; }
+}

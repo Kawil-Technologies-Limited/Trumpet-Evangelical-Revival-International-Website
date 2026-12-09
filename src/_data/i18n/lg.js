@@ -1,0 +1,147 @@
+// Oluganda (Luganda). DRAFT translation: to be checked line by line by a native speaker before languages.js
+// marks it reviewed. Scripture is a working draft only: replace every verse with the exact words of the
+// Luganda Bible TERIn uses (e.g. Baibuli Entukuvu). Form option VALUES stay in English for the follow-up team.
+export default {
+  bible: "Baibuli Entukuvu",
+  slugs: { knowJesus: "manya-yesu", prayer: "okusaba" },
+  ui: {
+    languages: "Olulimi",
+    englishSite: "Omukutu mu Lungereza",
+    inEnglish: "mu Lungereza",
+    draft: "Okuvvuunula kuno kukyakeberebwa abantu aboogera Oluganda. Ebyawandiikibwa bijja kugeraageranyizibwa ne Baibuli.",
+    nav: { home: "Tukwanirizza", knowJesus: "Manya Yesu", prayer: "Okusaba" },
+    call: "Kuba essimu",
+    email: "Email",
+    optional: "si kya buwaze",
+    sending: "Kiweerezebwa…",
+    invalid: "Mu bifo ebiragiddwa, golola ebikyamu.",
+    error: "Tusonyiwe, obubaka bwo tebutuuse. Ddamu ogezeeko oba otuwandiikire ku WhatsApp.",
+  },
+  meetings: { "Sunday Service": "Okusinza kwa Ssande", "Friday Fellowship": "Okussa ekimu ku Lwokutaano" },
+
+  home: {
+    title: "Tukwanirizza: Katonda Kwagala",
+    description: "Trumpet Evangelical Revival International (TERIn) kibiina kya Bakristaayo ekiraga buli muntu eri Yesu Kristo, Omulokozi.",
+    hero: {
+      eyebrow: "Tukwanirizza",
+      title: "Katonda Kwagala",
+      lead: "Tuli kibiina kya Bakristaayo ekitali kya byabufuzi wadde eky'ennono y'eggwanga, ekirangirira okuzuukuka okw'amazima mu kutya Katonda, era ekiraga buli muntu eri Yesu Kristo, Omulokozi.",
+      verse: { text: "Atayagala tamanyi Katonda; kubanga Katonda kwagala.", ref: "1 Yokaana 4:8" },
+    },
+    about: {
+      eyebrow: "Ffe baani",
+      title: "Ekkondeere ly'okuzuukuka",
+      paras: [
+        "TERIn yatandikibwawo okufuuwa ekkondeere ly'obubaka bw'okuzuukuka okw'amazima mu kutya Katonda, ng'eraga abantu bonna eri Yesu Kristo ng'Omulokozi, n'eri ebyo by'alagira abagoberezi be okukola.",
+        "Ekitebe kyaffe ekikulu kiri Abori ‘A’ Cell, Adekokwok, Lira, Uganda, era tulina ebibiina mu bitundu eby'enjawulo.",
+      ],
+    },
+    meetingsTitle: "Ebiseera by'okusinza",
+    cards: {
+      knowJesus: { title: "Manya Yesu", text: "Amawulire amalungi gy'oli: engeri y'okufunamu emirembe ne Katonda.", cta: "Tandikira wano" },
+      prayer: { title: "Tusabire", text: "Tuweereza ekyo ky'oyagala tukusabire. Abasabi baffe bajja kusaba wamu naawe.", cta: "Weereza" },
+      congregations: { title: "Noonya ekibiina", text: "Noonya ekibiina kya TERIn ekiri okumpi naawe.", cta: "Noonya" },
+    },
+    contact: { title: "Tukwatagane", text: "Tuwandiikire ku WhatsApp, tukubire essimu oba otuweereze email." },
+    englishCta: "Soma ebisingawo mu Lungereza",
+  },
+
+  knowJesus: {
+    title: "Manya Yesu: Funa Emirembe ne Katonda",
+    description: "Katonda kwagala, era akuyita. Yiga engeri y'okulokolebwa mu Yesu Kristo, saba essaala ennyangu ey'okukkiriza, era tandika olugendo lwo leero.",
+    hero: {
+      eyebrow: "Amawulire amalungi",
+      title: "Katonda Kwagala",
+      lead: "Ka obe ani, ka obe ng'okoze ki, Katonda akuyita okudda ewaka. Twala eddakiika ntono owulire amawulire amalungi agasinga gonna mu nsi.",
+      verse: { text: "Kubanga Katonda bwe yayagala ensi bw'atyo, n'okuwaayo n'awaayo Omwana we eyazaalibwa omu yekka, buli muntu yenna amukkiriza aleme okubula, naye abeere n'obulamu obutaggwaawo.", ref: "Yokaana 3:16" },
+    },
+    gospel: { eyebrow: "Amawulire amalungi", title: "Amazima ataano agayinza okukyusa obulamu bwo" },
+    scenes: [
+      { icon: "heart", title: "Katonda yakutonda era akwagala", text: "Tewajja lwa kibuuka. Katonda yakutonda, akumanyi erinnya lyo era akwagala n'okwagala okutaggwaawo. Ayagala omumanye ggwe kennyini.", verse: "Kubanga Katonda bwe yayagala ensi bw'atyo, n'okuwaayo n'awaayo Omwana we eyazaalibwa omu yekka, buli muntu yenna amukkiriza aleme okubula, naye abeere n'obulamu obutaggwaawo.", ref: "Yokaana 3:16" },
+      { icon: "slash-circle", title: "Ekibi kituyawula ku Katonda", text: "Buli omu ku ffe yakyama n'akwata ekkubo lye. Ekibi kimenya enkolagana yaffe ne Katonda omutukuvu, ne kitulekera awatali mirembe, awatali ssuubi, era nga tetusobola kwerokola.", verse: "Kubanga bonna baayonoona, ne batatuuka ku kitiibwa kya Katonda.", ref: "Abaruumi 3:23" },
+      { icon: "cross", title: "Yesu yafa n'azuukira ku lulwo", text: "Yesu, Omwana wa Katonda omu yekka, yetikka ekibonerezo ky'ebibi byaffe ku musaalaba. Ku lunaku olw'okusatu yazuukira mu bafu. Mu ye, ekkubo eridda eri Katonda liggule.", verse: "Kristo yafa olw'ebibi byaffe ng'ebyawandiikibwa bwe byogera; era nga yaziikibwa; era nga yazuukizibwa ku lunaku olw'okusatu ng'ebyawandiikibwa bwe byogera.", ref: "1 Abakkolinso 15:3–4" },
+      { icon: "hand-index", title: "Weenenye era okkirize", text: "Obulokozi kirabo ekifunibwa olw'okukkiriza. Kyuka okuva mu kibi kyo, kkiriza nti Katonda yazuukiza Yesu mu bafu, era omwatule mu lwatu nga ye Mukama wo era Omulokozi wo.", verse: "Kubanga bw'oyatula Yesu nga ye Mukama n'akamwa ko, n'okkiriza mu mutima gwo nga Katonda yamuzuukiza mu bafu, olirokoka.", ref: "Abaruumi 10:9" },
+      { icon: "brightness-high", title: "Obulamu obuggya butandika", text: "Bw'okkiriza Kristo, ebibi byo bisonyiyibwa era Omwoyo Omutukuvu ajja okubeera mu ggwe. Ofuuka ow'omu maka ga Katonda, n'omutima omuggya n'essuubi eddamu.", verse: "Kale omuntu yenna bw'aba mu Kristo, kye kitonde ekiggya: eby'edda biweddewo; laba, bifuuse biggya.", ref: "2 Abakkolinso 5:17" },
+    ],
+    prayer: {
+      eyebrow: "Ddamu Katonda",
+      title: "Osobola okusaba kaakano",
+      lead: "Tewali bigambo bya njawulo. Katonda atunuulira omutima ogw'amazima. Bw'oba ng'oli mwetegefu, osobola okusaba bw'oti:",
+      text: "Mukama Yesu, nzikiriza nti oli Mwana wa Katonda, nti wafiira ku musaalaba olw'ebibi byange era n'ozuukira mu bafu. Ndeka ebibi byange era nkusaba onsonyiwe. Nkwaniriza nga Mukama wange era Omulokozi wange. Nnyamba okukugoberera buli lunaku lw'obulamu bwange.",
+      amen: "Amiina.",
+    },
+    respond: {
+      eyebrow: "Tutegeeze",
+      title: "Tubuulire ku ddaala lyo ery'okukkiriza",
+      lead: "Ka obe nga kaakano osabye, oyagala okumanya ebisingawo, oba weetaaga kusabirwa busabirwa, omukulembeze wa ttiimu y'okuzuukusa ali okumpi naawe ajja kukutuukirira.",
+      verse: { text: "Waliwo essanyu mu maaso ga bamalayika ba Katonda olw'omwonoonyi omu eyeenenya.", ref: "Lukka 15:10" },
+    },
+    form: {
+      title: "Njagala…",
+      choices: [
+        { value: "I have decided to follow Jesus", icon: "heart", label: "Nsazeewo okugoberera Yesu", sub: "Nsabye era njagala obuyambi ku ddaala eriddako" },
+        { value: "I want to know more", icon: "book", label: "Okumanya ebisingawo ku Yesu", sub: "Nnina ebibuuzo era njagala okwogerako n'omuntu" },
+        { value: "Please pray for me", icon: "chat-heart", label: "Okusabirwa", sub: "Mbasaba musabe wamu nange" },
+      ],
+      chooseOne: "Londako kimu.",
+      name: "Erinnya lyo",
+      nameErr: "Tubuulire erinnya lyo.",
+      phone: "Essimu oba WhatsApp",
+      phoneErr: "Wandiika ennamba gye tuyinza okukutuukirirako.",
+      area: "Ekibuga oba ekitundu (omukulembeze ali okumpi akutuukirire)",
+      message: "Kyonna ky'oyagala okutugamba (si kya buwaze)",
+      consent: "TERIn esobola okunkwatako ku nsonga eno. Ebinkwatako bisigala nga bya kyama.",
+      consentErr: "Kakasa tusobole okukutuukirira.",
+      submit: "Weereza",
+      successTitle: "Webale. Tujja kukutuukirira mangu.",
+      successText: "Ow'oluganda okuva mu kibiina ekiri okumpi naawe ajja kukutuukirira. Mu kiseera kino, tandika okusoma Enjiri ya Yokaana.",
+    },
+    next: {
+      title: "Kula mu bulamu bwo obuggya",
+      congregation: { title: "Noonya ekibiina", text: "Sinza, saba era oyige wamu n'ab'oluganda abali okumpi naawe." },
+      read: { title: "Soma Enjiri ya Yokaana", text: "Tandika ne Yokaana essuula 1, osome essuula emu buli lunaku." },
+    },
+  },
+
+  prayer: {
+    title: "Okusaba: Tujja Kusaba Wamu Naawe",
+    description: "Tuweereza ky'oyagala tukusabire. Abasabi ba Ttiimu y'Okuzuukusa bajja kusaba wamu naawe mu kyama. Osobola okusaba nga toteeseeko linnya lyo.",
+    hero: {
+      eyebrow: "Okusaba",
+      title: "Tujja kusaba wamu naawe",
+      lead: "Kyonna ky'oyitamu, toli wekka. Tuweereza ky'oyagala tukusabire, abasabi baffe bajja kusaba wamu naawe mu kyama.",
+      verse: { text: "Mujje gye ndi mmwe mwenna abakooye abazitoowereddwa, nange n'abawummuza.", ref: "Matayo 11:28" },
+    },
+    formTitle: "Ky'oyagala tukusabire",
+    form: {
+      request: "Ky'oyagala tukusabire",
+      requestErr: "Wandiika ebigambo bitono tusobole okusaba wamu naawe.",
+      anon: "Munsabire awatali linnya lyange",
+      anonSub: "Tujja kusaba, naye tetujja kusobola kukuddamu.",
+      name: "Erinnya lyo (si kya buwaze)",
+      phone: "Essimu oba WhatsApp (si kya buwaze)",
+      phoneErr: "Kebera ennamba.",
+      followLegend: "Oyagala omuntu akutuukirire?",
+      follow: [
+        { value: "Yes, on WhatsApp", label: "Yee, ku WhatsApp" },
+        { value: "Yes, by phone call", label: "Yee, ku ssimu" },
+        { value: "No, just pray", label: "Nedda, munsabire bunsabira" },
+      ],
+      shareLegend: "Ani ayinza okusoma kino?",
+      share: [
+        { value: "Only the intercessors", label: "Abasabi bokka" },
+        { value: "My congregation may pray too (without my contact details)", label: "N'ekibiina kyange kisobola okusaba" },
+      ],
+      consent: "TERIn esobola okukuuma kino abasabi basobole okunsabira.",
+      consentErr: "Kakasa tusobole okufuna ky'otusaba.",
+      submit: "Weereza",
+      successTitle: "Tusaba wamu naawe",
+      successText: "Ky'otusabye kituuse eri Abasabi ba Ttiimu y'Okuzuukusa. “Nga mumusindiikirako byonna bye mweraliikirira, kubanga ye abalumirwa” (1 Peetero 5:7).",
+    },
+    promise: {
+      title: "Ekisuubizo gy'oli",
+      verse: { text: "Temweraliikiriranga kigambo kyonna; naye mu kigambo kyonna mu kusaba n'okwegayirira wamu n'okwebaza bye musaba bitegeezebwenga eri Katonda.", ref: "Abafiripi 4:6" },
+    },
+    other: { title: "Engeri endala", text: "Osobola n'okutuwandiikira ku WhatsApp oba okutukubira essimu. Abasabi baffe basaba buli wiiki." },
+  },
+};

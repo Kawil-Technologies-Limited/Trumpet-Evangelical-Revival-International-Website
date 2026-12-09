@@ -1,0 +1,89 @@
+// =========================================================
+// Forms: floating labels, choice chips, consent, states
+// =========================================================
+
+.t-form {
+  .form-label { font-size: 0.9375rem; color: var(--t-heading); }
+  .form-text { color: var(--t-fg-muted); }
+  .form-control,
+  .form-select { min-height: 52px; font-size: 1rem; background-color: $white; color: $terin-ink; }
+  .form-check-label { color: inherit; }
+  textarea.form-control { min-height: 140px; }
+
+  .form-floating > .form-control,
+  .form-floating > .form-select { min-height: 58px; height: 58px; }
+  .form-floating > textarea.form-control { height: 150px; }
+  .form-floating > label { color: $terin-slate; }
+
+  .t-req { color: $danger; margin-left: 0.15rem; }
+
+  // Hidden spam trap
+  .t-hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
+
+  .invalid-feedback { font-weight: 600; }
+}
+
+// Choice chips (checkbox or radio styled as pills)
+.t-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  border: 0;
+  padding: 0;
+  margin: 0;
+
+  legend { font-size: 0.9375rem; font-weight: 600; color: var(--t-heading); margin-bottom: 0.6rem; }
+
+  input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    border: 1px solid #c9ced8;
+    border-radius: 50rem;
+    background: $white;
+    color: $terin-ink;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color $dur-fast ease, border-color $dur-fast ease, color $dur-fast ease;
+    .t-icon { display: none; }
+    &:hover { border-color: $terin-royal; }
+  }
+  input:checked + label { background: $terin-navy; border-color: $terin-navy; color: $white; .t-icon { display: inline; color: $terin-gold; } }
+  input:focus-visible + label { outline: 3px solid var(--t-focus); outline-offset: 2px; }
+}
+
+// Success state that replaces a sent form
+.t-form-success {
+  text-align: center;
+  padding: 2.5rem 1.5rem;
+  border-radius: $radius-lg;
+  background: $terin-parchment;
+  &__icon {
+    display: inline-grid;
+    place-items: center;
+    width: 72px;
+    height: 72px;
+    margin-bottom: 1rem;
+    border-radius: 50%;
+    background: $success;
+    color: $white;
+    font-size: 2rem;
+  }
+  h3 { font-family: var(--t-font-display); font-size: 1.75rem; }
+  p { color: $terin-slate; margin: 0 auto; max-width: 46ch; }
+}
+
+// Toast
+.t-toast {
+  --bs-toast-bg: #{$terin-navy};
+  --bs-toast-color: #fff;
+  --bs-toast-border-color: transparent;
+  --bs-toast-header-bg: transparent;
+  --bs-toast-header-color: #{$terin-gold};
+  box-shadow: $shadow-lg;
+  .toast-body { display: flex; gap: 0.75rem; align-items: center; .t-icon { color: $terin-gold; font-size: 1.25rem; } }
+}

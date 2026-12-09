@@ -1,0 +1,230 @@
+---js
+{
+  pagination: { data: "ministries.pages", size: 1, alias: "m", addAllPagesToCollections: true },
+  permalink: (data) => `/ministries/${data.m.slug}/`,
+  layout: "layouts/page.njk",
+  hideFooterCta: true,
+  eleventyComputed: {
+    title: (data) => `${data.m.name} Ministry`,
+    description: (data) => `The ${data.m.name} department of TERIn: ${data.m.short} See what we do, our programmes and how to join.`,
+    hero: (data) => ({
+      eyebrow: "Ministries",
+      title: data.m.name,
+      photo: data.m.photo,
+      lead: data.m.short + " Part of every TERIn congregation, serving under the revival team leaders.",
+      verse: { text: data.m.verse, ref: data.m.ref },
+    }),
+    breadcrumb: (data) => [{ label: "Ministries", url: "/ministries/" }, { label: data.m.name }],
+  },
+}
+---
+{#- ================= PURPOSE ================= -#}
+<section class="t-section" aria-labelledby="purpose-title">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6">
+        <p class="t-eyebrow">Our purpose</p>
+        <h2 id="purpose-title" data-split>Why this ministry exists</h2>
+        <p class="lead" data-animate="rise">{{ m.intro }}</p>
+        <p class="text-slate" data-animate="rise">Constitution, Article 17</p>
+      </div>
+      <div class="col-lg-6" data-animate="scale">
+        <figure class="t-scripture m-0">
+          <blockquote><p class="t-verse">{{ m.verse }}</p></blockquote>
+          <figcaption class="t-ref">{{ m.ref }}</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+{#- ================= WHAT WE DO ================= -#}
+<section class="t-section t-parchment" aria-labelledby="do-title">
+  <div class="container">
+    <div class="t-section-head">
+      <p class="t-eyebrow">What we do</p>
+      <h2 id="do-title" data-split>Our work in the congregation</h2>
+    </div>
+    <div class="row g-4">
+      {%- for r in m.roles %}
+      <div class="col-md-6 col-lg-4" data-animate="rise">
+        <article class="t-living">
+          <span class="t-feature__icon">{% icon r.icon %}</span>
+          <h3>{{ r.title }}</h3>
+          <p class="mb-0">{{ r.text }}</p>
+        </article>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+{#- ================= PROGRAMMES & LEADERS ================= -#}
+<section class="t-section" aria-labelledby="prog-title">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-7">
+        <p class="t-eyebrow">Programmes</p>
+        <h2 id="prog-title" data-split>Regular gatherings</h2>
+        <p class="lead">Days and times vary by congregation. <span class="t-tbc">sample times</span></p>
+        <div class="row g-3 mt-2">
+          {%- for p in m.programmes %}
+          <div class="col-md-6" data-animate="rise">
+            <div class="t-programme">
+              <span class="t-programme__when">{{ p.when }}</span>
+              <div>
+                <h3>{{ p.title }}</h3>
+                <p>{{ p.text }}</p>
+              </div>
+            </div>
+          </div>
+          {%- endfor %}
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <p class="t-eyebrow">Leadership</p>
+        <h2 class="h3 mb-3">Department committee</h2>
+        <p class="text-slate">Elected by members, with leadership running up to the regional assembly. <span class="t-tbc">sample names</span></p>
+        <ul class="t-roster" style="grid-template-columns: 1fr">
+          {%- for l in m.leaders %}
+          <li>
+            <span class="t-roster__avatar" aria-hidden="true">{{ l.name | first }}</span>
+            <span><strong>{{ l.name }}</strong><span class="t-roster__role">{{ l.role }}</span></span>
+          </li>
+          {%- endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+{#- ================= UPCOMING EVENTS (this department) ================= -#}
+{%- set deptEvents = collections.upcomingEvents | where("data.department", m.slug) | limit(3) %}
+{%- if deptEvents.length %}
+<section class="t-section pt-0" aria-labelledby="dept-events-title">
+  <div class="container">
+    <div class="t-section-head t-section-head--split">
+      <div>
+        <p class="t-eyebrow">Coming up</p>
+        <h2 id="dept-events-title" data-split>{{ m.name }} events</h2>
+      </div>
+      <a class="btn btn-outline-royal" href="/events/">All events {% icon "arrow-right", "t-icon-arrow" %}</a>
+    </div>
+    <div class="t-agenda">
+      {%- for ev in deptEvents %}{% include "partials/event-row.njk" %}{% endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+{#- ================= GALLERY & TESTIMONY ================= -#}
+<section class="t-section t-parchment" aria-labelledby="gallery-title">
+  <div class="container">
+    <div class="t-section-head t-section-head--split">
+      <div>
+        <p class="t-eyebrow">Gallery</p>
+        <h2 id="gallery-title" data-split>Moments from the ministry</h2>
+      </div>
+      <a class="btn btn-outline-royal" href="/gallery/">Full gallery {% icon "arrow-right", "t-icon-arrow" %}</a>
+    </div>
+    <div class="t-gallery-strip">
+      {%- for g in m.gallery %}
+      <a class="t-tile" href="https://placehold.co/1600x1200/0B1F3A/F0C058/webp?text=Photo+needed%5Cn{{ g | urlencode }}&font=playfair-display" data-gallery="{{ m.slug }}" data-title="{{ g }}" aria-label="Open photo: {{ g }}">
+        {% ph "800x600", g, ("navy" if loop.index0 % 3 == 0 else ("royal" if loop.index0 % 3 == 1 else "ocean")) %}
+        <span class="t-tile__zoom" aria-hidden="true">{% icon "arrows-fullscreen" %}</span>
+      </a>
+      {%- endfor %}
+    </div>
+    <div class="t-testimony-ph mt-4" data-animate="rise">
+      {% icon "chat-quote" %}
+      <div>
+        <h3>A testimony from this ministry will appear here</h3>
+        <p>We will share a member's own story, in their words and with their permission. <span class="t-tbc">to be supplied</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{#- ================= JOIN ================= -#}
+<section class="t-section t-section--dawn t-dark" id="join" aria-labelledby="join-title">
+  <div class="t-rays" aria-hidden="true"></div>
+  <div class="container position-relative">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-5">
+        <p class="t-eyebrow">Join us</p>
+        <h2 id="join-title" data-split>Serve in {{ m.name }}</h2>
+        <p class="lead" data-animate="rise">Leave your details and a member of the committee will get in touch to welcome you.</p>
+      </div>
+      <div class="col-lg-7">
+        <div class="t-respond" data-animate="rise">
+          <form class="t-form" {% set formName = "join-ministry" %}{% include "partials/netlify-form-attrs.njk" %} aria-label="Join {{ m.name }}">
+            <input type="hidden" name="form-name" value="join-ministry">
+            <input type="hidden" name="ministry" value="{{ m.name }}">
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <div class="form-floating">
+                  <input class="form-control" id="j-name" name="name" placeholder="Your name" autocomplete="name" required>
+                  <label for="j-name">Your name<span class="t-req" aria-hidden="true">*</span></label>
+                  <div class="invalid-feedback">Please tell us your name.</div>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="form-floating">
+                  <input class="form-control" id="j-phone" name="phone" type="tel" placeholder="Phone" autocomplete="tel" required pattern="[0-9+ \(\)\-]{9,18}">
+                  <label for="j-phone">Phone or WhatsApp<span class="t-req" aria-hidden="true">*</span></label>
+                  <div class="invalid-feedback">Please enter a number we can reach you on.</div>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="form-floating">
+                  <input class="form-control" id="j-cong" name="congregation" placeholder="Congregation or area">
+                  <label for="j-cong">Your congregation or area</label>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="form-floating">
+                  <textarea class="form-control" id="j-msg" name="message" placeholder="How would you like to serve?" style="height: 100px"></textarea>
+                  <label for="j-msg">How would you like to serve? (optional)</label>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="j-consent" name="consent" value="yes" required>
+                  <label class="form-check-label" for="j-consent">TERIn may contact me about serving in this ministry.</label>
+                  <div class="invalid-feedback">Please confirm so we can reach you.</div>
+                </div>
+              </div>
+              <div class="t-hp" aria-hidden="true"><label>Leave empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+              <div class="col-12"><button class="btn btn-primary btn-lg w-100" type="submit">Send {% icon "arrow-right", "t-icon-arrow" %}</button></div>
+            </div>
+          </form>
+          <div class="t-form-success" data-success hidden>
+            <span class="t-form-success__icon">{% icon "check2" %}</span>
+            <h3>Thank you for offering to serve</h3>
+            <p>A member of the {{ m.name }} committee will contact you soon.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{#- ================= OTHER MINISTRIES ================= -#}
+<section class="t-section" aria-labelledby="other-title">
+  <div class="container">
+    <div class="t-section-head t-section-head--split">
+      <div>
+        <p class="t-eyebrow">Explore</p>
+        <h2 id="other-title" data-split>Other ministries</h2>
+      </div>
+      <a class="btn btn-outline-royal" href="/ministries/">All departments {% icon "arrow-right", "t-icon-arrow" %}</a>
+    </div>
+    <div class="row g-3">
+      {%- for o in ministries.pages %}{% if o.slug != m.slug %}
+      <div class="col-sm-6 col-lg-3">
+        <a class="t-connect__link h-100" href="/ministries/{{ o.slug }}/"><span class="text-royal">{% icon o.icon %}</span><span>{{ o.name }}<small>{{ o.short }}</small></span>{% icon "arrow-right", "t-icon-arrow" %}</a>
+      </div>
+      {%- endif %}{% endfor %}
+    </div>
+  </div>
+</section>

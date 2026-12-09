@@ -1,0 +1,37 @@
+// =========================================================
+// TERIn — main stylesheet
+// Order: tokens → Bootstrap (themed) → base → layout → components
+// =========================================================
+
+@import "abstracts/tokens";
+@import "bootstrap";
+
+// Base
+@import "base/fonts";
+@import "base/root";
+@import "base/typography";
+@import "base/a11y";
+@import "base/motion";
+
+// Layout
+@import "layout/header";
+@import "layout/mega";
+@import "layout/mobile-menu";
+@import "layout/footer";
+
+// Components
+@import "components/buttons";
+@import "components/section";
+@import "components/page-hero";
+@import "components/motifs";
+@import "components/cards";
+@import "components/content";
+@import "components/forms";
+@import "components/floating";
+@import "components/home";
+@import "components/story";
+@import "components/structure";
+@import "components/connect";
+@import "components/media";
+@import "components/devotional";
+@import "components/utilities";

@@ -1,0 +1,9 @@
+{#- Share bar. Needs: shareUrl, shareTitle -#}
+<div class="t-share">
+  <span class="t-share__label">Share</span>
+  <a class="t-share__btn t-share__btn--wa" href="https://wa.me/?text={{ (shareTitle + ' ' + shareUrl) | urlencode }}" target="_blank" rel="noopener">{% icon "whatsapp" %}<span class="visually-hidden">Share on WhatsApp</span></a>
+  <a class="t-share__btn" href="https://www.facebook.com/sharer/sharer.php?u={{ shareUrl | urlencode }}" target="_blank" rel="noopener">{% icon "facebook" %}<span class="visually-hidden">Share on Facebook</span></a>
+  <a class="t-share__btn" href="https://x.com/intent/post?text={{ shareTitle | urlencode }}&amp;url={{ shareUrl | urlencode }}" target="_blank" rel="noopener">{% icon "twitter-x" %}<span class="visually-hidden">Share on X</span></a>
+  <button class="t-share__btn" type="button" data-copy="{{ shareUrl }}" data-copy-label="Link">{% icon "link-45deg" %}<span class="visually-hidden">Copy the link</span></button>
+  <button class="t-share__btn" type="button" data-share-native data-title="{{ shareTitle }}" data-url="{{ shareUrl }}" hidden>{% icon "share" %}<span class="visually-hidden">More ways to share</span></button>
+</div>

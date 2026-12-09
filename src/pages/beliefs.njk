@@ -1,0 +1,172 @@
+---
+title: What We Believe — Statement of Faith
+hideFooterCta: true
+description: The Bible, the Trinity, salvation through Jesus Christ, the Church and His return. TERIn's statement of faith, with Scripture, and how members live it out.
+breadcrumb:
+  - label: What We Believe
+hero:
+  eyebrow: Statement of faith
+  title: What we believe
+  lead: The Bible is the only divinely inspired Word of God and the absolute standard for every believer. These are the truths that unite every TERIn congregation.
+  verse:
+    text: All scripture is given by inspiration of God, and is profitable for doctrine, for reproof, for correction, for instruction in righteousness.
+    ref: 2 Timothy 3:16
+faq:
+  - q: Why do TERIn's leaders have no titles?
+    a: "TERIn follows the first-century model of the church. Leaders are brothers and sisters elected to serve, not lords over the flock, so there are no titles such as Reverend or Holy Father, no paid clergy and no special garb (1 Peter 5:3)."
+  - q: How do I become a member of TERIn?
+    a: "Membership is open to everyone who publicly accepts and confesses Jesus Christ as Lord and Saviour, repents of their sins, and is willing to follow the Bible's teaching, take part in the congregation and support God's work freely."
+  - q: Do I have to follow the Christian-living guidelines before I can visit?
+    a: "No. Everyone is welcome to visit, ask questions and hear the gospel. The guidelines describe how members choose to live out their faith as a response to God's grace."
+  - q: How do baptisms take place?
+    a: "Baptism is for those who have confessed faith in Jesus Christ. The Revival Team Intercessors of the Worship department prepare candidates and preside over baptisms. Speak to a congregation leader to begin."
+  - q: Is TERIn linked to a political party or a tribe?
+    a: "No. TERIn is a non-governmental, non-political and non-tribal Christian organisation. In Christ, every believer is part of one family."
+---
+{#- ================= BELIEFS ================= -#}
+<section class="t-section" aria-labelledby="beliefs-title">
+  <div class="container">
+    <h2 id="beliefs-title" class="visually-hidden">Our seven beliefs</h2>
+    <div class="t-beliefs">
+      <nav class="t-belief-nav" aria-label="Beliefs on this page" data-scrollspy>
+        <p class="t-eyebrow d-none d-lg-flex">Seven beliefs</p>
+        <ol>
+          {%- for b in terin.beliefs %}
+          <li><a href="#{{ b.id }}">{{ b.title }}</a></li>
+          {%- endfor %}
+        </ol>
+      </nav>
+
+      <div>
+        {%- for b in terin.beliefs %}
+        <article class="t-belief" id="{{ b.id }}" aria-labelledby="{{ b.id }}-title">
+          <div class="t-belief__head">
+            <span class="t-feature__icon">{% icon b.icon %}</span>
+            <div>
+              <span class="t-belief__num">0{{ loop.index }}</span>
+              <h2 id="{{ b.id }}-title">{{ b.title }}</h2>
+            </div>
+          </div>
+          <p class="t-belief__summary" data-animate="rise">{{ b.summary }}</p>
+          <figure class="t-scripture" data-animate="rise">
+            <blockquote><p class="t-verse">{{ b.verse }}</p></blockquote>
+            <figcaption class="t-ref">{{ b.ref }}</figcaption>
+          </figure>
+          <button class="t-link-arrow t-belief__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#{{ b.id }}-full" aria-expanded="false" aria-controls="{{ b.id }}-full">
+            Read the full statement {% icon "chevron-down" %}
+          </button>
+          <div class="collapse" id="{{ b.id }}-full">
+            <p class="t-belief__full mt-3 mb-0">{{ b.full }} <em>— Constitution, Article 6</em></p>
+          </div>
+        </article>
+        {%- endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{#- ================= BAPTISM & MARRIAGE ================= -#}
+<section class="t-section t-section--dawn t-dark" aria-labelledby="ordinances-title">
+  <div class="t-rays" aria-hidden="true"></div>
+  <div class="container position-relative">
+    <div class="t-section-head">
+      <p class="t-eyebrow">Ordinances</p>
+      <h2 id="ordinances-title" data-split>Baptism and marriage</h2>
+      <p class="lead mb-0">The Worship department's Revival Team Intercessors prepare candidates and preside over both.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6" data-animate="rise">
+        <div class="t-feature">
+          <span class="t-feature__icon">{% icon "droplet" %}</span>
+          <div>
+            <h3>Baptism</h3>
+            <p>For everyone who has repented and publicly confessed Jesus Christ as Lord and Saviour. Candidates are taught and prepared before they are baptised.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6" data-animate="rise">
+        <div class="t-feature">
+          <span class="t-feature__icon">{% icon "house-heart" %}</span>
+          <div>
+            <h3>Church marriage</h3>
+            <p>Marriage is God's faithful, lifelong covenant between one man and one woman. Couples are prepared together before the ceremony.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{#- ================= CHRISTIAN LIVING ================= -#}
+<section class="t-section t-parchment" aria-labelledby="living-title">
+  <div class="container">
+    <div class="t-section-head">
+      <p class="t-eyebrow">Christian living</p>
+      <h2 id="living-title" data-split>Living out the new life in Christ</h2>
+      <p class="lead mb-0">These are the ways TERIn members choose to live out their faith. They are a joyful response to God's grace, not a condition for coming to Him: everyone is welcome to visit, ask questions and hear the gospel.</p>
+    </div>
+    <div class="row g-4">
+      {%- for c in terin.christianLiving %}
+      <div class="col-md-6 col-lg-4" data-animate="rise">
+        <article class="t-living">
+          <span class="t-feature__icon">{% icon c.icon %}</span>
+          <h3>{{ c.title }}</h3>
+          <p>{{ c.text }}</p>
+          <span class="t-ref">{{ c.ref }}</span>
+        </article>
+      </div>
+      {%- endfor %}
+      <div class="col-md-6 col-lg-4" data-animate="rise">
+        <figure class="t-scripture h-100 m-0 d-flex flex-column justify-content-center">
+          <blockquote><p class="t-verse">Therefore if any man be in Christ, he is a new creature: old things are passed away; behold, all things are become new.</p></blockquote>
+          <figcaption class="t-ref">2 Corinthians 5:17</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+{#- ================= FAQ ================= -#}
+<section class="t-section" aria-labelledby="faq-title">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <p class="t-eyebrow">Questions</p>
+        <h2 id="faq-title" data-split>Questions about our faith</h2>
+        <p class="lead">Still wondering? Ask us; a brother or sister will reply.</p>
+        <a class="t-link-arrow" href="/contact/">Contact us {% icon "arrow-right" %}</a>
+      </div>
+      <div class="col-lg-8">
+        <div class="accordion t-accordion" id="beliefFaq">
+          {%- for f in faq %}
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button{% if not loop.first %} collapsed{% endif %}" type="button" data-bs-toggle="collapse" data-bs-target="#bfaq{{ loop.index }}" aria-expanded="{{ 'true' if loop.first else 'false' }}" aria-controls="bfaq{{ loop.index }}">{{ f.q }}</button></h3>
+            <div id="bfaq{{ loop.index }}" class="accordion-collapse collapse{% if loop.first %} show{% endif %}" data-bs-parent="#beliefFaq"><div class="accordion-body">{{ f.a }}</div></div>
+          </div>
+          {%- endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{#- ================= CTA ================= -#}
+<section class="t-section pt-0" aria-labelledby="beliefs-cta-title">
+  <div class="container">
+    <div class="t-cta-band t-dark" data-animate="scale">
+      <div class="t-rays" aria-hidden="true"></div>
+      {% set cls = "t-cta-band__waves t-waves--pulse" %}{% include "svg/waves.njk" %}
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-7">
+          <p class="t-eyebrow">The heart of it all</p>
+          <h2 id="beliefs-cta-title">It begins with Jesus</h2>
+          <p class="lead mb-0">Everything we believe points to one Person. Discover how you can know Him today.</p>
+        </div>
+        <div class="col-lg-5 d-flex flex-wrap gap-3 justify-content-lg-end">
+          <a class="btn btn-gold btn-lg t-wave" href="/know-jesus/">Know Jesus {% icon "arrow-right", "t-icon-arrow" %}</a>
+          <a class="btn btn-outline-light btn-lg" href="/congregations/">Visit us</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

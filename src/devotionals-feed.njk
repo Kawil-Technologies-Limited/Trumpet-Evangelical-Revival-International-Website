@@ -1,0 +1,48 @@
+---
+permalink: /public/devotionals/feed.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="utf-8"?>
+{#- Weekly devotionals as RSS 2.0 with the full text, for newsletter tools (RSS-to-email) and feed readers -#}
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>TERIn Weekly Devotional</title>
+    <link>{{ '/devotionals/' | absoluteUrl(site.url) }}</link>
+    <atom:link href="{{ '/devotionals/feed.xml' | absoluteUrl(site.url) }}" rel="self" type="application/rss+xml"/>
+    <description>A verse of the week, a short reflection, a prayer and steps to live it out, every Monday from {{ site.name }}.</description>
+    <language>en-gb</language>
+    <copyright>{{ site.legalName }}</copyright>
+    <image>
+      <url>{{ '/icons/icon-512.png' | absoluteUrl(site.url) }}</url>
+      <title>TERIn Weekly Devotional</title>
+      <link>{{ '/devotionals/' | absoluteUrl(site.url) }}</link>
+    </image>
+    {%- if collections.devotionalList.length %}
+    <lastBuildDate>{{ collections.devotionalList[0].date | rfc822 }}</lastBuildDate>
+    {%- endif %}
+    {%- for d in collections.devotionalList | limit(20) %}
+    {%- set link = d.url | absoluteUrl(site.url) %}
+    <item>
+      <title>{{ d.data.title | escape }}</title>
+      <link>{{ link }}</link>
+      <guid isPermaLink="true">{{ link }}</guid>
+      <pubDate>{{ d.date | rfc822 }}</pubDate>
+      <category>Devotional</category>
+      <description>{{ d.data.summary | escape }}</description>
+      <content:encoded><![CDATA[
+<p style="font-size:20px;font-style:italic;line-height:1.5">“{{ d.data.verse.text }}”</p>
+<p><strong>{{ d.data.verse.ref }} (KJV)</strong></p>
+<p><strong>Read:</strong> {{ d.data.reading }}</p>
+{{ d.content | safe }}
+<h2>Pray</h2>
+<p><em>{{ d.data.pray }}</em></p>
+{%- if d.data.apply and d.data.apply.length %}
+<h2>Live it this week</h2>
+<ul>{% for a in d.data.apply %}<li>{{ a }}</li>{% endfor %}</ul>
+{%- endif %}
+<p><a href="{{ link }}">Read on the TERIn website and share the verse</a></p>
+]]></content:encoded>
+    </item>
+    {%- endfor %}
+  </channel>
+</rss>

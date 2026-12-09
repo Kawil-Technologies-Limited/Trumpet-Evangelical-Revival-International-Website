@@ -1,0 +1,245 @@
+---
+title: "Crusades, Conventions & Events"
+description: Upcoming crusades, conventions, fellowships and mission days across TERIn, with past events, photos and reports. Add them to your calendar and join us.
+hideFooterCta: true
+breadcrumb:
+  - label: Events
+hero:
+  eyebrow: Events
+  title: Gather, worship, go
+  photo: worship
+  lead: Crusades, conventions, fellowships and mission days, where the Word is preached, believers are strengthened and the lost are invited home.
+  verse:
+    text: Behold, how good and how pleasant it is for brethren to dwell together in unity!
+    ref: Psalm 133:1
+---
+{%- set upcoming = collections.upcomingEvents %}
+{%- set past = collections.pastEvents %}
+{%- set ev = upcoming | findBy("data.featured", true) or upcoming[0] %}
+
+<nav class="t-subnav" aria-label="On this page" data-scrollspy>
+  <div class="container">
+    <ol>
+      {%- if ev %}<li><a href="#next">{% icon "star" %}Next big event</a></li>{% endif %}
+      <li><a href="#upcoming">{% icon "calendar-event" %}Upcoming</a></li>
+      <li><a href="#past">{% icon "clock-history" %}Past events</a></li>
+      <li><a href="#host">{% icon "megaphone" %}Host a crusade</a></li>
+    </ol>
+  </div>
+</nav>
+
+{#- ================= FEATURED ================= -#}
+{%- if ev %}
+{%- set fe = ev.data %}
+{%- set ftype = catalog.eventTypes[fe.category] %}
+<section class="t-section t-section--dawn t-dark t-feature-ev" id="next" aria-labelledby="next-title">
+  <div class="t-rays" aria-hidden="true"></div>
+  <div class="container position-relative">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6 order-lg-2">
+        <a class="t-feature-ev__media" href="{{ ev.url }}" tabindex="-1" aria-hidden="true">{% media fe, photos, "(min-width: 992px) 50vw, 100vw", 1.3333, "eager" %}{% set fb = fe.start | evBadge(fe.tbc) %}<span class="t-feature-ev__date"><b>{{ fb.d }}</b>{{ fb.m }}</span></a>
+      </div>
+      <div class="col-lg-6">
+        <p class="t-eyebrow">Next big event · {{ ftype.label }}</p>
+        <h2 id="next-title" class="t-feature-ev__title">{{ fe.title }}</h2>
+        <ul class="t-hero-meta">
+          <li>{% icon "calendar-event" %}<span>{{ fe.start | evRange(fe.end, fe.tbc) }}</span></li>
+          <li>{% icon "clock" %}<span>{{ fe.start | evTimeRange(fe.end, fe.tbc) }}</span></li>
+          <li>{% icon "geo-alt" %}<span>{{ fe.venue.name }}</span></li>
+          {%- if fe.sample %}<li><span class="t-tbc">sample event</span></li>{% endif %}
+        </ul>
+        <p class="lead">{{ fe.summary }}</p>
+        {%- if fe.tbc %}
+        <p class="t-countdown__note">{% icon "info-circle" %} {{ "The exact date will be announced here." if fe.tbc == "date" else "Times will be announced here." }}</p>
+        {%- else %}
+        <div class="t-countdown" data-countdown data-start="{{ fe.start | isoOffset }}" data-end="{{ (fe.end or fe.start) | isoOffset }}">
+          <div class="t-countdown__units" data-cd-upcoming role="timer" aria-label="Time until {{ fe.title }} starts">
+            <span><b data-cd="d">–</b><small>days</small></span>
+            <span><b data-cd="h">–</b><small>hours</small></span>
+            <span><b data-cd="m">–</b><small>min</small></span>
+            <span><b data-cd="s">–</b><small>sec</small></span>
+          </div>
+          <p class="t-countdown__state" data-cd-live hidden><span class="t-live-dot" aria-hidden="true"></span>Happening now</p>
+          <p class="t-countdown__state" data-cd-ended hidden>This event has ended</p>
+        </div>
+        {%- endif %}
+        <div class="t-hero-actions">
+          <a class="btn btn-gold btn-lg t-wave" href="{{ ev.url }}">See details{% if fe.register !== false %} &amp; register{% endif %} {% icon "arrow-right", "t-icon-arrow" %}</a>
+          {% include "partials/add-to-calendar.njk" %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+{#- ================= UPCOMING ================= -#}
+<section class="t-section" id="upcoming" aria-labelledby="up-title" data-facets data-noun="event|events" data-facets-url>
+  <div class="container">
+    <div class="t-section-head t-section-head--split">
+      <div>
+        <p class="t-eyebrow">Upcoming</p>
+        <h2 id="up-title" data-split>What is coming up</h2>
+        <p class="lead mb-0">Dates and places are confirmed by the Central Planning Committee.{% if upcoming | where("data.sample", true) | length %} <span class="t-tbc">sample events</span>{% endif %}</p>
+      </div>
+    </div>
+
+    <div class="t-facets" data-facets-tools hidden>
+      <div class="t-facets__pills" data-facet-group="type" role="group" aria-label="Type of event">
+        <button class="t-pills__btn" type="button" data-value="" aria-pressed="true">All</button>
+        {%- for t in upcoming | pluck("data.category") | uniq %}
+        <button class="t-pills__btn" type="button" data-value="{{ t }}" aria-pressed="false">{% icon catalog.eventTypes[t].icon %}{{ catalog.eventTypes[t].plural }}</button>
+        {%- endfor %}
+      </div>
+      <div class="t-facets__fields">
+        <div class="form-floating">
+          <select class="form-select" id="ev-month" data-facet="month">
+            <option value="">Any month</option>
+            {%- for g in upcoming | byMonth %}<option value="{{ g.key }}">{{ g.label }}</option>{% endfor %}
+          </select>
+          <label for="ev-month">Month</label>
+        </div>
+        <div class="form-floating">
+          <input class="form-control" id="ev-q" type="search" placeholder="Search" data-facet="q" autocomplete="off">
+          <label for="ev-q">Search events</label>
+        </div>
+      </div>
+    </div>
+    <p class="t-facets__status" role="status" data-facets-status></p>
+
+    <div class="t-agenda">
+      {%- for g in upcoming | byMonth %}
+      <div class="t-agenda__month" data-facets-section>
+        <h3 class="t-agenda__label"><span>{{ g.label }}</span></h3>
+        {%- for ev in g.items %}{% include "partials/event-row.njk" %}{% endfor %}
+      </div>
+      {%- endfor %}
+    </div>
+    <div class="t-finder__empty" data-facets-empty hidden>
+      <p class="mb-2">No events match your choice yet.</p>
+      <button class="btn btn-sm btn-outline-royal" type="button" data-facets-reset>Show all events</button>
+    </div>
+  </div>
+</section>
+
+{#- ================= PAST ================= -#}
+<section class="t-section t-parchment" id="past" aria-labelledby="past-title" data-facets data-page-size="6" data-noun="past event|past events">
+  <div class="container">
+    <div class="t-section-head t-section-head--split">
+      <div>
+        <p class="t-eyebrow">Past events</p>
+        <h2 id="past-title" data-split>What God has done</h2>
+        <p class="lead mb-0">Photos and reports from recent gatherings.</p>
+      </div>
+      <div class="t-facets__pills" data-facets-tools data-facet-group="year" role="group" aria-label="Year" hidden>
+        <button class="t-pills__btn" type="button" data-value="" aria-pressed="true">All years</button>
+        {%- for y in past | eventYears %}<button class="t-pills__btn" type="button" data-value="{{ y }}" aria-pressed="false">{{ y }}</button>{% endfor %}
+      </div>
+    </div>
+    <p class="t-facets__status" role="status" data-facets-status></p>
+    <div class="row g-4">
+      {%- for p in past %}
+      {%- set pe = p.data %}
+      {%- set palbum = gallery.albums | findBy("id", pe.album) %}
+      <div class="col-md-6 col-lg-4" data-item data-f-year="{{ pe.start | yearOf }}" data-f-type="{{ pe.category }}"{% if pe.sample %} data-sample{% endif %}>
+        <article class="t-card t-past">
+          <div class="t-card__media">
+            {% media pe, photos, "(min-width: 992px) 33vw, (min-width: 768px) 50vw, 100vw", 1.6 %}
+            <span class="t-past__date">{{ pe.start | evRange(pe.end, pe.tbc) }}</span>
+          </div>
+          <div class="t-card__body">
+            <span class="t-tag align-self-start">{% icon catalog.eventTypes[pe.category].icon %}{{ catalog.eventTypes[pe.category].label }}</span>
+            <h3 class="t-card__title"><a href="{{ p.url }}">{{ pe.title }}</a></h3>
+            <p class="t-card__text">{{ pe.summary }}</p>
+            {%- if palbum or pe.report %}
+            <div class="t-past__links t-card__foot">
+              {%- if palbum %}<a href="/gallery/#{{ palbum.id }}">{% icon "images" %}{{ palbum.photos.length }} photos<span class="visually-hidden"> from {{ pe.title }}</span></a>{% endif %}
+              {%- if pe.report %}<a href="{{ pe.report | toUrl('news') }}">{% icon "newspaper" %}Report<span class="visually-hidden"> on {{ pe.title }}</span></a>{% endif %}
+            </div>
+            {%- endif %}
+          </div>
+        </article>
+      </div>
+      {%- endfor %}
+    </div>
+    <div class="text-center mt-4"><button class="btn btn-outline-royal" type="button" data-facets-more hidden>Show more past events</button></div>
+  </div>
+</section>
+
+{#- ================= HOST A CRUSADE ================= -#}
+<section class="t-section" id="host" aria-labelledby="host-title">
+  <div class="container">
+    <div class="row g-5 align-items-start">
+      <div class="col-lg-5">
+        <p class="t-eyebrow">Host a crusade</p>
+        <h2 id="host-title" data-split>Bring a crusade or mission day to your area</h2>
+        <p class="lead" data-animate="rise">The Central Planning Committee plans crusades and mission days each year with the regions. Tell us where the gospel is needed, and we will be in touch.</p>
+        <figure class="t-scripture mt-4" data-animate="rise">
+          <blockquote><p class="t-verse">The harvest truly is plenteous, but the labourers are few; pray ye therefore the Lord of the harvest, that he will send forth labourers into his harvest.</p></blockquote>
+          <figcaption class="t-ref">Matthew 9:37–38</figcaption>
+        </figure>
+      </div>
+      <div class="col-lg-7">
+        <div class="t-respond t-respond--outline" data-animate="rise">
+          <form class="t-form" {% set formName = "host-crusade" %}{% include "partials/netlify-form-attrs.njk" %} data-draft="host-crusade" aria-label="Ask to host a crusade">
+            <input type="hidden" name="form-name" value="host-crusade">
+            {% include "partials/draft-note.njk" %}
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <div class="form-floating">
+                  <input class="form-control" id="h-name" name="name" placeholder="Your name" autocomplete="name" required>
+                  <label for="h-name">Your name<span class="t-req" aria-hidden="true">*</span></label>
+                  <div class="invalid-feedback">Please tell us your name.</div>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="form-floating">
+                  <input class="form-control" id="h-phone" name="phone" type="tel" placeholder="Phone" autocomplete="tel" required pattern="[0-9+ \(\)\-]{9,18}">
+                  <label for="h-phone">Phone or WhatsApp<span class="t-req" aria-hidden="true">*</span></label>
+                  <div class="invalid-feedback">Please enter a number we can reach you on.</div>
+                </div>
+              </div>
+              <div class="col-sm-7">
+                <div class="form-floating">
+                  <input class="form-control" id="h-place" name="place" placeholder="Place" required>
+                  <label for="h-place">Village, town and district<span class="t-req" aria-hidden="true">*</span></label>
+                  <div class="invalid-feedback">Please tell us the place.</div>
+                </div>
+              </div>
+              <div class="col-sm-5">
+                <div class="form-floating">
+                  <select class="form-select" id="h-type" name="type">
+                    <option>Revival crusade</option>
+                    <option>Mission day</option>
+                    <option>Fellowship or convention</option>
+                  </select>
+                  <label for="h-type">What would you like?</label>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="form-floating">
+                  <textarea class="form-control" id="h-msg" name="message" placeholder="Tell us more" style="height: 120px" maxlength="1000" data-charcount></textarea>
+                  <label for="h-msg">Tell us about the place and the best season (optional)</label>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="h-consent" name="consent" value="yes" required>
+                  <label class="form-check-label" for="h-consent">TERIn may contact me about this request.</label>
+                  <div class="invalid-feedback">Please confirm so we can reach you.</div>
+                </div>
+              </div>
+              <div class="t-hp" aria-hidden="true"><label>Leave empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+              <div class="col-12"><button class="btn btn-primary btn-lg w-100" type="submit">Send request {% icon "arrow-right", "t-icon-arrow" %}</button></div>
+            </div>
+          </form>
+          <div class="t-form-success" data-success hidden>
+            <span class="t-form-success__icon">{% icon "check2" %}</span>
+            <h3>Thank you. Your request has been received</h3>
+            <p>The Central Planning Committee will pray over it and contact you.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

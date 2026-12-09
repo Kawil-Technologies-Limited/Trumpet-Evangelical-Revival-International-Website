@@ -1,0 +1,45 @@
+---
+title: Thank You
+description: Thank you. Your message has reached Trumpet Evangelical Revival International, and someone will be in touch.
+noindex: true
+sitemap: false
+hideFooterCta: true
+hero:
+  eyebrow: Message received
+  title: Thank you
+  lead: Your message has reached TERIn. A brother or sister will read it with care, and if you asked us to, we will be in touch soon.
+  verse:
+    text: The LORD bless thee, and keep thee.
+    ref: Numbers 6:24
+---
+<section class="t-section" aria-labelledby="next-title">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-5">
+        <p class="t-eyebrow">What happens next</p>
+        <h2 id="next-title">We will take it from here</h2>
+        <ol class="t-vsteps t-vsteps--compact mt-4">
+          <li><h3 class="h6">We read every message</h3><p>Prayer requests go only to the Revival Team Intercessors. Other messages go to the office of the General Secretary.</p></li>
+          <li><h3 class="h6">We pray and follow up</h3><p>If you asked to be contacted, a leader near you will call or send a WhatsApp message, usually within a week.</p></li>
+          <li><h3 class="h6">Your details stay safe</h3><p>We use them only to reply to you. Read our <a href="/privacy/">privacy notice</a>.</p></li>
+        </ol>
+      </div>
+      <div class="col-lg-7">
+        <p class="t-eyebrow">While you wait</p>
+        <div class="row g-3">
+          {%- set links = [
+            { url: "/know-jesus/", icon: "heart", label: "Know Jesus", text: "Begin a new life in Christ" },
+            { url: "/congregations/", icon: "geo-alt", label: "Find a congregation", text: "Gather with us this Sunday" },
+            { url: "/sermons/", icon: "play-circle", label: "Hear the Word", text: "The latest sermons" },
+            { url: "/events/", icon: "calendar-event", label: "Upcoming events", text: "Crusades and fellowships" }
+          ] %}
+          {%- for l in links %}
+          <div class="col-sm-6">
+            <a class="t-connect__link h-100" href="{{ l.url }}"><span class="text-royal">{% icon l.icon %}</span><span>{{ l.label }}<small>{{ l.text }}</small></span>{% icon "arrow-right", "t-icon-arrow" %}</a>
+          </div>
+          {%- endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

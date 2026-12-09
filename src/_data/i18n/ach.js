@@ -1,0 +1,147 @@
+// Leb Acoli (Acholi). ROUGH DRAFT: written to show the layout, not for publishing. A native Acholi speaker must
+// rewrite or correct every line before languages.js marks it reviewed. Scripture is a placeholder draft only:
+// replace every verse with the exact words of the Acholi Bible TERIn uses. Form option VALUES stay in English.
+export default {
+  bible: "Baibul (Leb Acoli)",
+  slugs: { knowJesus: "nge-yecu", prayer: "lega" },
+  ui: {
+    languages: "Leb",
+    englishSite: "Kakube i leb Muno",
+    inEnglish: "i leb Muno",
+    draft: "Lok man pud kitye ka nene ki jo ma lok leb Acoli. Lok ki i Baibul bikiporo ki Baibul.",
+    nav: { home: "Ibino maber", knowJesus: "Ŋe Yecu", prayer: "Lega" },
+    call: "Goo cim",
+    email: "Email",
+    optional: "pe mite",
+    sending: "Tye ka cwalo…",
+    invalid: "Tim ber iyub kabedo ma kinyuto.",
+    error: "Kica, lok ni pe ocito. Tim ber item doki onyo icoo bot wa i WhatsApp.",
+  },
+  meetings: { "Sunday Service": "Woro me Cabit", "Friday Fellowship": "Rwatte me Ceng Abic" },
+
+  home: {
+    title: "Ibino Maber: Lubaŋa En Aye Mar",
+    description: "Trumpet Evangelical Revival International (TERIn) obedo lwak pa Lukricitayo ma nyuto dano ducu bot Yecu Kricito, Lalar.",
+    hero: {
+      eyebrow: "Ibino maber",
+      title: "Lubaŋa En Aye Mar",
+      lead: "Wan obedo lwak pa Lukricitayo ma pe tye i kom siasa onyo kaka, ma tito cer me lworo Lubaŋa me ada, dok nyuto dano ducu bot Yecu Kricito, Lalar.",
+      verse: { text: "Ŋat ma pe mar jo mukene pe ŋeyo Lubaŋa, pien Lubaŋa en aye mar.", ref: "1 Jon 4:8" },
+    },
+    about: {
+      eyebrow: "Wan aŋa",
+      title: "Bila me cer",
+      paras: [
+        "TERIn ocakke me kuto bila me kwena me cer me lworo Lubaŋa me ada, ka nyuto dano ducu bot Yecu Kricito macalo Lalar, ki jami ma en ociko lulub kore ni gutim.",
+        "Ot madit wa tye Abori ‘A’ Cell, Adekokwok, Lira, Uganda, dok wa tye ki lwak i kabedo mapatpat.",
+      ],
+    },
+    meetingsTitle: "Kare me woro",
+    cards: {
+      knowJesus: { title: "Ŋe Yecu", text: "Kwena maber piri: kit ma itwero nongo kwe ki Lubaŋa kwede.", cta: "Cak kany" },
+      prayer: { title: "Lega", text: "Cwal lega ni. Lulega wa bilego kacel kwedi.", cta: "Cwal lega" },
+      congregations: { title: "Nong lwak", text: "Nong lwak pa TERIn ma cok kwedi.", cta: "Nong" },
+    },
+    contact: { title: "Kube kwedwa", text: "Coo bot wa i WhatsApp, goo cim bot wa onyo cwal email." },
+    englishCta: "Kwan mapol i leb Muno",
+  },
+
+  knowJesus: {
+    title: "Ŋe Yecu: Nong Kwe ki Lubaŋa",
+    description: "Lubaŋa en aye mar, dok tye ka lwongi. Pwonye kit ma ibilaro kwede ki i Yecu Kricito, lega lega mayot me niye, ka icak wotti tin.",
+    hero: {
+      eyebrow: "Kwena maber",
+      title: "Lubaŋa En Aye Mar",
+      lead: "Kadi ibedo ŋa, kadi itimo ŋo, Lubaŋa tye ka lwongi ni idwog paco. Kwany dakika manok me winyo kwena maber makato weng i wi lobo.",
+      verse: { text: "Pien Lubaŋa omaro lobo twatwal, omiyo Wode acel keken, ni ŋat ma oye en pe bito, ento bibedo ki kwo ma pe tum.", ref: "Jon 3:16" },
+    },
+    gospel: { eyebrow: "Kwena maber", title: "Lok me ada abic ma twero loko kwoni" },
+    scenes: [
+      { icon: "heart", title: "Lubaŋa ocweyi dok omari", text: "Pe ibino pi tutwal. Lubaŋa ocweyi, ŋeyo nyingi dok omari ki mar ma pe tum. Mito ni iŋee en kikome.", verse: "Pien Lubaŋa omaro lobo twatwal, omiyo Wode acel keken, ni ŋat ma oye en pe bito, ento bibedo ki kwo ma pe tum.", ref: "Jon 3:16" },
+      { icon: "slash-circle", title: "Bal pokowa ki Lubaŋa", text: "Ŋat acel acel i kinwa olokke i yo mere kene. Bal turo winyerowa ki Lubaŋa maleŋ, weko wa labongo kwe, labongo gen, dok pe watwero laro kekenwa.", verse: "Pien dano ducu gutimo bal, dok deyo pa Lubaŋa orem botgi.", ref: "Jo Roma 3:23" },
+      { icon: "cross", title: "Yecu oto dok ocer pi in", text: "Yecu, Wod Lubaŋa acel keken, otiŋo can pi balwa i kom yat kilaba. I nino me adek ocer ki i kin jo muto. Ki i bote, yo me dwogo bot Lubaŋa doŋ oyabbe.", verse: "Kricito oto pi balwa macalo Coc Maleŋ owaco; dok kiyiko; dok ocer i nino me adek macalo Coc Maleŋ owaco.", ref: "1 Jo Korint 15:3–4" },
+      { icon: "hand-index", title: "Lokke dok iye", text: "Larre obedo mot ma kigamo ki niye. Lokke woko ki i balli, iye ni Lubaŋa ocero Yecu ki i kin jo muto, dok itute i lela ni en aye Rwot ki Lalar ni.", verse: "Ka itute ki doggi ni Yecu en aye Rwot, dok iye i cwinyi ni Lubaŋa ocere ki i kin jo muto, ci ibilaro.", ref: "Jo Roma 10:9" },
+      { icon: "brightness-high", title: "Kwo manyen cakke", text: "Ka iyee Kricito, kiweko balli dok Cwiny Maleŋ bino bedo i iyi. Idoko dano me ot pa Lubaŋa, ki cwiny manyen ki gen makwo.", verse: "Ka ŋat mo tye i Kricito, en doŋ dano manyen; jami macon doŋ okato, nen, jami manyen doŋ obino.", ref: "2 Jo Korint 5:17" },
+    ],
+    prayer: {
+      eyebrow: "Dok iye bot Lubaŋa",
+      title: "Itwero lega kombedi",
+      lead: "Pe tye lok mapat. Lubaŋa neno cwiny ma tye ki ada. Ka doŋ iyubbe, itwero lega kit man:",
+      text: "Rwot Yecu, aye ni in aye Wod pa Lubaŋa, ni ito i kom yat kilaba pi balla dok icer ki i kin jo muto. Alokke woko ki i balla dok akwayo kica ni. Agamo in macalo Rwot ki Lalar na. Konya me lubo kori nino ducu me kwona.",
+      amen: "Amen.",
+    },
+    respond: {
+      eyebrow: "Mi wan waŋe",
+      title: "Wac bot wa pi wot me niye ni",
+      lead: "Kadi doŋ ilego kombedi, imito ŋeyo mapol, onyo imito lega keken, latel me ticwa me cer ma cok kwedi bikube kwedi.",
+      verse: { text: "Yomcwiny tye i nyim lumalaika pa Lubaŋa pi labalo acel ma oweko balle.", ref: "Luka 15:10" },
+    },
+    form: {
+      title: "Amito…",
+      choices: [
+        { value: "I have decided to follow Jesus", icon: "heart", label: "Aŋolo tama me lubo Yecu", sub: "Alego dok amito kony pi wot ma lubo" },
+        { value: "I want to know more", icon: "book", label: "Ŋeyo mapol i kom Yecu", sub: "Atye ki lapeny dok amito lok" },
+        { value: "Please pray for me", icon: "chat-heart", label: "Kwayo lega", sub: "Tim ber wulega kweda" },
+      ],
+      chooseOne: "Tim ber iyer acel.",
+      name: "Nyingi",
+      nameErr: "Tim ber iwac nyingi.",
+      phone: "Cim onyo WhatsApp",
+      phoneErr: "Tim ber icoo namba ma watwero nongi iye.",
+      area: "Gaŋ onyo kabedo (wek latel ma cok obin boti)",
+      message: "Gin mo ma imito tito (pe mite)",
+      consent: "TERIn twero kube kweda pi lapeny man. Lok i koma bibedo muŋ.",
+      consentErr: "Tim ber imok wek wanongi.",
+      submit: "Cwal",
+      successTitle: "Apwoyo. Wabikube kwedi oyot.",
+      successText: "Omego onyo lamego ki i lwak ma cok kwedi bikube kwedi. Nio i kare meno, cak kwano Kwena Maber pa Jon.",
+    },
+    next: {
+      title: "Dongo i kwoni manyen",
+      congregation: { title: "Nong lwak", text: "Wor, lega dok pwonye kacel ki utmego ma cok kwedi." },
+      read: { title: "Kwan Kwena Maber pa Jon", text: "Cak ki Jon cura 1, ka ikwan cura acel nino ducu." },
+    },
+  },
+
+  prayer: {
+    title: "Lega: Wabilego Kacel Kwedi",
+    description: "Cwal lega ni bot TERIn. Lulega me Ticwa me Cer bilego kacel kwedi i muŋ. Itwero kwayo lega labongo nyuto nyingi.",
+    hero: {
+      eyebrow: "Lega",
+      title: "Wabilego kacel kwedi",
+      lead: "Gin mo keken ma tye ka kalo i komi, pe ibedo keni. Cwal lega ni, lulega wa bilego kacel kwedi i muŋ.",
+      verse: { text: "Wun jo ducu ma wuol dok ma gin ma pek opoŋ wiwu, wubin bota, an abimiyo wuyweyo.", ref: "Matayo 11:28" },
+    },
+    formTitle: "Lega ni",
+    form: {
+      request: "Lega ni",
+      requestErr: "Tim ber icoo lok manok wek walego kacel kwedi.",
+      anon: "Wulega pira labongo nyuto nyinga",
+      anonSub: "Wabilego, ento pe wabitwero dok iye boti.",
+      name: "Nyingi (pe mite)",
+      phone: "Cim onyo WhatsApp (pe mite)",
+      phoneErr: "Tim ber inen namba.",
+      followLegend: "Imito ni dano mo okube kwedi?",
+      follow: [
+        { value: "Yes, on WhatsApp", label: "Eyo, i WhatsApp" },
+        { value: "Yes, by phone call", label: "Eyo, ki goyo cim" },
+        { value: "No, just pray", label: "Pe, wulega keken" },
+      ],
+      shareLegend: "Ŋa ma twero kwano lega man?",
+      share: [
+        { value: "Only the intercessors", label: "Lulega keken" },
+        { value: "My congregation may pray too (without my contact details)", label: "Lwak na bene twero lega" },
+      ],
+      consent: "TERIn twero gwoko lega man wek lulega olega pira.",
+      consentErr: "Tim ber imok wek wanong lega ni.",
+      submit: "Cwal lega na",
+      successTitle: "Watye ka lega kacel kwedi",
+      successText: "Lega ni doŋ oo bot Lulega me Ticwa me Cer. “Wuket parwu ducu i kome, pien en paro piwu” (1 Petero 5:7).",
+    },
+    promise: {
+      title: "Cikke piri",
+      verse: { text: "Pe wubed ki par pi gin mo; ento i gin ducu wuket kwacwu i nyim Lubaŋa ki lega ki pwoc.", ref: "Jo Pilipi 4:6" },
+    },
+    other: { title: "Yo mukene", text: "Itwero bene coo bot wa i WhatsApp onyo goo cim bot wa. Lulega wa lego cabit ducu." },
+  },
+};

@@ -1,0 +1,12 @@
+{#- News card. Needs: a (from collections.newsList), catalog, photos; showTime (reading time, list pages only) -#}
+{%- set ac_d = a.data %}
+{%- set ac_cat = catalog.newsCategories[ac_d.category] %}
+<article class="t-card t-news" data-item data-f-cat="{{ ac_d.category }}" data-f-q="{{ [ac_d.title, ac_d.summary, ac_cat.label] | join(' ') | lower }}"{% if ac_d.sample %} data-sample{% endif %}>
+  <div class="t-card__media">{% media ac_d, photos, "(min-width: 992px) 33vw, (min-width: 768px) 50vw, 100vw", 1.6 %}</div>
+  <div class="t-card__body">
+    <span class="t-tag align-self-start">{% icon ac_cat.icon %}{{ ac_cat.label }}</span>
+    <h3 class="t-card__title"><a href="{{ a.url }}">{{ ac_d.title }}</a></h3>
+    <p class="t-card__text">{{ ac_d.summary }}</p>
+    <div class="t-card__meta t-card__foot"><span>{% icon "calendar-event" %}{{ a.date | shortDate }}</span>{% if showTime %}<span>{% icon "clock" %}{{ a.content | readingTime }}</span>{% endif %}</div>
+  </div>
+</article>

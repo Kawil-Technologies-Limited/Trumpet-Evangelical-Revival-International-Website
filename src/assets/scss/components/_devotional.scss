@@ -1,0 +1,288 @@
+// ---------- Phase 6: weekly devotionals, verse of the week, podcast, languages ----------
+.min-w-0 { min-width: 0; }
+
+// Scheduled notice (previews only)
+.t-devo__scheduled {
+  display: flex;
+  gap: 0.85rem;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+  padding: 1rem 1.25rem;
+  border-radius: $radius;
+  background: $terin-parchment;
+  border-left: 4px solid $terin-gold;
+  color: $terin-ink;
+  > .t-icon { font-size: 1.35rem; color: $terin-brass; margin-top: 0.1rem; flex: none; }
+}
+
+// Verse card: the on-page version of the shareable picture
+.t-versecard {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin: 0;
+  padding: clamp(2rem, 6vw, 3.5rem) clamp(1.5rem, 5vw, 3.5rem) clamp(1.5rem, 4vw, 2.5rem);
+  border-radius: $radius-lg;
+  color: $white;
+  background:
+    radial-gradient(120% 90% at 85% 0%, rgba($terin-gold, 0.28), transparent 55%),
+    linear-gradient(150deg, $terin-navy 0%, $terin-navy-2 45%, $terin-royal 100%);
+  box-shadow: $shadow;
+  .t-rays { z-index: -1; opacity: 0.55; }
+  &__label {
+    margin: 0 0 1.25rem;
+    color: $terin-gold;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  &__text {
+    position: static; // the quotation mark sits in the card's top-right corner
+    margin: 0;
+    p {
+      margin: 0;
+      font-family: $font-display;
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(1.45rem, 3.4vw, 2.35rem);
+      line-height: 1.3;
+      text-wrap: balance;
+    }
+    &::before {
+      content: "\201C";
+      position: absolute;
+      right: clamp(1rem, 4vw, 2.25rem);
+      top: clamp(0.25rem, 1.5vw, 0.75rem);
+      z-index: -1;
+      font-family: $font-display;
+      font-size: clamp(6rem, 14vw, 10rem);
+      line-height: 1;
+      color: rgba($terin-gold, 0.24);
+    }
+  }
+  &__ref {
+    margin-top: 1.25rem;
+    color: $terin-gold;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    span { color: $terin-mist; font-weight: 600; margin-left: 0.35rem; }
+  }
+  &__foot {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-top: clamp(1.5rem, 4vw, 2.5rem);
+    padding-top: 1rem;
+    border-top: 1px solid rgba($white, 0.14);
+    color: rgba($white, 0.82);
+    font-size: 0.875rem;
+    font-weight: 600;
+    img { border-radius: 50%; background: $white; }
+  }
+  &__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1rem 0 1rem; }
+}
+
+// Steps: read / reflect / pray / live it
+.t-devo__step {
+  display: flex;
+  gap: clamp(0.85rem, 2.5vw, 1.5rem);
+  padding-block: 2rem;
+  border-top: 1px solid $terin-line;
+  &:first-of-type { margin-top: 1.5rem; }
+  h2 { margin-bottom: 0.75rem; }
+}
+.t-devo__num {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: $terin-navy;
+  color: $terin-gold;
+  font-family: $font-display;
+  font-weight: 600;
+  font-size: 1.15rem;
+}
+.t-devo__prayer {
+  position: relative;
+  padding: 1.5rem 1.5rem 1.5rem 3.25rem;
+  border-radius: $radius;
+  background: $terin-parchment;
+  border-left: 4px solid $terin-gold;
+  font-family: $font-display;
+  font-style: italic;
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: $terin-navy;
+  &-mark { position: absolute; left: 1rem; top: 1.25rem; font-size: 1.5rem; color: $terin-brass; }
+}
+.t-apply {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+  label {
+    display: flex;
+    gap: 0.85rem;
+    align-items: flex-start;
+    padding: 0.9rem 1rem;
+    border: 1px solid $terin-line;
+    border-radius: $radius;
+    background: $white;
+    cursor: pointer;
+    transition: background-color $dur-fast ease, border-color $dur-fast ease;
+    &:hover { border-color: $terin-ocean; }
+  }
+  input {
+    flex: none;
+    width: 1.3rem;
+    height: 1.3rem;
+    margin-top: 0.15rem;
+    accent-color: $terin-royal;
+  }
+  label:has(input:checked) { background: $terin-parchment; border-color: $terin-parchment-2; span { color: $terin-slate; } }
+  input:focus-visible { outline: 3px solid $terin-royal; outline-offset: 2px; }
+}
+.t-devo__pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 2rem;
+  &-link {
+    display: grid;
+    gap: 0.25rem;
+    padding: 1rem 1.15rem;
+    border: 1px solid $terin-line;
+    border-radius: $radius;
+    color: $terin-navy;
+    font-weight: 700;
+    text-decoration: none;
+    small { color: $terin-slate; font-weight: 600; font-size: 0.8125rem; }
+    &:hover { border-color: $terin-royal; color: $terin-royal; }
+    &--next { text-align: right; }
+  }
+  @include media-breakpoint-down(sm) { grid-template-columns: 1fr; &-link--next { text-align: left; } }
+}
+
+// Verse of the week (Home, Devotionals and News)
+.t-votw {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: center;
+  @include media-breakpoint-up(lg) { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+  &__side h2 { margin-bottom: 0.75rem; }
+  &__side .t-link-arrow { display: inline-flex; margin-bottom: 1.5rem; }
+  &__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+}
+
+// Devotionals hub: weekly rhythm
+.t-rhythm {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+  @include media-breakpoint-up(md) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  li {
+    padding: 1.5rem;
+    border-radius: $radius-lg;
+    background: $white;
+    border: 1px solid $terin-parchment-2;
+    > .t-icon { font-size: 1.6rem; color: $terin-royal; margin-bottom: 0.75rem; }
+    h3 { font-size: 1.125rem; margin-bottom: 0.35rem; }
+    p { margin: 0; color: $terin-slate; font-size: 0.9375rem; }
+  }
+  &__day { display: block; color: $terin-brass; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.25rem; }
+}
+
+// Podcast panel (Sermons)
+.t-podcast {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(1.25rem, 3vw, 2rem);
+  align-items: center;
+  margin-top: 1.5rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-radius: $radius-lg;
+  border: 1px solid rgba($white, 0.16);
+  background: rgba($white, 0.06);
+  scroll-margin-top: calc(#{$header-h} + 1rem);
+  &__cover { flex: none; width: clamp(140px, 22vw, 200px); img { width: 100%; height: auto; border-radius: $radius; box-shadow: $shadow; } }
+  &__body { flex: 1 1 18rem; min-width: 0; p { color: rgba($white, 0.84); } }
+  &__apps { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1rem 0 0.75rem; }
+  &__hint { margin: 0; font-size: 0.875rem; color: $terin-mist !important; }
+}
+.t-listen__podcast { display: flex; align-items: center; gap: 0.45rem; margin: 0.85rem 0 0; font-size: 0.875rem; font-weight: 600; .t-icon { color: $terin-ocean; } }
+
+// ---------- Languages ----------
+// Bar under the hero on translated pages: this language's pages + other languages
+.t-langbar {
+  background: $terin-parchment;
+  border-bottom: 1px solid $terin-parchment-2;
+  font-size: 0.9375rem;
+  .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1.5rem; padding-block: 0.75rem; }
+  ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin: 0; padding: 0; list-style: none; }
+  a { display: inline-block; padding: 0.35rem 0; color: $terin-royal; font-weight: 600; text-decoration: none; border-bottom: 2px solid transparent; }
+  a:hover { border-bottom-color: currentColor; }
+  a[aria-current="page"] { color: $terin-navy; border-bottom-color: $terin-gold; }
+  &__langs a { color: $terin-slate; font-weight: 600; }
+}
+.t-langdraft {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  margin: 1.5rem 0 0;
+  padding: 0.85rem 1rem;
+  border-radius: $radius;
+  background: $white;
+  border: 1px dashed $terin-parchment-2;
+  color: $terin-slate;
+  font-size: 0.9rem;
+  > .t-icon { flex: none; margin-top: 0.2rem; color: $terin-brass; }
+}
+
+// Language menu (header utility bar and mobile menu)
+.t-langswitch {
+  position: relative;
+  > summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    cursor: pointer;
+    list-style: none;
+    border-radius: 4px;
+    &::-webkit-details-marker { display: none; }
+    &::after { content: ""; width: 0.4em; height: 0.4em; margin-left: 0.1rem; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translateY(-2px); opacity: 0.7; }
+  }
+  > ul {
+    position: absolute;
+    z-index: 1100;
+    min-width: 11rem;
+    margin: 0;
+    padding: 0.4rem;
+    list-style: none;
+    border-radius: $radius-sm;
+    background: $white;
+    box-shadow: $shadow;
+    display: grid !important;
+    gap: 0.1rem;
+  }
+  a { display: flex; justify-content: space-between; gap: 0.75rem; padding: 0.5rem 0.7rem; border-radius: 6px; color: $terin-navy !important; text-decoration: none; font-weight: 600; font-size: 0.875rem; }
+  a:hover, a:focus-visible { background: $terin-parchment; }
+  a[aria-current="true"] { background: $terin-parchment; box-shadow: inset 3px 0 0 $terin-gold; }
+  small { color: $terin-brass; font-weight: 700; text-transform: uppercase; font-size: 0.6875rem; letter-spacing: 0.06em; align-self: center; }
+  &--utility > ul { right: 0; top: calc(100% + 0.6rem); }
+  &--utility > summary { color: inherit; &:hover { color: $white; } }
+  &--mobile { margin: 1.25rem 0 0.75rem; > summary { color: $white; font-weight: 600; } > ul { position: static; margin-top: 0.6rem; box-shadow: none; } }
+}
+
+// Long button labels in narrow sidebars and cards wrap instead of widening the column
+.t-devo aside.d-grid { grid-template-columns: minmax(0, 1fr); }
+.t-devo .t-glance .btn,
+.t-connect__card .btn,
+.t-langbar .btn { white-space: normal; max-width: 100%; }

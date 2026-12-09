@@ -1,0 +1,101 @@
+<header class="t-header{% if headerSolid %} is-solid{% endif %}" data-header{{ chromeLang | safe }}>
+  {#- Utility bar (desktop) -#}
+  <div class="t-utility d-none d-lg-block">
+    <div class="container d-flex align-items-center justify-content-between">
+      <ul class="t-utility__meet" aria-label="Meeting times">
+        {%- for m in site.meetings %}
+        <li>{% icon "clock" %}<span>{{ m.label }} · {{ m.time }}</span></li>
+        {%- endfor %}
+      </ul>
+      <ul>
+        <li><a href="{{ site.contact.phone | telHref }}">{% icon "telephone" %}<span class="ms-1">{{ site.contact.phone }}</span></a></li>
+        <li><a href="mailto:{{ site.contact.email }}">{% icon "envelope" %}<span class="ms-1">{{ site.contact.email }}</span></a></li>
+        <li class="t-utility__sep" aria-hidden="true"></li>
+        <li class="t-utility__social">
+          <a href="{{ site.social.youtube or '#' }}" aria-label="TERIn on YouTube">{% icon "youtube" %}</a>
+          <a href="{{ site.social.facebook or '#' }}" aria-label="TERIn on Facebook">{% icon "facebook" %}</a>
+          <a href="{{ site.contact.whatsapp | waHref }}" aria-label="Chat with TERIn on WhatsApp">{% icon "whatsapp" %}</a>
+        </li>
+        <li class="t-utility__sep" aria-hidden="true"></li>
+        {%- if languages.built.length %}
+        <li>{% set lsClass = "t-langswitch--utility" %}{% include "partials/lang-switch.njk" %}</li>
+        <li class="t-utility__sep" aria-hidden="true"></li>
+        {%- endif %}
+        <li><a class="t-utility__prayer" href="/prayer/">{% icon "heart" %}<span class="ms-1">Prayer Request</span></a></li>
+      </ul>
+    </div>
+  </div>
+
+  {#- Main bar -#}
+  <div class="t-nav">
+    <div class="container t-nav__inner">
+      <a class="t-brand" href="/">
+        {% image "src/assets/img/brand/terin-emblem.png", "", "52px", "eager", "t-brand__mark", [52, 104, 156] %}
+        <span class="t-brand__text">
+          <span class="t-brand__short">{{ site.shortName }}</span>
+          <span class="t-brand__full">{{ site.name }}</span>
+        </span>
+      </a>
+
+      <nav class="t-menu d-none d-lg-block" aria-label="Main">
+        <ul class="t-menu__list">
+          {%- for item in nav.main %}
+          {%- set active = item | isActive(page.url) %}
+          <li class="t-menu__item">
+            {%- if item.mega %}
+            <button class="t-menu__link{% if active %} is-active{% endif %}" type="button" aria-expanded="false" aria-controls="mega-{{ item.id }}" data-mega-trigger>
+              {{ item.label }} {% icon "chevron-down" %}
+            </button>
+            <div class="t-mega" id="mega-{{ item.id }}">
+              <div class="container">
+                <div class="t-mega__panel">
+                  <div class="t-mega__intro">
+                    <p class="t-eyebrow">Explore</p>
+                    <h2>{{ item.label }}</h2>
+                    <p>{{ item.mega.intro }}</p>
+                  </div>
+                  <ul class="t-mega__links{% if item.mega.columns %} is-columns{% endif %}">
+                    {%- for link in item.mega.links %}
+                    <li>
+                      <a class="t-mega__link" href="{{ link.url }}"{% if page.url == link.url %} aria-current="page"{% endif %}>
+                        <span class="t-mega__icon">{% icon link.icon %}</span>
+                        <span>
+                          <span class="t-mega__title">{{ link.label }} {% icon "arrow-right" %}</span>
+                          {%- if link.text %}<span class="t-mega__text">{{ link.text }}</span>{% endif %}
+                        </span>
+                      </a>
+                    </li>
+                    {%- endfor %}
+                  </ul>
+                  <div class="t-mega__feature">
+                    {% set cls = "" %}{% include "svg/waves.njk" %}
+                    <p class="t-eyebrow t-eyebrow--plain">{{ item.mega.feature.eyebrow }}</p>
+                    <h3>{{ item.mega.feature.title }}</h3>
+                    <p>{{ item.mega.feature.text }}</p>
+                    <a class="btn btn-gold btn-sm align-self-start" href="{{ item.mega.feature.cta.url }}">{{ item.mega.feature.cta.label }} {% icon "arrow-right", "t-icon-arrow" %}</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            {%- else %}
+            <a class="t-menu__link" href="{{ item.url }}"{% if active %} aria-current="page"{% endif %}>{{ item.label }}</a>
+            {%- endif %}
+          </li>
+          {%- endfor %}
+        </ul>
+      </nav>
+
+      <div class="t-nav__actions">
+        <button class="t-iconbtn" type="button" data-bs-toggle="modal" data-bs-target="#searchModal" aria-label="Search the site">{% icon "search" %}</button>
+        {%- for c in nav.cta %}
+        {%- if c.style == "gold" %}
+        <a class="btn btn-gold t-wave d-none d-sm-inline-flex" href="{{ c.url }}">{{ c.label }}</a>
+        {%- else %}
+        <a class="btn btn-outline-light d-none d-xl-inline-flex" href="{{ c.url }}">{{ c.label }}</a>
+        {%- endif %}
+        {%- endfor %}
+        <button class="t-burger d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu" aria-controls="mobileMenu" aria-label="Open menu"><span></span></button>
+      </div>
+    </div>
+  </div>
+</header>

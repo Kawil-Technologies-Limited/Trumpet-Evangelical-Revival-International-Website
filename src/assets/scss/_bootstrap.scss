@@ -1,0 +1,166 @@
+// =========================================================
+// Bootstrap 5.3 — themed with TERIn tokens, only the parts we use.
+// =========================================================
+
+@import "bootstrap/scss/functions";
+
+// ---- Theme ----
+$primary: $terin-royal;
+$secondary: $terin-ocean-deep;
+$success: #1f7a4d;
+$info: $terin-ocean;
+$warning: $terin-gold;
+$danger: #b4232f;
+$light: $terin-parchment;
+$dark: $terin-navy;
+
+$body-color: $terin-ink;
+$body-bg: $white;
+$body-secondary-color: $terin-slate;
+$link-color: $terin-royal;
+$link-hover-color: $terin-navy;
+$link-decoration: underline;
+$link-underline-offset: 0.2em;
+$border-color: $terin-line;
+
+$enable-dark-mode: false;
+$enable-shadows: false;
+$enable-negative-margins: true;
+$enable-smooth-scroll: false; // Lenis handles smooth scrolling
+
+// ---- Type ----
+$font-family-sans-serif: $font-sans;
+$font-family-base: $font-sans;
+$font-size-base: 1.0625rem;
+$line-height-base: 1.7;
+$headings-font-family: $font-display;
+$headings-font-weight: 600;
+$headings-line-height: 1.12;
+$headings-color: $terin-navy;
+$lead-font-size: 1.1875rem;
+$lead-font-weight: 400;
+$small-font-size: 0.875em;
+$enable-rfs: false; // we size headings with clamp()
+
+// ---- Spacing ----
+$spacer: 1rem;
+$spacers: (
+  0: 0,
+  1: $spacer * 0.25,
+  2: $spacer * 0.5,
+  3: $spacer,
+  4: $spacer * 1.5,
+  5: $spacer * 3,
+  6: $spacer * 4,
+  7: $spacer * 6,
+  8: $spacer * 8,
+);
+
+// ---- Shape ----
+$border-radius: $radius-sm;
+$border-radius-sm: 0.375rem;
+$border-radius-lg: $radius;
+$border-radius-xl: $radius-lg;
+$border-radius-xxl: $radius-xl;
+$border-radius-pill: 50rem;
+
+// ---- Grid ----
+$grid-gutter-width: 1.5rem;
+$container-padding-x: 2rem; // = 16px gutters each side on phones
+$container-max-widths: (
+  sm: 540px,
+  md: 720px,
+  lg: 960px,
+  xl: 1140px,
+  xxl: 1320px,
+);
+
+// ---- Buttons ----
+$btn-padding-y: 0.8rem;
+$btn-padding-x: 1.6rem;
+$btn-font-weight: 700;
+$btn-font-size: 0.9875rem;
+$btn-border-radius: $border-radius-pill;
+$btn-border-radius-lg: $border-radius-pill;
+$btn-border-radius-sm: $border-radius-pill;
+$btn-padding-y-lg: 1rem;
+$btn-padding-x-lg: 2rem;
+$btn-font-size-lg: 1.0625rem;
+$btn-focus-box-shadow: none;
+$btn-transition: color $dur-fast ease, background-color $dur-fast ease, border-color $dur-fast ease,
+  transform $dur $ease-out, box-shadow $dur $ease-out;
+
+// ---- Forms ----
+$input-padding-y: 0.85rem;
+$input-padding-x: 1rem;
+$input-border-color: #c9ced8;
+$input-border-radius: $radius-sm;
+$input-focus-border-color: $terin-royal;
+$input-focus-box-shadow: 0 0 0 0.25rem rgba($terin-royal, 0.18);
+$input-placeholder-color: #6b7585;
+$form-label-font-weight: 600;
+$form-check-input-checked-bg-color: $terin-royal;
+$form-check-input-checked-border-color: $terin-royal;
+$form-check-input-focus-box-shadow: $input-focus-box-shadow;
+$form-feedback-invalid-color: $danger;
+$form-floating-label-opacity: 0.8;
+
+// ---- Components ----
+$accordion-border-color: $terin-line;
+$accordion-button-active-bg: $terin-parchment;
+$accordion-button-active-color: $terin-navy;
+$accordion-button-focus-box-shadow: none;
+$accordion-border-radius: $radius;
+$accordion-inner-border-radius: $radius;
+$offcanvas-bg-color: $terin-navy;
+$offcanvas-color: $white;
+$modal-content-border-radius: $radius-lg;
+$modal-backdrop-bg: $terin-navy;
+$modal-backdrop-opacity: 0.7;
+$breadcrumb-divider: quote("›");
+$breadcrumb-margin-bottom: 0;
+$pagination-border-radius: $radius-sm;
+$toast-border-radius: $radius;
+
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/variables-dark";
+
+// Brand colours joined to the theme map → .btn-gold, .bg-navy, .text-gold, etc.
+$theme-colors: map-merge(
+  $theme-colors,
+  (
+    "navy": $terin-navy,
+    "gold": $terin-gold,
+    "parchment": $terin-parchment,
+  )
+);
+
+// Only show the "invalid" state; green "valid" ticks on optional fields are noise.
+$form-validation-states: map-remove($form-validation-states, "valid");
+
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";
+@import "bootstrap/scss/utilities";
+
+// ---- Only the Bootstrap parts the site uses ----
+@import "bootstrap/scss/root";
+@import "bootstrap/scss/reboot";
+@import "bootstrap/scss/type";
+@import "bootstrap/scss/images";
+@import "bootstrap/scss/containers";
+@import "bootstrap/scss/grid";
+@import "bootstrap/scss/buttons";
+@import "bootstrap/scss/transitions";
+@import "bootstrap/scss/forms";
+@import "bootstrap/scss/nav";
+@import "bootstrap/scss/accordion";
+@import "bootstrap/scss/breadcrumb";
+@import "bootstrap/scss/pagination";
+@import "bootstrap/scss/badge";
+@import "bootstrap/scss/progress";
+@import "bootstrap/scss/toasts";
+@import "bootstrap/scss/modal";
+@import "bootstrap/scss/close";
+@import "bootstrap/scss/offcanvas";
+@import "bootstrap/scss/helpers";
+@import "bootstrap/scss/utilities/api";

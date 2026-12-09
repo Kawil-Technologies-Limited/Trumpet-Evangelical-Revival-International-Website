@@ -1,0 +1,358 @@
+---
+title: "Give: Support the Lord's Work"
+description: Give cheerfully online with KawilPay, by Mobile Money, bank transfer or in person, to support worship, evangelism and care for the needy.
+hideFooterCta: true
+breadcrumb:
+  - label: Give
+hero:
+  eyebrow: Give
+  title: Give cheerfully
+  photo: congregation
+  lead: Your gifts carry the gospel to new places, keep congregations strong and care for widows, orphans and the sick. Every gift is received with thanks and handled faithfully.
+  verse:
+    text: Every man according as he purposeth in his heart, so let him give; not grudgingly, or of necessity, for God loveth a cheerful giver.
+    ref: 2 Corinthians 9:7
+faq:
+  - q: Will I get a receipt?
+    a: "KawilPay and Mobile Money send a confirmation by SMS or email as soon as you give. For bank transfers and gifts in person, ask the Treasurer or your congregation's Fundraising Committee for a written receipt."
+  - q: Can I give from outside Uganda?
+    a: "Yes. Use the online option, or make a bank transfer using the SWIFT details above. If you would like to support a particular project, contact us first so we can tell you about it."
+  - q: Is it safe to give online?
+    a: "Online gifts are made on KawilPay's secure payment page. TERIn's website never sees or stores your card number or Mobile Money PIN."
+  - q: Can I give food, materials or my time?
+    a: "Yes. Gifts in kind such as food for conventions, building materials or transport are welcome. Contact us or speak to the Fundraising Committee in your congregation."
+  - q: Do I have to give to become a member?
+    a: "No. Giving is voluntary. Each member decides before God what to give, freely and without pressure (Article 7)."
+  - q: How do I change or cancel a pledge?
+    a: "Write to us or speak to the Fundraising Committee at any time. A pledge is a promise made to God, but we will never pressure you."
+---
+<nav class="t-subnav" aria-label="On this page" data-scrollspy>
+  <div class="container">
+    <ol>
+      <li><a href="#online">{% icon "phone" %}Give online</a></li>
+      <li><a href="#ways">{% icon "wallet2" %}Other ways</a></li>
+      <li><a href="#causes">{% icon "heart" %}Causes</a></li>
+      <li><a href="#pledge">{% icon "pen" %}Make a pledge</a></li>
+      <li><a href="#accountability">{% icon "shield-check" %}Accountability</a></li>
+      <li><a href="#questions">{% icon "question-circle" %}Questions</a></li>
+    </ol>
+  </div>
+</nav>
+
+{#- ================= GIVE ONLINE (builder) ================= -#}
+<section class="t-section t-parchment" id="online" aria-labelledby="online-title">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-5">
+        <p class="t-eyebrow">Give online</p>
+        <h2 id="online-title" data-split>Support the Lord's work</h2>
+        <p class="lead" data-animate="rise">Each member decides before God what to give (Article 19). Choose where your gift goes and how much, then complete it on KawilPay's secure page.</p>
+        <ul class="list-unstyled d-grid gap-3 mt-4" data-animate="rise">
+          <li class="d-flex gap-3"><span class="t-feature__icon flex-shrink-0">{% icon "shield-lock" %}</span><span><strong class="d-block text-navy">Secure</strong>Pay on KawilPay with Mobile Money or card. We never see your PIN or card number.</span></li>
+          <li class="d-flex gap-3"><span class="t-feature__icon flex-shrink-0">{% icon "receipt" %}</span><span><strong class="d-block text-navy">Confirmed</strong>You receive a confirmation by SMS or email straight away.</span></li>
+          <li class="d-flex gap-3"><span class="t-feature__icon flex-shrink-0">{% icon "journal-check" %}</span><span><strong class="d-block text-navy">Recorded</strong>The Treasurer records every gift and reports to the members.</span></li>
+        </ul>
+      </div>
+      <div class="col-lg-7">
+        <div class="t-give" data-give data-link="{{ giving.kawilpay.link }}"{% if giving.kawilpay.prefill %} data-prefill='{{ giving.kawilpay.prefill | json }}'{% endif %} id="give-builder" data-animate="rise">
+          <fieldset class="t-give__step">
+            <legend><span class="t-give__num" aria-hidden="true">1</span>Where should your gift go?</legend>
+            <div class="t-chips">
+              {%- for c in giving.causes %}
+              <input type="radio" id="gc-{{ c.id }}" name="give-cause" value="{{ c.id }}" data-label="{{ c.name }}"{% if loop.first %} checked{% endif %}><label for="gc-{{ c.id }}">{% icon "check2" %}{{ c.name }}</label>
+              {%- endfor %}
+            </div>
+          </fieldset>
+          <fieldset class="t-give__step">
+            <legend><span class="t-give__num" aria-hidden="true">2</span>Choose an amount (UGX)</legend>
+            <div class="t-chips">
+              {%- for a in giving.amounts %}
+              <input type="radio" id="ga-{{ a }}" name="give-amount" value="{{ a }}"{% if a == 50000 %} checked{% endif %}><label for="ga-{{ a }}">{% icon "check2" %}{{ a | ugx }}</label>
+              {%- endfor %}
+              <input type="radio" id="ga-other" name="give-amount" value="other"><label for="ga-other">{% icon "check2" %}Other amount</label>
+            </div>
+            <div class="t-give__other" data-give-other-wrap hidden>
+              <div class="form-floating">
+                <input class="form-control" id="ga-other-value" type="number" inputmode="numeric" min="1000" step="500" placeholder="Amount" data-give-other>
+                <label for="ga-other-value">Your amount in UGX</label>
+                <div class="invalid-feedback">Please enter at least UGX 1,000.</div>
+              </div>
+            </div>
+          </fieldset>
+
+          <p class="t-give__summary" aria-live="polite">
+            <span>You are giving <strong data-give-amount>UGX 50,000</strong> to <strong data-give-cause>{{ giving.causes[0].name }}</strong>.</span>
+            <span class="t-give__ref" data-copy-scope>On the KawilPay page, add the note <code data-give-ref data-copy-value>TERIn · {{ giving.causes[0].name }}</code>
+              <button class="t-copy-btn" type="button" data-give-ref-copy data-copy="TERIn · {{ giving.causes[0].name }}" data-copy-label="Note">{% icon "copy", "t-icon--copy" %}{% icon "check-lg", "t-icon--done" %}<span>Copy</span></button>
+            </span>
+          </p>
+
+          <a class="btn btn-primary btn-lg t-give__go" href="{{ giving.kawilpay.link }}" target="_blank" rel="noopener" data-give-go data-no-prefetch>
+            <span data-give-go-label>Continue to KawilPay</span> {% icon "box-arrow-up-right" %}<span class="visually-hidden"> (opens in a new tab)</span>
+          </a>
+          <p class="t-give__hint" data-give-hint>KawilPay opens in a new tab. Enter the amount and the note shown above.{% if not giving.confirmed %} <span class="t-tbc">sample payment link</span>{% endif %}</p>
+          <p class="t-give__secure">{% icon "lock-fill" %} Secure payment on KawilPay</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{#- ================= OTHER WAYS ================= -#}
+<section class="t-section" id="ways" aria-labelledby="ways-title">
+  <div class="container">
+    <div class="t-section-head">
+      <p class="t-eyebrow">Other ways to give</p>
+      <h2 id="ways-title" data-split>Give in the way that suits you</h2>
+      {%- if not giving.confirmed %}<p class="lead mb-0">Codes and account numbers below are placeholders until TERIn confirms them. <span class="t-tbc">to be supplied</span></p>{% endif %}
+    </div>
+    <div class="t-ways">
+      <ul class="nav t-pills t-pills--scroll" role="tablist" aria-label="Ways to give">
+        <li role="presentation"><button class="t-pills__btn active" id="w-momo-tab" data-bs-toggle="pill" data-bs-target="#w-momo" type="button" role="tab" aria-controls="w-momo" aria-selected="true">{% icon "phone" %} Mobile Money</button></li>
+        <li role="presentation"><button class="t-pills__btn" id="w-bank-tab" data-bs-toggle="pill" data-bs-target="#w-bank" type="button" role="tab" aria-controls="w-bank" aria-selected="false" tabindex="-1">{% icon "bank" %} Bank transfer</button></li>
+        <li role="presentation"><button class="t-pills__btn" id="w-person-tab" data-bs-toggle="pill" data-bs-target="#w-person" type="button" role="tab" aria-controls="w-person" aria-selected="false" tabindex="-1">{% icon "people" %} In person</button></li>
+        <li role="presentation"><button class="t-pills__btn" id="w-abroad-tab" data-bs-toggle="pill" data-bs-target="#w-abroad" type="button" role="tab" aria-controls="w-abroad" aria-selected="false" tabindex="-1">{% icon "globe2" %} From abroad</button></li>
+      </ul>
+      <div class="tab-content">
+        <div class="tab-pane fade show active t-ways__panel" id="w-momo" role="tabpanel" aria-labelledby="w-momo-tab" tabindex="0">
+          <div class="row g-3">
+            {%- for m in giving.mobileMoney %}
+            <div class="col-md-6">
+              <div class="t-momo t-momo--{{ m.id }}">
+                <div class="t-momo__head"><span class="t-momo__badge" aria-hidden="true">{{ "MTN" if m.id == "mtn" else "Airtel" }}</span><h3>{{ m.network }}</h3></div>
+                <div class="t-copyline">
+                  <span><span class="t-copyline__label">Merchant code</span><span class="t-copyline__value">{{ m.code }}</span></span>
+                  <button class="t-copy-btn" type="button" data-copy="{{ m.code }}" data-copy-label="{{ m.network }} code">{% icon "copy", "t-icon--copy" %}{% icon "check-lg", "t-icon--done" %}<span>Copy</span></button>
+                </div>
+                <ol>{% for s in m.steps %}<li>{{ s }}</li>{% endfor %}</ol>
+              </div>
+            </div>
+            {%- endfor %}
+          </div>
+        </div>
+        <div class="tab-pane fade t-ways__panel" id="w-bank" role="tabpanel" aria-labelledby="w-bank-tab" tabindex="0">
+          <div class="row g-4 align-items-start">
+            <div class="col-lg-7">
+              {%- set rows = [["Account name", giving.bank.accountName], ["Bank", giving.bank.bank], ["Branch", giving.bank.branch], ["Account number", giving.bank.accountNumber], ["SWIFT code (from abroad)", giving.bank.swift], ["Currency", giving.bank.currency]] %}
+              {%- for r in rows %}
+              <div class="t-copyline">
+                <span><span class="t-copyline__label">{{ r[0] }}</span><span class="t-copyline__value">{{ r[1] }}</span></span>
+                <button class="t-copy-btn" type="button" data-copy="{{ r[1] }}" data-copy-label="{{ r[0] }}">{% icon "copy", "t-icon--copy" %}{% icon "check-lg", "t-icon--done" %}<span>Copy</span></button>
+              </div>
+              {%- endfor %}
+            </div>
+            <div class="col-lg-5">
+              <div class="t-privacy">{% icon "info-circle" %}<p>Use your name and the cause (for example <strong>"Christian school"</strong>) as the payment reference, then send us a message so the Treasurer can thank you and issue a receipt.</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="tab-pane fade t-ways__panel" id="w-person" role="tabpanel" aria-labelledby="w-person-tab" tabindex="0">
+          <div class="row g-4 align-items-center">
+            <div class="col-lg-8">
+              <h3 class="h4">At any TERIn congregation</h3>
+              <p class="mb-0">Bring your tithe or offering to worship on Sunday. The congregation's Fundraising Committee records each gift and hands it to the Treasurer. Ask for a receipt whenever you need one.</p>
+            </div>
+            <div class="col-lg-4 text-lg-end"><a class="btn btn-primary" href="/congregations/">Find a congregation {% icon "arrow-right", "t-icon-arrow" %}</a></div>
+          </div>
+        </div>
+        <div class="tab-pane fade t-ways__panel" id="w-abroad" role="tabpanel" aria-labelledby="w-abroad-tab" tabindex="0">
+          <div class="row g-4 align-items-center">
+            <div class="col-lg-8">
+              <h3 class="h4">Friends of the gospel abroad</h3>
+              <p class="mb-0">Give online with KawilPay, or make an international bank transfer using the SWIFT code on the bank tab. Churches and partners who want to support a project can write to us first, and we will share its plan and reports.</p>
+            </div>
+            <div class="col-lg-4 d-flex flex-wrap gap-2 justify-content-lg-end">
+              <a class="btn btn-primary" href="#online">Give online</a>
+              <a class="btn btn-outline-royal" href="/outreach/#partner">Partner with us</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{#- ================= CAUSES ================= -#}
+<section class="t-section t-parchment" id="causes" aria-labelledby="causes-title">
+  <div class="container">
+    <div class="t-section-head t-section-head--split">
+      <div>
+        <p class="t-eyebrow">Give to a cause</p>
+        <h2 id="causes-title" data-split>Where your gift goes</h2>
+      </div>
+      <a class="btn btn-outline-royal" href="/outreach/">See our projects {% icon "arrow-right", "t-icon-arrow" %}</a>
+    </div>
+    <div class="row g-4">
+      {%- for c in giving.causes %}
+      {%- set proj = outreach.projects | findBy("title", c.project) %}
+      <div class="col-md-6 col-lg-4" data-animate="rise">
+        <article class="t-cause">
+          <span class="t-feature__icon">{% icon c.icon %}</span>
+          <h3>{{ c.name }}</h3>
+          <p>{{ c.text }}</p>
+          <span class="t-ref">{{ c.ref }}</span>
+          <div class="t-cause__foot">
+            {%- if proj %}
+            <div class="t-cause__pct"><span>{{ proj.status | capitalize }} project</span><span>{{ proj.progress }}%</span></div>
+            <div class="progress" role="progressbar" aria-label="{{ c.name }} progress" aria-valuenow="{{ proj.progress }}" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width: {{ proj.progress }}%"></div></div>
+            {%- endif %}
+            <a class="t-link-arrow" href="#online" data-give-pick="{{ c.id }}">Give to {{ c.short | lower }} {% icon "arrow-right" %}</a>
+          </div>
+        </article>
+      </div>
+      {%- endfor %}
+      <div class="col-md-6 col-lg-4" data-animate="rise">
+        <article class="t-cause t-cause--pledge">
+          <span class="t-feature__icon">{% icon "pen" %}</span>
+          <h3>Make a pledge</h3>
+          <p>Promise a gift for a cause and give it over time. The Fundraising Committee will gently follow up.</p>
+          <div class="t-cause__foot"><a class="t-link-arrow" href="#pledge">Make a pledge {% icon "arrow-right" %}</a></div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+{#- ================= PLEDGE ================= -#}
+<section class="t-section" id="pledge" aria-labelledby="pledge-title">
+  <div class="container">
+    <div class="row g-5 align-items-start">
+      <div class="col-lg-5">
+        <p class="t-eyebrow">Make a pledge</p>
+        <h2 id="pledge-title" data-split>Promise a gift, give it over time</h2>
+        <p class="lead" data-animate="rise">Tell us what you plan to give and when. The Fundraising Committee records your pledge and will remind you gently, as Article 17 asks.</p>
+        <figure class="t-scripture mt-4" data-animate="rise">
+          <blockquote><p class="t-verse">Upon the first day of the week let every one of you lay by him in store, as God hath prospered him.</p></blockquote>
+          <figcaption class="t-ref">1 Corinthians 16:2</figcaption>
+        </figure>
+      </div>
+      <div class="col-lg-7">
+        <div class="t-respond t-respond--outline" data-animate="rise">
+          <form class="t-form" {% set formName = "pledge" %}{% include "partials/netlify-form-attrs.njk" %} data-draft="pledge" aria-label="Make a pledge">
+            <input type="hidden" name="form-name" value="pledge">
+            {% include "partials/draft-note.njk" %}
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <div class="form-floating">
+                  <input class="form-control" id="pl-name" name="name" placeholder="Your name" autocomplete="name" required>
+                  <label for="pl-name">Your name<span class="t-req" aria-hidden="true">*</span></label>
+                  <div class="invalid-feedback">Please tell us your name.</div>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="form-floating">
+                  <input class="form-control" id="pl-phone" name="phone" type="tel" placeholder="Phone" autocomplete="tel" required pattern="[0-9+ \(\)\-]{9,18}">
+                  <label for="pl-phone">Phone or WhatsApp<span class="t-req" aria-hidden="true">*</span></label>
+                  <div class="invalid-feedback">Please enter a number we can reach you on.</div>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="form-floating">
+                  <select class="form-select" id="pl-cause" name="cause">
+                    {%- for c in giving.causes %}<option>{{ c.name }}</option>{% endfor %}
+                  </select>
+                  <label for="pl-cause">Cause</label>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="form-floating">
+                  <input class="form-control" id="pl-amount" name="amount" type="number" inputmode="numeric" min="1000" step="500" placeholder="Amount" required>
+                  <label for="pl-amount">Amount in UGX<span class="t-req" aria-hidden="true">*</span></label>
+                  <div class="invalid-feedback">Please enter at least UGX 1,000.</div>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="form-floating">
+                  <select class="form-select" id="pl-freq" name="frequency">
+                    {%- for f in giving.frequencies %}<option>{{ f }}</option>{% endfor %}
+                  </select>
+                  <label for="pl-freq">How often</label>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="form-floating">
+                  <input class="form-control" id="pl-date" name="fulfil_by" type="date" placeholder="Date">
+                  <label for="pl-date">Fulfil by (optional)</label>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="form-floating">
+                  <input class="form-control" id="pl-email" name="email" type="email" placeholder="Email" autocomplete="email">
+                  <label for="pl-email">Email for reminders (optional)</label>
+                  <div class="invalid-feedback">Please check the email address.</div>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="pl-consent" name="consent" value="yes" required>
+                  <label class="form-check-label" for="pl-consent">The Fundraising Committee may contact me about this pledge.</label>
+                  <div class="invalid-feedback">Please confirm so we can record your pledge.</div>
+                </div>
+              </div>
+              <div class="t-hp" aria-hidden="true"><label>Leave empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+              <div class="col-12"><button class="btn btn-primary btn-lg w-100" type="submit">Record my pledge {% icon "arrow-right", "t-icon-arrow" %}</button></div>
+            </div>
+          </form>
+          <div class="t-form-success" data-success hidden>
+            <span class="t-form-success__icon">{% icon "check2" %}</span>
+            <h3>Thank you for your pledge</h3>
+            <p>The Fundraising Committee has received it and will be in touch. May the Lord bless your faithfulness.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{#- ================= ACCOUNTABILITY ================= -#}
+<section class="t-section t-section--dawn t-dark" id="accountability" aria-labelledby="acc-title">
+  <div class="t-rays" aria-hidden="true"></div>
+  <div class="container position-relative">
+    <div class="t-section-head">
+      <p class="t-eyebrow">Accountability</p>
+      <h2 id="acc-title" data-split>Every gift handled faithfully</h2>
+      <p class="lead mb-0">"Providing for honest things, not only in the sight of the Lord, but also in the sight of men" (2 Corinthians 8:21). These safeguards are written into our constitution.</p>
+    </div>
+    <div class="row g-4">
+      {%- for a in giving.accountability %}
+      <div class="col-md-6 col-lg-3" data-animate="rise">
+        <div class="t-acc-card">
+          {% icon a.icon %}
+          <h3>{{ a.title }}</h3>
+          <p>{{ a.text }}</p>
+          <span class="t-ref">{{ a.ref }}</span>
+        </div>
+      </div>
+      {%- endfor %}
+    </div>
+    <ol class="t-hierarchy mt-5" aria-label="How a gift is handled" data-animate="rise">
+      <li><strong>You give</strong><span>Online, by Mobile Money, by bank or in person.</span></li>
+      <li><strong>It is recorded</strong><span>The Fundraising Committee and Treasurer record every gift.</span></li>
+      <li><strong>Two sign</strong><span>Any two of four signatories approve each payment.</span></li>
+      <li><strong>Members see the report</strong><span>Finances are reported every quarter and every year.</span></li>
+    </ol>
+  </div>
+</section>
+
+{#- ================= FAQ ================= -#}
+<section class="t-section t-parchment" id="questions" aria-labelledby="gfaq-title">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <p class="t-eyebrow">Questions</p>
+        <h2 id="gfaq-title" data-split>About giving</h2>
+        <p class="lead">Still unsure? <a href="/contact/">Contact the Treasurer's office</a>.</p>
+      </div>
+      <div class="col-lg-8">
+        <div class="accordion t-accordion" id="givFaq">
+          {%- for f in faq %}
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button{% if not loop.first %} collapsed{% endif %}" type="button" data-bs-toggle="collapse" data-bs-target="#vfaq{{ loop.index }}" aria-expanded="{{ 'true' if loop.first else 'false' }}" aria-controls="vfaq{{ loop.index }}">{{ f.q }}</button></h3>
+            <div id="vfaq{{ loop.index }}" class="accordion-collapse collapse{% if loop.first %} show{% endif %}" data-bs-parent="#givFaq"><div class="accordion-body">{{ f.a }}</div></div>
+          </div>
+          {%- endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,230 @@
+---
+translationKey: prayer
+title: Send a Prayer Request
+description: Share your prayer request with TERIn's intercessors, or tell us how God answered. We will pray with you, in confidence.
+hideFooterCta: true
+breadcrumb:
+  - label: Prayer Request
+hero:
+  eyebrow: Prayer request
+  title: We will pray with you
+  photo: bible
+  lead: "Whatever you are carrying today, you do not have to carry it alone. Share it with the Revival Team Intercessors and they will bring it before the Lord."
+  verse:
+    text: The effectual fervent prayer of a righteous man availeth much.
+    ref: James 5:16
+---
+{#- ================= PRAYER + PRAISE ================= -#}
+<section class="t-section" id="pray" aria-labelledby="pray-title" data-prayer-wrap>
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-7">
+        <p class="t-eyebrow">Ask for prayer</p>
+        <h2 id="pray-title" data-split>How can we pray for you?</h2>
+        <p class="lead mb-4">It takes about a minute. You may stay anonymous.</p>
+
+        <ul class="nav t-pills mb-4" role="tablist" aria-label="Choose a form">
+          <li role="presentation"><button class="t-pills__btn active" id="tab-request" data-bs-toggle="pill" data-bs-target="#pane-request" type="button" role="tab" aria-controls="pane-request" aria-selected="true">{% icon "heart" %} Prayer request</button></li>
+          <li role="presentation"><button class="t-pills__btn" id="tab-praise" data-bs-toggle="pill" data-bs-target="#pane-praise" type="button" role="tab" aria-controls="pane-praise" aria-selected="false" tabindex="-1">{% icon "stars" %} Praise report</button></li>
+        </ul>
+
+        <div class="tab-content">
+          {#- ----- Prayer request ----- #}
+          <div class="tab-pane fade show active" id="pane-request" role="tabpanel" aria-labelledby="tab-request" tabindex="0">
+            <div class="t-respond t-respond--outline">
+              <form class="t-form" {% set formName = "prayer-request" %}{% include "partials/netlify-form-attrs.njk" %} data-prayer data-draft="prayer-request" aria-label="Prayer request">
+                <input type="hidden" name="form-name" value="prayer-request">
+                <input type="hidden" name="language" value="English">
+                <input type="hidden" name="source" value="Prayer page">
+                {% include "partials/draft-note.njk" %}
+                <fieldset class="t-chips mb-4">
+                  <legend>What would you like us to pray about?</legend>
+                  {%- for c in prayer.categories %}
+                  <input type="radio" id="pc-{{ c.id }}" name="category" value="{{ c.label }}" data-label="{{ c.label }}" data-verse="{{ c.verse }}" data-ref="{{ c.ref }}"><label for="pc-{{ c.id }}">{% icon "check2" %}{{ c.label }}</label>
+                  {%- endfor %}
+                </fieldset>
+                <div class="form-floating">
+                  <textarea class="form-control" id="p-request" name="request" placeholder="Your prayer request" style="height: 170px" required minlength="5" maxlength="1500" data-charcount></textarea>
+                  <label for="p-request">Your prayer request<span class="t-req" aria-hidden="true">*</span></label>
+                  <div class="invalid-feedback">Please share a few words so we can pray with you.</div>
+                </div>
+
+                <div class="t-switch form-check form-switch mt-4">
+                  <input class="form-check-input" type="checkbox" role="switch" id="p-anon" name="anonymous" value="yes" data-anon>
+                  <label class="form-check-label" for="p-anon"><strong>Pray for me without my name</strong><span>We will pray, but we will not be able to reply.</span></label>
+                </div>
+
+                <div class="row g-3 mt-1" data-anon-hide>
+                  <div class="col-sm-6">
+                    <div class="form-floating">
+                      <input class="form-control" id="p-name" name="name" placeholder="Your name" autocomplete="name">
+                      <label for="p-name">Your name (optional)</label>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-floating">
+                      <input class="form-control" id="p-phone" name="phone" type="tel" placeholder="Phone" autocomplete="tel" pattern="[0-9+ \(\)\-]{9,18}">
+                      <label for="p-phone">Phone or WhatsApp (optional)</label>
+                      <div class="invalid-feedback">Please check the number.</div>
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <fieldset class="t-chips">
+                      <legend>Would you like someone to contact you?</legend>
+                      {%- for o in ["Yes, on WhatsApp", "Yes, by phone call", "No, just pray"] %}
+                      <input type="radio" id="p-follow-{{ loop.index }}" name="follow_up" value="{{ o }}"{% if loop.last %} checked{% endif %}><label for="p-follow-{{ loop.index }}">{% icon "check2" %}{{ o }}</label>
+                      {%- endfor %}
+                    </fieldset>
+                  </div>
+                </div>
+
+                <fieldset class="t-chips mt-4">
+                  <legend>Who may read this request?</legend>
+                  <input type="radio" id="p-share-1" name="sharing" value="Only the intercessors" checked><label for="p-share-1">{% icon "check2" %}Only the intercessors</label>
+                  <input type="radio" id="p-share-2" name="sharing" value="My congregation may pray too (without my contact details)"><label for="p-share-2">{% icon "check2" %}My congregation may pray too</label>
+                </fieldset>
+
+                <div class="form-check mt-4">
+                  <input class="form-check-input" type="checkbox" id="p-consent" name="consent" value="yes" required>
+                  <label class="form-check-label" for="p-consent">TERIn may keep this request so the intercessors can pray for me.</label>
+                  <div class="invalid-feedback">Please confirm so we can receive your request.</div>
+                </div>
+                <div class="t-hp" aria-hidden="true"><label>Leave empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+                <button class="btn btn-primary btn-lg w-100 mt-4" type="submit">Send my prayer request {% icon "arrow-right", "t-icon-arrow" %}</button>
+              </form>
+              <div class="t-form-success" data-success hidden>
+                <span class="t-form-success__icon">{% icon "check2" %}</span>
+                <h3>We are praying with you</h3>
+                <p>Your request has reached the Revival Team Intercessors. "Casting all your care upon him; for he careth for you" (1 Peter 5:7).</p>
+              </div>
+            </div>
+          </div>
+
+          {#- ----- Praise report ----- #}
+          <div class="tab-pane fade" id="pane-praise" role="tabpanel" aria-labelledby="tab-praise" tabindex="0">
+            <div class="t-respond t-respond--outline">
+              <form class="t-form" {% set formName = "praise-report" %}{% include "partials/netlify-form-attrs.njk" %} data-draft="praise-report" aria-label="Praise report">
+                <input type="hidden" name="form-name" value="praise-report">
+                {% include "partials/draft-note.njk" %}
+                <p class="text-slate">Has God answered prayer? Tell us, so we can give thanks with you.</p>
+                <div class="row g-3">
+                  <div class="col-sm-6">
+                    <div class="form-floating">
+                      <input class="form-control" id="r-name" name="name" placeholder="Your name" autocomplete="name">
+                      <label for="r-name">Your name (optional)</label>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-floating">
+                      <input class="form-control" id="r-cong" name="congregation" placeholder="Congregation or area">
+                      <label for="r-cong">Congregation or area (optional)</label>
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <div class="form-floating">
+                      <textarea class="form-control" id="r-report" name="report" placeholder="What has God done?" style="height: 170px" required minlength="10" maxlength="2000" data-charcount></textarea>
+                      <label for="r-report">What has God done?<span class="t-req" aria-hidden="true">*</span></label>
+                      <div class="invalid-feedback">Please share a few words about the answered prayer.</div>
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <div class="t-switch form-check form-switch">
+                      <input class="form-check-input" type="checkbox" role="switch" id="r-share" name="may_share" value="yes">
+                      <label class="form-check-label" for="r-share"><strong>You may share this as a testimony</strong><span>We will contact you to agree the wording before anything is published.</span></label>
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" id="r-consent" name="consent" value="yes" required>
+                      <label class="form-check-label" for="r-consent">TERIn may keep this report.</label>
+                      <div class="invalid-feedback">Please confirm so we can receive your report.</div>
+                    </div>
+                  </div>
+                  <div class="t-hp" aria-hidden="true"><label>Leave empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+                  <div class="col-12"><button class="btn btn-primary btn-lg w-100" type="submit">Send my praise report {% icon "arrow-right", "t-icon-arrow" %}</button></div>
+                </div>
+              </form>
+              <div class="t-form-success" data-success hidden>
+                <span class="t-form-success__icon">{% icon "check2" %}</span>
+                <h3>Thank you. We give thanks with you</h3>
+                <p>"O give thanks unto the LORD; for he is good: for his mercy endureth for ever" (Psalm 107:1).</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="t-sticky-side">
+          <figure class="t-promise m-0" data-promise aria-live="polite">
+            <p class="t-promise__label" data-promise-label>A promise to hold on to</p>
+            <blockquote class="m-0"><p class="t-promise__text" data-promise-text>Come unto me, all ye that labour and are heavy laden, and I will give you rest.</p></blockquote>
+            <figcaption class="t-promise__ref" data-promise-ref>Matthew 11:28</figcaption>
+          </figure>
+
+          <h3 class="h5 mt-5 mb-3">What happens next</h3>
+          <ol class="t-vsteps t-vsteps--compact">
+            <li><h4 class="h6">The intercessors pray</h4><p>Every request is prayed over by the Revival Team Intercessors at their dawn prayer.</p></li>
+            <li><h4 class="h6">We reach out, if you asked</h4><p>A brother or sister may call or send a WhatsApp message to pray with you.</p></li>
+            <li><h4 class="h6">Share the answer</h4><p>When God answers, send a praise report so we can give thanks together.</p></li>
+          </ol>
+
+          <div class="t-privacy mt-2">
+            {% icon "shield-lock" %}
+            <p><strong>Your request is safe with us.</strong> Only the Revival Team Intercessors read prayer requests. Nothing is ever published without your permission, and you can ask us to delete it at any time by writing to {{ site.contact.email }}.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{#- ================= WHEN WE PRAY ================= -#}
+<section class="t-section t-parchment" id="times" aria-labelledby="times-title">
+  <div class="container">
+    <div class="t-section-head t-section-head--split">
+      <div>
+        <p class="t-eyebrow">When we pray</p>
+        <h2 id="times-title" data-split>Join us in prayer</h2>
+        <p class="lead mb-0">Pray with us in person, or at the same hour wherever you are. Add the times to your calendar. <span class="t-tbc">sample times</span></p>
+      </div>
+    </div>
+    <div class="row g-4">
+      {%- for t in prayer.times %}
+      <div class="col-md-6 col-lg-4" data-animate="rise">
+        <article class="t-time">
+          <span class="t-time__when">{{ t.when }}</span>
+          <h3>{{ t.title }}</h3>
+          <p>{{ t.text }}</p>
+          <span class="t-time__where">{% icon "geo-alt" %}{{ t.where }}</span>
+          <div class="t-time__cal">
+            <a class="btn btn-primary" href="/calendar/{{ t.id }}.ics" download="TERIn-{{ t.id }}.ics" data-no-prefetch>{% icon "calendar-plus" %} Add to calendar<span class="visually-hidden">: {{ t.title }}</span></a>
+            <a class="btn btn-outline-royal" href="{{ t | gcalHref(site.url) }}" target="_blank" rel="noopener">{% icon "google" %} Google<span class="visually-hidden"> Calendar: {{ t.title }}</span></a>
+          </div>
+        </article>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+{#- ================= KNOW JESUS ================= -#}
+<section class="t-section" aria-labelledby="pr-cta-title">
+  <div class="container">
+    <div class="t-cta-band t-dark" data-animate="scale">
+      <div class="t-rays" aria-hidden="true"></div>
+      {% set cls = "t-cta-band__waves t-waves--pulse" %}{% include "svg/waves.njk" %}
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-7">
+          <p class="t-eyebrow">The greatest need</p>
+          <h2 id="pr-cta-title">Would you like peace with God?</h2>
+          <p class="lead mb-0">Jesus said, "Him that cometh to me I will in no wise cast out" (John 6:37). Learn how to begin a new life with Him.</p>
+        </div>
+        <div class="col-lg-5 d-flex flex-wrap gap-3 justify-content-lg-end">
+          <a class="btn btn-gold btn-lg t-wave" href="/know-jesus/">Know Jesus {% icon "arrow-right", "t-icon-arrow" %}</a>
+          <a class="btn btn-outline-light btn-lg" href="/congregations/">Find a congregation</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

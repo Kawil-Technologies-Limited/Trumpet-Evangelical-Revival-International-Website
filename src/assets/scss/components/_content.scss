@@ -1,0 +1,277 @@
+// =========================================================
+// Content blocks: scripture card, stats, timeline, steps,
+// accordion (FAQ), filter pills, CTA band, feature list
+// =========================================================
+
+// ---------- Scripture card (parchment, like the open Bible) ----------
+.t-scripture {
+  position: relative;
+  margin: 0;
+  padding: clamp(1.75rem, 3vw, 2.75rem);
+  border-radius: $radius-lg;
+  background:
+    radial-gradient(120% 80% at 0% 0%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 60%),
+    $terin-parchment;
+  border: 1px solid $terin-parchment-2;
+  color: $terin-navy;
+
+  &::before {
+    content: "“";
+    position: absolute;
+    top: -0.2em;
+    left: 0.25em;
+    font-family: var(--t-font-display);
+    font-size: 7rem;
+    line-height: 1;
+    color: rgba($terin-gold, 0.75);
+    pointer-events: none;
+  }
+  blockquote { margin: 0; position: relative; }
+  p { margin: 0; }
+  .t-verse { color: $terin-navy; }
+  .t-ref { color: $terin-brass; }
+
+  &--dark {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.12);
+    .t-verse { color: $white; }
+    .t-ref { color: $terin-gold; }
+  }
+  &--center { text-align: center; &::before { left: 50%; translate: -50% 0; } }
+}
+
+// ---------- Stats ----------
+.t-stat {
+  position: relative;
+  padding-left: 1.25rem;
+  border-left: 2px solid var(--t-accent);
+
+  &__num {
+    display: block;
+    font-family: var(--t-font-display);
+    font-size: clamp(2.5rem, 1.5rem + 3vw, 4rem);
+    font-weight: 600;
+    line-height: 1;
+    color: var(--t-heading);
+    font-variant-numeric: tabular-nums;
+  }
+  &__label { display: block; margin-top: 0.5rem; font-size: 0.9375rem; font-weight: 600; color: var(--t-fg-muted); }
+}
+
+// ---------- Timeline (line draws as you scroll) ----------
+.t-timeline {
+  position: relative;
+  padding: 0 0 0 2.5rem;
+
+  &__list { list-style: none; margin: 0; padding: 0; }
+
+  &::before,
+  &__progress {
+    content: "";
+    position: absolute;
+    left: 11px;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    width: 2px;
+    background: var(--t-rule);
+  }
+  &__progress {
+    background: linear-gradient($terin-gold, $terin-royal);
+    transform-origin: top;
+    transform: scaleY(var(--progress, 1));
+  }
+  &__item { position: relative; padding-bottom: 2.25rem; &:last-child { padding-bottom: 0; } }
+  &__dot {
+    position: absolute;
+    left: -2.5rem;
+    top: 0.3rem;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--t-bg);
+    border: 2px solid $terin-gold;
+    box-shadow: 0 0 0 5px var(--t-bg);
+    &::after { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: $terin-gold; }
+  }
+  &__when { display: block; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--t-eyebrow); margin-bottom: 0.25rem; }
+  &__title { font-size: 1.25rem; margin-bottom: 0.4rem; }
+  &__text { margin: 0; color: var(--t-fg-muted); }
+}
+
+// ---------- Steps (numbered stepper) ----------
+.t-steps {
+  counter-reset: step;
+  display: grid;
+  gap: 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  @include media-breakpoint-up(lg) {
+    grid-template-columns: repeat(var(--steps, 5), 1fr);
+    gap: 0;
+  }
+
+  &__item {
+    position: relative;
+    counter-increment: step;
+    padding: 0 0 0 4rem;
+    min-height: 3rem;
+
+    @include media-breakpoint-up(lg) {
+      padding: 4.5rem 1.25rem 0 0;
+      &::after {
+        content: "";
+        position: absolute;
+        top: 1.5rem;
+        left: 3.5rem;
+        right: 0.5rem;
+        height: 2px;
+        background: repeating-linear-gradient(90deg, var(--t-accent) 0 6px, transparent 6px 12px);
+        opacity: 0.45;
+      }
+      &:last-child::after { display: none; }
+    }
+
+    &::before {
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 0;
+      display: grid;
+      place-items: center;
+      width: 3rem;
+      height: 3rem;
+      border-radius: 50%;
+      background: $terin-navy;
+      color: $terin-gold;
+      font-family: var(--t-font-display);
+      font-size: 1.25rem;
+      font-weight: 600;
+      .t-dark & { background: $terin-gold; color: $terin-navy; }
+    }
+    h3 { font-size: 1.0625rem; margin-bottom: 0.3rem; }
+    p { margin: 0; font-size: 0.9375rem; color: var(--t-fg-muted); }
+  }
+}
+
+// ---------- Accordion / FAQ ----------
+.t-accordion {
+  --bs-accordion-bg: transparent;
+  --bs-accordion-btn-bg: transparent;
+  --bs-accordion-border-width: 0;
+  --bs-accordion-btn-padding-x: 0;
+  --bs-accordion-btn-padding-y: 1.25rem;
+  --bs-accordion-body-padding-x: 0;
+  --bs-accordion-body-padding-y: 0;
+  --bs-accordion-btn-color: var(--t-heading);
+  --bs-accordion-active-color: var(--t-heading);
+  --bs-accordion-active-bg: transparent;
+
+  .accordion-item { border-bottom: 1px solid var(--t-rule); }
+  .accordion-button {
+    gap: 1rem;
+    font-weight: 700;
+    font-size: 1.0625rem;
+    box-shadow: none;
+    &::after {
+      // plus / minus marker
+      background-image: none;
+      content: "+";
+      display: grid;
+      place-items: center;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      border: 1px solid var(--t-rule);
+      font-family: var(--t-font-sans);
+      font-size: 1.25rem;
+      font-weight: 400;
+      line-height: 1;
+      transform: none !important;
+      transition: background-color $dur ease, color $dur ease;
+    }
+    &:not(.collapsed)::after { content: "–"; background: $terin-navy; color: $terin-gold; border-color: $terin-navy; }
+    &:focus-visible { outline: 3px solid var(--t-focus); outline-offset: 2px; }
+  }
+  .accordion-body { padding-bottom: 1.5rem; color: var(--t-fg-muted); max-width: 70ch; }
+}
+
+// ---------- Filter pills / tabs ----------
+.t-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &__btn {
+    min-height: 44px;
+    padding: 0.5rem 1.1rem;
+    border: 1px solid var(--t-rule);
+    border-radius: 50rem;
+    background: var(--t-surface);
+    color: var(--t-heading);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    transition: background-color $dur-fast ease, color $dur-fast ease, border-color $dur-fast ease;
+    &:hover { border-color: var(--t-accent); }
+    &[aria-pressed="true"],
+    &[aria-selected="true"],
+    &.active { background: $terin-navy; border-color: $terin-navy; color: $white; }
+    .t-dark & { background: transparent; color: $white; }
+    .t-dark &[aria-pressed="true"], .t-dark &[aria-selected="true"] { background: $terin-gold; color: $terin-navy; border-color: $terin-gold; }
+  }
+  @include media-breakpoint-down(md) {
+    &--scroll { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 0.25rem; margin-inline: -1rem; padding-inline: 1rem; &::-webkit-scrollbar { display: none; } }
+    &--scroll .t-pills__btn { white-space: nowrap; }
+  }
+}
+
+// ---------- CTA band ----------
+.t-cta-band {
+  position: relative;
+  padding: clamp(2.5rem, 5vw, 4rem);
+  border-radius: $radius-xl;
+  background: var(--t-dawn);
+  color: rgba(255, 255, 255, 0.86);
+  overflow: hidden;
+  isolation: isolate;
+  h2 { color: $white; margin-bottom: 0.75rem; }
+  .lead { color: rgba(255, 255, 255, 0.84); }
+  .t-cta-band__waves { position: absolute; left: -120px; bottom: -160px; width: 420px; opacity: 0.35; z-index: -1; }
+}
+
+// ---------- Icon feature list ----------
+.t-feature {
+  display: flex;
+  gap: 1rem;
+  &__icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    background: rgba($terin-royal, 0.08);
+    color: $terin-royal;
+    font-size: 1.3rem;
+    .t-dark & { background: rgba($terin-gold, 0.14); color: $terin-gold; }
+  }
+  h3 { font-size: 1.125rem; margin-bottom: 0.3rem; }
+  p { margin: 0; color: var(--t-fg-muted); font-size: 0.9875rem; }
+}
+
+// ---------- Breadcrumb & pagination ----------
+.breadcrumb { font-size: 0.875rem; }
+.pagination {
+  --bs-pagination-color: #{$terin-navy};
+  --bs-pagination-hover-color: #{$terin-navy};
+  --bs-pagination-hover-bg: #{$terin-parchment};
+  --bs-pagination-active-bg: #{$terin-navy};
+  --bs-pagination-active-border-color: #{$terin-navy};
+  --bs-pagination-focus-box-shadow: none;
+  gap: 0.4rem;
+  .page-link { min-width: 44px; min-height: 44px; display: grid; place-items: center; border-radius: 50% !important; font-weight: 700; }
+}

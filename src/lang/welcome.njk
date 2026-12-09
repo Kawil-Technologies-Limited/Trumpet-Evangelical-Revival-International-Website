@@ -1,0 +1,78 @@
+---
+pagination:
+  data: languages.built
+  size: 1
+  alias: lang
+  addAllPagesToCollections: true
+pageKey: home
+permalink: "/{{ lang.code }}/"
+---
+{%- set t = i18n[lang.code] %}{% set p = t.home %}
+<section class="t-section" aria-labelledby="w-about-title">
+  <div class="container">
+    <div class="row g-5 align-items-start">
+      <div class="col-lg-7">
+        <p class="t-eyebrow">{{ p.about.eyebrow }}</p>
+        <h2 id="w-about-title" data-split>{{ p.about.title }}</h2>
+        {%- for para in p.about.paras %}
+        <p class="{{ 'lead' if loop.first else '' }}">{{ para }}</p>
+        {%- endfor %}
+      </div>
+      <div class="col-lg-5">
+        <div class="t-glance">
+          <h2 class="h5">{% icon "clock" %} {{ p.meetingsTitle }}</h2>
+          <ul class="list-unstyled mb-0">
+            {%- for m in site.meetings %}
+            <li class="d-flex justify-content-between gap-3 py-2 border-bottom"><span>{{ t.meetings[m.label] or m.label }}</span><strong>{{ m.time }}</strong></li>
+            {%- endfor %}
+          </ul>
+          <p class="small text-slate mt-3 mb-0">{% icon "geo-alt" %} {{ site.contact.address }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="t-section t-parchment" aria-labelledby="w-next-title">
+  <div class="container">
+    <h2 id="w-next-title" class="visually-hidden">{{ t.ui.nav.knowJesus }}, {{ t.ui.nav.prayer }}</h2>
+    <div class="row g-4">
+      {%- set cards = [
+        { key: "knowJesus", icon: "heart", url: lang.code | langUrl("knowJesus", i18n), english: false },
+        { key: "prayer", icon: "chat-heart", url: lang.code | langUrl("prayer", i18n), english: false },
+        { key: "congregations", icon: "geo-alt", url: "/congregations/", english: true }
+      ] %}
+      {%- for c in cards %}{% set cd = p.cards[c.key] %}
+      <div class="col-md-4" data-animate="rise">
+        <article class="t-card is-link h-100">
+          <div class="t-card__body">
+            <span class="t-feature__icon">{% icon c.icon %}</span>
+            <h3 class="t-card__title"><a href="{{ c.url }}"{% if c.english %} hreflang="en"{% endif %}>{{ cd.title }}</a></h3>
+            <p class="t-card__text">{{ cd.text }}{% if c.english %} <span class="text-slate">({{ t.ui.inEnglish }})</span>{% endif %}</p>
+            <span class="t-card__foot t-link-arrow">{{ cd.cta }} {% icon "arrow-right" %}</span>
+          </div>
+        </article>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="t-section" aria-labelledby="w-contact-title">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-5">
+        <h2 id="w-contact-title" data-split>{{ p.contact.title }}</h2>
+        <p class="lead">{{ p.contact.text }}</p>
+        <a class="t-link-arrow" href="/" hreflang="en" lang="en-GB">{{ p.englishCta }} {% icon "arrow-right" %}</a>
+      </div>
+      <div class="col-lg-7">
+        <div class="t-connect__links">
+          <a class="t-connect__link" href="{{ site.contact.whatsapp | waHref('Hello TERIn, ') }}" target="_blank" rel="noopener"><span class="text-success">{% icon "whatsapp" %}</span><span>WhatsApp<small>{{ site.contact.whatsapp }}</small></span>{% icon "arrow-right", "t-icon-arrow" %}</a>
+          <a class="t-connect__link" href="{{ site.contact.phone | telHref }}"><span class="text-royal">{% icon "telephone" %}</span><span>{{ t.ui.call }}<small>{{ site.contact.phone }}</small></span>{% icon "arrow-right", "t-icon-arrow" %}</a>
+          <a class="t-connect__link" href="mailto:{{ site.contact.email }}"><span class="text-brass">{% icon "envelope" %}</span><span>{{ t.ui.email }}<small>{{ site.contact.email }}</small></span>{% icon "arrow-right", "t-icon-arrow" %}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

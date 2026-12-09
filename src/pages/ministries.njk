@@ -1,0 +1,136 @@
+---
+title: Ministries & Departments
+description: Every believer serves. Discover TERIn's departments — worship, youth, women, welfare, farming, planning, transport and fundraising — and find your place.
+hideFooterCta: true
+breadcrumb:
+  - label: Ministries
+hero:
+  eyebrow: Ministries
+  title: Every believer, a minister
+  photo: worship
+  lead: In every congregation, departments care for worship, people, livelihoods and the practical work of the church. All serve under the general supervision of the revival team leaders.
+  verse:
+    text: For the perfecting of the saints, for the work of the ministry, for the edifying of the body of Christ.
+    ref: Ephesians 4:12
+---
+{#- ================= INTRO ================= -#}
+<section class="t-section" aria-labelledby="min-intro-title">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6">
+        <p class="t-eyebrow">Serving together</p>
+        <h2 id="min-intro-title" data-split>Gifts given to build up the body</h2>
+        <p class="lead" data-animate="rise">Scripture teaches that all mature members are ministers. So in TERIn, gifted and devoted men and women serve in every part of church life, from leading worship to caring for the vulnerable and working the land.</p>
+        <p data-animate="rise">Each department has its own elected committee, and its leadership runs from the branch up to the regional assembly. Choose a department below to learn what it does and how to join.</p>
+      </div>
+      <div class="col-lg-6" data-animate="scale">
+        <div class="t-media t-media--wide">
+          {% photo photos.congregation, "(min-width: 992px) 50vw, 100vw", "", "lazy", 1.4545 %}
+          <div class="t-media__badge"><strong>8 departments</strong>Spiritual life, people, livelihood and service</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{#- ================= DEPARTMENTS (filterable) ================= -#}
+<section class="t-section t-parchment" aria-labelledby="depts-title" data-filter>
+  <div class="container">
+    <div class="t-section-head t-section-head--split">
+      <div>
+        <p class="t-eyebrow">Departments</p>
+        <h2 id="depts-title" data-split>Find your place</h2>
+      </div>
+      <div data-filter-bar hidden>
+        <ul class="t-pills t-pills--scroll" aria-label="Filter departments">
+          <li><button class="t-pills__btn" type="button" data-filter-btn="all" aria-pressed="true">All</button></li>
+          {%- for c in ministries.categories %}
+          <li><button class="t-pills__btn" type="button" data-filter-btn="{{ c.id }}" aria-pressed="false">{{ c.label }}</button></li>
+          {%- endfor %}
+        </ul>
+        <p class="visually-hidden" role="status" data-filter-status></p>
+      </div>
+    </div>
+    <div class="row g-4">
+      {%- for m in ministries.pages %}
+      <div class="col-md-6 col-lg-4" data-filter-item data-cat="{{ m.cat }}">
+        <article class="t-card t-ministry is-link">
+          <div class="t-card__media">
+            {% photo photos[m.photo], "(min-width: 992px) 33vw, (min-width: 768px) 50vw, 100vw", "", "lazy", 1.6 %}
+            <span class="t-ministry__icon" aria-hidden="true">{% icon m.icon %}</span>
+          </div>
+          <div class="t-card__body">
+            <span class="t-tag align-self-start">{% for c in ministries.categories %}{% if c.id == m.cat %}{{ c.label }}{% endif %}{% endfor %}</span>
+            <h3 class="t-card__title"><a href="/ministries/{{ m.slug }}/">{{ m.name }}</a></h3>
+            <p class="t-card__text">{{ m.short }}</p>
+            <span class="t-card__foot t-link-arrow">Learn more {% icon "arrow-right" %}</span>
+          </div>
+        </article>
+      </div>
+      {%- endfor %}
+      {%- for s in ministries.service %}
+      <div class="col-md-6 col-lg-4" data-filter-item data-cat="service" id="{{ s.id }}">
+        <div class="t-service">
+          <span class="t-feature__icon">{% icon s.icon %}</span>
+          <span class="t-tag mb-2">Service</span>
+          <h3>{{ s.name }}</h3>
+          <p>{{ s.text }}</p>
+          {%- if s.link %}<a class="t-link-arrow" href="{{ s.link.url }}">{{ s.link.label }} {% icon "arrow-right" %}</a>{% endif %}
+        </div>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+{#- ================= INSTITUTIONS TO COME ================= -#}
+<section class="t-section" aria-labelledby="inst-title">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-5 order-lg-2">
+        <p class="t-eyebrow">Looking ahead</p>
+        <h2 id="inst-title" data-split>Institutions to come</h2>
+        <p class="lead" data-animate="rise">The constitution provides for health centres and for nursery, primary and secondary schools, so that care and Christian education grow alongside the church.</p>
+        <a class="btn btn-primary" href="/outreach/" data-animate="rise">Outreach &amp; impact {% icon "arrow-right", "t-icon-arrow" %}</a>
+      </div>
+      <div class="col-lg-7 order-lg-1">
+        <div class="row g-3">
+          <div class="col-sm-6" data-animate="rise">
+            <div class="t-service">
+              <span class="t-feature__icon">{% icon "mortarboard" %}</span>
+              <h3>Christian schools</h3>
+              <p class="mb-0">Nursery, primary and secondary schools centred on God's Word.</p>
+            </div>
+          </div>
+          <div class="col-sm-6" data-animate="rise">
+            <div class="t-service">
+              <span class="t-feature__icon">{% icon "heart-pulse" %}</span>
+              <h3>Health centres</h3>
+              <p class="mb-0">Dispensaries, clinics and maternity care for members and neighbours.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{#- ================= CTA ================= -#}
+<section class="t-section pt-0" aria-labelledby="min-cta-title">
+  <div class="container">
+    <div class="t-cta-band t-dark" data-animate="scale">
+      <div class="t-rays" aria-hidden="true"></div>
+      {% set cls = "t-cta-band__waves t-waves--pulse" %}{% include "svg/waves.njk" %}
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-7">
+          <p class="t-eyebrow">Serve with us</p>
+          <h2 id="min-cta-title">Join a department</h2>
+          <p class="lead mb-0">Tell us where you would like to serve, and a department leader will contact you.</p>
+        </div>
+        <div class="col-lg-5 d-flex flex-wrap gap-3 justify-content-lg-end">
+          <a class="btn btn-gold btn-lg t-wave" href="/get-involved/">Get involved {% icon "arrow-right", "t-icon-arrow" %}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,89 @@
+---
+title: News & Devotionals
+description: Revival news, weekly devotionals, testimonies and announcements from TERIn congregations across Uganda and beyond.
+hideFooterCta: true
+breadcrumb:
+  - label: News
+hero:
+  eyebrow: News & devotionals
+  title: Declare His glory
+  photo: congregation
+  lead: Reports of what God is doing in our congregations, devotionals to feed your faith, and announcements for the whole TERIn family.
+  verse:
+    text: Declare his glory among the heathen, his wonders among all people.
+    ref: Psalm 96:3
+---
+{%- set all = collections.newsList %}
+{%- set feat = all | findBy("data.featured", true) or all[0] %}
+
+{#- ================= FEATURED ================= -#}
+{%- if feat %}
+{%- set fd = feat.data %}
+{%- set fcat = catalog.newsCategories[fd.category] %}
+<section class="t-section" aria-labelledby="feat-title">
+  <div class="container">
+    <article class="t-story-feature">
+      <div class="t-story-feature__media">{% media fd, photos, "(min-width: 992px) 55vw, 100vw", 1.5, "eager" %}</div>
+      <div class="t-story-feature__body">
+        <p class="t-eyebrow">Featured</p>
+        <span class="t-tag align-self-start">{% icon fcat.icon %}{{ fcat.label }}</span>
+        <h2 id="feat-title" class="t-story-feature__title"><a href="{{ feat.url }}">{{ fd.title }}</a></h2>
+        <p class="lead">{{ fd.summary }}</p>
+        <div class="t-card__meta"><span>{% icon "calendar-event" %}{{ feat.date | readableDate }}</span><span>{% icon "clock" %}{{ feat.content | readingTime }}</span>{% if fd.sample %}<span class="t-tbc">sample article</span>{% endif %}</div>
+        <span class="t-link-arrow mt-3" aria-hidden="true">Read more {% icon "arrow-right" %}</span>
+      </div>
+    </article>
+  </div>
+</section>
+{%- endif %}
+
+{#- ================= ALL STORIES ================= -#}
+<section class="t-section t-parchment" id="stories" aria-labelledby="stories-title" data-facets data-page-size="9" data-noun="story|stories" data-facets-url>
+  <div class="container">
+    <div class="t-section-head t-section-head--split">
+      <div>
+        <p class="t-eyebrow">Latest</p>
+        <h2 id="stories-title" data-split>News and devotionals</h2>
+      </div>
+      <div class="form-floating t-facets__search-sm" data-facets-tools hidden>
+        <input class="form-control" id="n-q" type="search" placeholder="Search" data-facet="q" autocomplete="off">
+        <label for="n-q">Search news</label>
+      </div>
+    </div>
+    <div class="t-facets__pills mb-3" data-facets-tools data-facet-group="cat" role="group" aria-label="Category" hidden>
+      <button class="t-pills__btn" type="button" data-value="" aria-pressed="true">All</button>
+      {%- for key, c in catalog.newsCategories %}
+      <button class="t-pills__btn" type="button" data-value="{{ key }}" aria-pressed="false">{% icon c.icon %}{{ c.label }}</button>
+      {%- endfor %}
+    </div>
+    <p class="t-facets__status" role="status" data-facets-status></p>
+
+    <div class="row g-4">
+      {%- for a in all %}
+      <div class="col-md-6 col-lg-4 t-facet-cell">{% set showTime = true %}{% include "partials/article-card.njk" %}</div>
+      {%- endfor %}
+      <div class="col-md-6 col-lg-4 t-facet-cell">
+        <article class="t-testimony-ph h-100" data-item data-f-cat="testimony" data-f-q="testimonies testimony">
+          {% icon "chat-quote" %}
+          <div>
+            <h3>Testimonies will be shared here</h3>
+            <p>Members' own stories of what God has done, in their words and published only with their written permission. <a href="/prayer/#pray">Send a praise report</a>.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+    <div class="t-finder__empty mt-3" data-facets-empty hidden>
+      <p class="mb-2">Nothing matches that search yet.</p>
+      <button class="btn btn-sm btn-outline-royal" type="button" data-facets-reset>Show everything</button>
+    </div>
+    <div class="text-center mt-4"><button class="btn btn-outline-royal" type="button" data-facets-more hidden>Show more stories</button></div>
+  </div>
+</section>
+
+{#- ================= VERSE OF THE WEEK ================= -#}
+<section class="t-section" aria-labelledby="votw-title">
+  <div class="container">
+    {% set votwId = "votw-title" %}{% include "partials/votw.njk" %}
+    <p class="mt-4 mb-0"><a class="t-link-arrow" href="/devotionals/">All weekly devotionals {% icon "arrow-right" %}</a></p>
+  </div>
+</section>

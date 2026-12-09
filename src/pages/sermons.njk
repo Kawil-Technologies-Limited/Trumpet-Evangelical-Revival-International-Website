@@ -1,0 +1,184 @@
+---
+title: Sermons & Bible Teachings
+description: Watch, listen to or read TERIn sermons and Bible teachings, searchable by series, speaker and book of the Bible. Listen-only audio saves data.
+hideFooterCta: true
+breadcrumb:
+  - label: Sermons
+hero:
+  eyebrow: Sermons & teachings
+  title: Faith cometh by hearing
+  photo: speaker
+  lead: Messages preached in TERIn congregations, to watch, to listen to on low data, or to read and discuss at home.
+  verse:
+    text: So then faith cometh by hearing, and hearing by the word of God.
+    ref: Romans 10:17
+---
+{%- set all = collections.sermonList %}
+{%- set latest = all[0] %}
+
+{#- ================= LATEST ================= -#}
+{%- if latest %}
+{%- set ld = latest.data %}
+{%- set lseries = catalog.sermonSeries[ld.series] %}
+{%- set lvid = ld.youtube | youtubeId %}
+<section class="t-section" id="latest" aria-labelledby="latest-title">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-7">
+        <div class="t-video">
+          <button class="t-video__btn{% if not lvid %} t-video__btn--poster{% endif %}" type="button" data-video="{{ lvid }}" data-title="{{ ld.title }}">
+            {%- if lvid %}
+            <img src="https://i.ytimg.com/vi/{{ lvid }}/hqdefault.jpg" width="480" height="360" alt="" loading="lazy" decoding="async">
+            {%- else %}
+            {%- set pTitle = ld.title %}{% set pSeries = lseries.title %}{% set pSpeaker = ld.speaker %}{% set pTone = lseries.tone %}
+            {% include "partials/poster.njk" %}
+            {%- endif %}
+            <span class="t-video__play" aria-hidden="true">{% icon "play-fill" %}</span>
+            <span class="t-video__label">{% icon "youtube" %} {{ "Watch now" if lvid else "Video coming soon" }}<span class="visually-hidden">: {{ ld.title }}</span></span>
+          </button>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <p class="t-eyebrow">Latest message</p>
+        <p class="mb-2"><span class="t-tag">{{ lseries.title }}{% if ld.part %} · Part {{ ld.part }}{% endif %}</span></p>
+        <h2 id="latest-title">{{ ld.title }}</h2>
+        <ul class="t-meta-list">
+          <li>{% icon "person" %}{{ ld.speaker }}{% if ld.speakerRole %}, {{ ld.speakerRole }}{% endif %}</li>
+          <li>{% icon "calendar-event" %}{{ latest.date | evDate }}</li>
+          <li>{% icon "book" %}{{ ld.scripture | join(" · ") }}</li>
+          {%- if ld.duration %}<li>{% icon "clock" %}{{ ld.duration }}</li>{% endif %}
+        </ul>
+        <p class="lead">{{ ld.summary }}{% if ld.sample %} <span class="t-tbc">sample sermon</span>{% endif %}</p>
+        <div class="d-flex flex-wrap gap-2">
+          <a class="btn btn-primary" href="{{ latest.url }}">{% icon "journal-text" %} Notes &amp; questions</a>
+          {%- if ld.audio %}<a class="btn btn-outline-royal" href="{{ latest.url }}#listen">{% icon "headphones" %} Listen only</a>{% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+{#- ================= LIBRARY ================= -#}
+<section class="t-section t-parchment" id="library" aria-labelledby="lib-title" data-facets data-page-size="6" data-noun="message|messages" data-facets-url>
+  <div class="container">
+    <div class="t-section-head">
+      <p class="t-eyebrow">Library</p>
+      <h2 id="lib-title" data-split>Find a message</h2>
+      <p class="lead mb-0">Search by title, speaker or passage, or filter by series and book of the Bible.</p>
+    </div>
+
+    <div class="t-facets t-facets--grid" data-facets-tools hidden>
+      <div class="form-floating t-facets__search">
+        <input class="form-control" id="s-q" type="search" placeholder="Search" data-facet="q" autocomplete="off">
+        <label for="s-q">Search sermons</label>
+      </div>
+      <div class="form-floating">
+        <select class="form-select" id="s-series" data-facet="series">
+          <option value="">All series</option>
+          {%- for key, se in catalog.sermonSeries %}<option value="{{ key }}">{{ se.title }}</option>{% endfor %}
+        </select>
+        <label for="s-series">Series</label>
+      </div>
+      <div class="form-floating">
+        <select class="form-select" id="s-speaker" data-facet="speaker">
+          <option value="">All speakers</option>
+          {%- for sp in all | pluck("data.speaker") | uniq | sort %}<option value="{{ sp | slugify }}">{{ sp }}</option>{% endfor %}
+        </select>
+        <label for="s-speaker">Speaker</label>
+      </div>
+      <div class="form-floating">
+        <select class="form-select" id="s-book" data-facet="book">
+          <option value="">Any book</option>
+          {%- for b in all | pluck("data.book") | uniq %}<option value="{{ b | slugify }}">{{ b }}</option>{% endfor %}
+        </select>
+        <label for="s-book">Book of the Bible</label>
+      </div>
+      <div class="t-facets__pills" data-facet-group="format" role="group" aria-label="Format">
+        <button class="t-pills__btn" type="button" data-value="" aria-pressed="true">All</button>
+        <button class="t-pills__btn" type="button" data-value="video" aria-pressed="false">{% icon "play-circle" %}Video</button>
+        <button class="t-pills__btn" type="button" data-value="audio" aria-pressed="false">{% icon "headphones" %}Audio</button>
+        <button class="t-pills__btn" type="button" data-value="notes" aria-pressed="false">{% icon "journal-text" %}Notes</button>
+      </div>
+    </div>
+    <p class="t-facets__status" role="status" data-facets-status></p>
+
+    <div class="row g-4">
+      {%- for s in all %}
+      <div class="col-md-6 col-lg-4 t-facet-cell">{% include "partials/sermon-card.njk" %}</div>
+      {%- endfor %}
+    </div>
+    <div class="t-finder__empty mt-3" data-facets-empty hidden>
+      <p class="mb-2">No message matches that search yet.</p>
+      <button class="btn btn-sm btn-outline-royal" type="button" data-facets-reset>Show all messages</button>
+    </div>
+    <div class="text-center mt-4"><button class="btn btn-outline-royal" type="button" data-facets-more hidden>Show more messages</button></div>
+  </div>
+</section>
+
+{#- ================= SERIES ================= -#}
+<section class="t-section" id="series" aria-labelledby="series-title">
+  <div class="container">
+    <div class="t-section-head">
+      <p class="t-eyebrow">Series</p>
+      <h2 id="series-title" data-split>Teaching series</h2>
+      <p class="lead mb-0">Messages that build on one another, week by week.</p>
+    </div>
+    <div class="t-rail t-rail--lg-grid" tabindex="0" role="region" aria-label="Teaching series, scroll sideways">
+      <ul class="t-rail__track list-unstyled m-0">
+        {%- for key, se in catalog.sermonSeries %}
+        {%- set count = (all | where("data.series", key)).length %}
+        <li class="t-rail__item">
+          <a class="t-series t-series--{{ se.tone }}" href="/sermons/?series={{ key }}#library">
+            <span class="t-series__count">{{ count }} {{ "message" if count == 1 else "messages" }}</span>
+            <h3>{{ se.title }}</h3>
+            <p>{{ se.text }}</p>
+            <span class="t-link-arrow">View the series {% icon "arrow-right" %}</span>
+          </a>
+        </li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+{#- ================= SUBSCRIBE ================= -#}
+<section class="t-section t-section--dawn t-dark" aria-labelledby="sub-title">
+  <div class="t-rays" aria-hidden="true"></div>
+  <div class="container position-relative">
+    <div class="t-section-head">
+      <p class="t-eyebrow">Never miss a message</p>
+      <h2 id="sub-title" data-split>Listen wherever you are</h2>
+      <p class="lead mb-0">New sermons are shared each week.</p>
+    </div>
+    <div class="row g-3">
+      <div class="col-md-4">
+        {%- if site.social.youtube %}<a class="t-channel" href="{{ site.social.youtube }}" target="_blank" rel="noopener">{% icon "youtube" %}<span><strong>YouTube</strong><small>Watch every sermon</small></span></a>
+        {%- else %}<div class="t-channel">{% icon "youtube" %}<span><strong>YouTube</strong><small>Channel coming soon</small></span></div>{% endif %}
+      </div>
+      <div class="col-md-4">
+        {%- if site.social.whatsappChannel %}<a class="t-channel" href="{{ site.social.whatsappChannel }}" target="_blank" rel="noopener">{% icon "whatsapp" %}<span><strong>WhatsApp Channel</strong><small>New messages each week</small></span></a>
+        {%- else %}<div class="t-channel">{% icon "whatsapp" %}<span><strong>WhatsApp Channel</strong><small>Coming soon</small></span></div>{% endif %}
+      </div>
+      <div class="col-md-4">
+        <a class="t-channel" href="#podcast">{% icon "broadcast" %}<span><strong>Audio podcast</strong><small>Every sermon in your podcast app</small></span></a>
+      </div>
+    </div>
+
+    <div class="t-podcast" id="podcast">
+      <div class="t-podcast__cover">{% image "src/public/podcast/cover.jpg", "TERIn Sermons and Teachings podcast cover", "(min-width: 768px) 200px, 140px", "lazy", "", [200, 400] %}</div>
+      <div class="t-podcast__body">
+        <h3 class="h4">Listen as a podcast</h3>
+        <p>Every sermon as audio in your podcast app. It uses little data, and you can download on Wi-Fi to listen later.</p>
+        <div class="t-podcast__apps">
+          {%- if site.social.applePodcasts %}<a class="btn btn-gold" href="{{ site.social.applePodcasts }}" target="_blank" rel="noopener">{% icon "apple" %} Apple Podcasts</a>
+          {%- else %}<span class="btn btn-outline-light disabled" aria-disabled="true">{% icon "apple" %} Apple Podcasts <span class="t-tbc">soon</span></span>{% endif %}
+          {%- if site.social.spotify %}<a class="btn btn-gold" href="{{ site.social.spotify }}" target="_blank" rel="noopener">{% icon "spotify" %} Spotify</a>
+          {%- else %}<span class="btn btn-outline-light disabled" aria-disabled="true">{% icon "spotify" %} Spotify <span class="t-tbc">soon</span></span>{% endif %}
+          <button class="btn btn-outline-light" type="button" data-copy="{{ site.url }}/podcast.xml" data-copy-label="Podcast link">{% icon "link-45deg" %} Copy the podcast link</button>
+        </div>
+        <p class="t-podcast__hint">Other apps (Pocket Casts, AntennaPod, Podcast Addict): choose "Add by URL" and paste the podcast link.</p>
+      </div>
+    </div>
+  </div>
+</section>

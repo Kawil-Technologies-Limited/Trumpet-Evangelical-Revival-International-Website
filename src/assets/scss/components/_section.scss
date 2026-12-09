@@ -1,0 +1,58 @@
+// Sections alternate white → parchment → navy so each reads as a new scene.
+
+.t-section {
+  position: relative;
+  padding: var(--t-section-space) 0;
+  background: var(--t-bg);
+
+  &--tight { padding: clamp(3rem, 5vw, 5rem) 0; }
+  &.t-parchment { background: $terin-parchment; }
+  &.t-dark { background: $terin-navy; }
+  &--dawn, &.t-section--dawn { background: var(--t-dawn); }
+  &--clip { overflow: hidden; }
+}
+
+.t-section-head {
+  max-width: 760px;
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+
+  h2 { margin-bottom: 1rem; }
+  .lead { margin-bottom: 0; }
+
+  &--center {
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+    .t-eyebrow { justify-content: center; }
+    .t-eyebrow::after {
+      content: "";
+      width: 1.75rem;
+      height: 2px;
+      border-radius: 2px;
+      background: currentColor;
+      opacity: 0.8;
+    }
+  }
+
+  &--split {
+    max-width: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    > div { max-width: 680px; }
+    // Let a sideways-scrolling filter bar shrink to the screen instead of widening the row
+    > * { min-width: 0; }
+    > [data-filter-bar] { max-width: 100%; }
+  }
+}
+
+// Dividers
+.t-rule {
+  height: 1px;
+  border: 0;
+  background: var(--t-rule);
+  opacity: 1;
+  margin: 0;
+}

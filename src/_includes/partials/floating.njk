@@ -1,0 +1,7 @@
+<aside class="t-float" aria-label="Quick actions"{{ chromeLang | safe }}>
+  <button class="t-totop" type="button" data-totop aria-label="Back to top">
+    <svg class="t-totop__ring" viewBox="0 0 48 48" aria-hidden="true"><circle class="t-totop__track" cx="24" cy="24" r="22"/><circle class="t-totop__bar" cx="24" cy="24" r="22"/></svg>
+    {% icon "arrow-up" %}
+  </button>
+  <a class="t-whatsapp" href="{{ site.contact.whatsapp | waHref('Hello TERIn, ') }}" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp (opens WhatsApp)">{% icon "whatsapp" %}</a>
+</aside>

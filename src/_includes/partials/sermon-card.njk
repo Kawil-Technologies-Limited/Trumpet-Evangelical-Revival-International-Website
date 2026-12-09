@@ -1,0 +1,22 @@
+{#- Sermon card. Needs: s (from collections.sermonList), catalog, photos -#}
+{%- set sc_d = s.data %}
+{%- set sc_series = catalog.sermonSeries[sc_d.series] %}
+{%- set sc_vid = sc_d.youtube | youtubeId %}
+<article class="t-card t-sermon{% if not sc_vid %} t-sermon--poster{% endif %}" data-item data-f-q="{{ [sc_d.title, sc_d.speaker, sc_d.scripture | join(' '), sc_d.topics | join(' '), sc_series.title] | join(' ') | lower }}" data-f-series="{{ sc_d.series }}" data-f-speaker="{{ sc_d.speaker | slugify }}" data-f-book="{{ sc_d.book | slugify }}" data-f-format="{{ 'video' if sc_d.youtube }} {{ 'audio' if sc_d.audio }} notes"{% if sc_d.sample %} data-sample{% endif %}>
+  <div class="t-card__media">
+    {%- if sc_vid %}
+    <img src="https://i.ytimg.com/vi/{{ sc_vid }}/hqdefault.jpg" width="480" height="360" alt="" loading="lazy" decoding="async">
+    {%- else %}
+    {%- set pTitle = sc_d.title %}{% set pSeries = sc_series.title %}{% set pSpeaker = sc_d.speaker %}{% set pTone = sc_series.tone %}
+    {% include "partials/poster.njk" %}
+    {%- endif %}
+    <span class="t-play" aria-hidden="true">{% icon "play-fill" %}</span>
+    {%- if sc_d.duration %}<span class="t-sermon__dur"><span class="visually-hidden">Length </span>{{ sc_d.duration }}</span>{% endif %}
+  </div>
+  <div class="t-card__body">
+    <span class="t-tag align-self-start">{{ sc_series.title }}{% if sc_d.part %} · Part {{ sc_d.part }}{% endif %}</span>
+    <h3 class="t-card__title"><a href="{{ s.url }}">{{ sc_d.title }}</a></h3>
+    <div class="t-card__meta"><span>{% icon "person" %}{{ sc_d.speaker }}</span><span>{% icon "calendar-event" %}{{ s.date | shortDate }}</span></div>
+    <p class="t-sermon__ref mb-0">{{ sc_d.scripture | join(" · ") }}</p>
+  </div>
+</article>

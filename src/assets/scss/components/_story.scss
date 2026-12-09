@@ -1,0 +1,302 @@
+// =========================================================
+// About / Beliefs / Know Jesus components (Phase 1)
+// =========================================================
+
+// ---------- Identity chips ----------
+.t-identity { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+.t-identity li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1rem;
+  border-radius: 50rem;
+  background: $terin-navy;
+  color: $white;
+  font-size: 0.875rem;
+  font-weight: 700;
+  .t-icon { color: $terin-gold; }
+}
+
+// ---------- Mission / vision cards ----------
+.t-mv {
+  position: relative;
+  height: 100%;
+  padding: clamp(2rem, 4vw, 3rem);
+  border-radius: $radius-xl;
+  overflow: hidden;
+  isolation: isolate;
+  h2 { font-size: clamp(1.75rem, 1rem + 1.8vw, 2.5rem); margin-bottom: 1rem; }
+  p.t-mv__text { font-family: var(--t-font-display); font-size: clamp(1.25rem, 1rem + 0.8vw, 1.6rem); line-height: 1.4; margin-bottom: 1.25rem; }
+  &--dark { background: var(--t-dawn); color: $white; h2, .t-mv__text { color: $white; } }
+  &--light { background: $terin-parchment; border: 1px solid $terin-parchment-2; .t-mv__text { color: $terin-navy; } }
+  .t-waves { position: absolute; right: -120px; bottom: -140px; width: 380px; opacity: 0.3; z-index: -1; }
+}
+
+// ---------- Objective cards ----------
+.t-objective {
+  position: relative;
+  height: 100%;
+  padding: 1.75rem 1.5rem 1.5rem;
+  border-radius: $radius-lg;
+  border: 1px solid var(--t-rule);
+  background: var(--t-surface);
+  counter-increment: objective;
+  transition: transform 0.5s $ease-out, box-shadow 0.5s $ease-out;
+  &:hover { transform: translateY(-4px); box-shadow: $shadow; }
+  &::before {
+    content: counter(objective, decimal-leading-zero);
+    position: absolute;
+    top: 1.25rem;
+    right: 1.5rem;
+    font-family: var(--t-font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--t-eyebrow);
+  }
+  .t-feature__icon { margin-bottom: 1.1rem; }
+  h3 { font-size: 1.1875rem; margin-bottom: 0.4rem; }
+  p { color: var(--t-fg-muted); font-size: 0.9875rem; margin-bottom: 0.75rem; }
+  .t-ref { margin-top: 0; }
+}
+.t-objectives { counter-reset: objective; }
+
+// ---------- First-century grid ----------
+.t-fc {
+  display: grid;
+  gap: 1px;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.12);
+  @include media-breakpoint-up(md) { grid-template-columns: repeat(2, 1fr); }
+  &__item {
+    padding: 1.75rem;
+    background: $terin-navy;
+    .t-icon { font-size: 1.5rem; color: $terin-gold; margin-bottom: 0.9rem; }
+    h3 { color: $white; font-size: 1.1875rem; margin-bottom: 0.35rem; }
+    p { margin: 0; color: rgba(255, 255, 255, 0.78); }
+  }
+}
+
+// ---------- Beliefs: navigator + articles ----------
+.t-beliefs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); // lets the phone chapter bar scroll instead of widening the page
+  gap: 2.5rem;
+  @include media-breakpoint-up(lg) { grid-template-columns: 260px minmax(0, 1fr); gap: 4rem; }
+}
+.t-belief-nav {
+  @include media-breakpoint-up(lg) { position: sticky; top: calc(#{$header-h} + 1.5rem); align-self: start; }
+  @include media-breakpoint-down(lg) {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    margin-inline: -1rem;
+    padding: 0.75rem 1rem;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid $terin-line;
+  }
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    counter-reset: bn;
+    @include media-breakpoint-down(lg) { display: flex; gap: 0.5rem; overflow-x: auto; scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
+  }
+  li { counter-increment: bn; }
+  a {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 0.75rem;
+    border-radius: $radius-sm;
+    color: $terin-slate;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    text-decoration: none;
+    white-space: nowrap;
+    &::before {
+      content: counter(bn);
+      display: grid;
+      place-items: center;
+      width: 26px;
+      height: 26px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      border: 1px solid $terin-line;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    &:hover { color: $terin-navy; background: $terin-parchment; }
+    &.is-active { color: $terin-navy; background: $terin-parchment; &::before { background: $terin-navy; border-color: $terin-navy; color: $terin-gold; } }
+    @include media-breakpoint-down(lg) { border: 1px solid $terin-line; border-radius: 50rem; padding: 0.4rem 0.9rem 0.4rem 0.45rem; }
+  }
+}
+.t-belief {
+  scroll-margin-top: 110px;
+  padding-bottom: 3rem;
+  margin-bottom: 3rem;
+  border-bottom: 1px solid $terin-line;
+  &:last-child { border-bottom: 0; margin-bottom: 0; }
+  &__head { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.25rem; }
+  &__num { font-family: var(--t-font-display); font-size: 1rem; font-weight: 600; color: $terin-brass; }
+  h2 { font-size: clamp(1.75rem, 1rem + 2vw, 2.5rem); margin: 0; }
+  &__summary { font-size: 1.1875rem; line-height: 1.6; color: $terin-ink; max-width: 62ch; }
+  .t-scripture { margin: 1.5rem 0; }
+  &__full { font-size: 0.9375rem; color: $terin-slate; max-width: 68ch; }
+  &__toggle { padding: 0; border: 0; background: none; }
+}
+
+// ---------- Christian living ----------
+.t-living {
+  height: 100%;
+  padding: 1.75rem;
+  border-radius: $radius-lg;
+  background: $white;
+  border: 1px solid $terin-parchment-2;
+  .t-feature__icon { margin-bottom: 1rem; }
+  h3 { font-size: 1.125rem; margin-bottom: 0.4rem; }
+  p { color: $terin-slate; font-size: 0.9875rem; margin-bottom: 0.75rem; }
+}
+
+// ---------- Gospel scenes (Know Jesus) ----------
+.t-scenes {
+  display: grid;
+  gap: 2rem;
+  @include media-breakpoint-up(lg) { grid-template-columns: 1fr 1fr; gap: 5rem; }
+
+  &__visual {
+    display: none;
+    @include media-breakpoint-up(lg) {
+      display: block;
+      position: sticky;
+      top: calc(50vh - 240px);
+      align-self: start;
+      height: 480px;
+    }
+  }
+  &__progress {
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-family: var(--t-font-display);
+    font-size: 1rem;
+    color: $terin-mist;
+    span { font-size: 3rem; color: $terin-gold; font-weight: 600; margin-right: 0.25rem; }
+  }
+}
+.t-scene-visual {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transform: scale(0.94);
+  transition: opacity 0.7s ease, transform 0.9s $ease-out;
+  &.is-active { opacity: 1; transform: none; }
+  &__orb {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 40%, rgba($terin-gold, 0.35), rgba($terin-gold, 0) 65%);
+    color: $terin-gold;
+    font-size: 6.5rem;
+    .t-waves { position: absolute; inset: -20%; width: 140%; height: 140%; opacity: 0.4; }
+    .t-dove { width: 220px; }
+  }
+}
+.t-scene-step {
+  padding: 2rem 0;
+  @include media-breakpoint-up(lg) { min-height: 70vh; display: flex; flex-direction: column; justify-content: center; padding: 0; opacity: 0.35; transition: opacity 0.6s ease; }
+  &.is-active { opacity: 1; }
+  html:not(.motion-ok) & { opacity: 1; }
+  &__num { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba($terin-gold, 0.6); color: $terin-gold; font-family: var(--t-font-display); font-weight: 600; margin-bottom: 1.25rem; }
+  &__icon { display: inline-grid; place-items: center; width: 64px; height: 64px; margin-bottom: 1rem; border-radius: 50%; background: rgba($terin-gold, 0.15); color: $terin-gold; font-size: 1.75rem; @include media-breakpoint-up(lg) { display: none; } }
+  h3 { font-family: var(--t-font-display); font-weight: 600; font-size: clamp(1.75rem, 1rem + 2vw, 2.6rem); color: $white; margin-bottom: 1rem; }
+  p { font-size: 1.125rem; color: rgba(255, 255, 255, 0.84); max-width: 34rem; }
+  blockquote {
+    margin: 1.5rem 0 0;
+    padding-left: 1.25rem;
+    border-left: 2px solid $terin-gold;
+    max-width: 34rem;
+    p { font-family: var(--t-font-display); font-style: italic; font-size: 1.1875rem; color: $white; margin: 0; }
+    cite { display: block; margin-top: 0.5rem; font-style: normal; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: $terin-gold; }
+  }
+}
+
+// ---------- Prayer card ----------
+.t-prayer {
+  position: relative;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: clamp(2rem, 5vw, 3.5rem);
+  border-radius: $radius-xl;
+  background:
+    radial-gradient(120% 80% at 0% 0%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 60%),
+    $terin-parchment;
+  border: 1px solid $terin-parchment-2;
+  box-shadow: $shadow;
+  text-align: center;
+  p.t-prayer__text { font-family: var(--t-font-display); font-style: italic; font-size: clamp(1.25rem, 1rem + 1vw, 1.6rem); line-height: 1.55; color: $terin-navy; }
+  &__amen { display: inline-block; margin-top: 0.5rem; font-family: var(--t-font-display); font-weight: 600; font-size: 1.5rem; color: $terin-brass; }
+}
+
+// ---------- Response form panel ----------
+.t-respond {
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border-radius: $radius-xl;
+  background: $white;
+  box-shadow: $shadow-lg;
+  color: $terin-ink;
+  // A light card inside a dark section: reset the context so fields, chips and links read correctly
+  --t-heading: #{$terin-navy};
+  --t-focus: #{$terin-royal};
+  --t-fg: #{$terin-ink};
+  --t-fg-muted: #{$terin-slate};
+  --t-accent: #{$terin-royal};
+  --t-rule: #{$terin-line};
+  --t-surface: #{$white};
+  --bs-body-color: #{$terin-ink};
+  --bs-emphasis-color: #{$terin-navy};
+  --bs-border-color: #{$terin-line};
+}
+.t-choice {
+  display: grid;
+  gap: 0.75rem;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  legend { font-weight: 700; color: $terin-navy; margin-bottom: 0.75rem; font-size: 1rem; }
+  input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  label {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 1rem 1.1rem;
+    border: 1.5px solid #c9ced8;
+    border-radius: $radius;
+    cursor: pointer;
+    font-weight: 700;
+    color: $terin-navy;
+    transition: border-color $dur-fast ease, background-color $dur-fast ease;
+    .t-icon { font-size: 1.25rem; color: $terin-royal; }
+    small { display: block; font-weight: 500; color: $terin-slate; }
+    &:hover { border-color: $terin-royal; }
+  }
+  input:checked + label { border-color: $terin-royal; background: rgba($terin-royal, 0.06); box-shadow: inset 0 0 0 1px $terin-royal; }
+  input:focus-visible + label { outline: 3px solid $terin-royal; outline-offset: 2px; }
+}
+
+// ---------- Reading plan ----------
+.t-plan {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+  li { display: flex; gap: 1rem; align-items: baseline; padding: 0.6rem 0; border-bottom: 1px dashed $terin-line; }
+  b { flex-shrink: 0; width: 3.5rem; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: $terin-brass; }
+}

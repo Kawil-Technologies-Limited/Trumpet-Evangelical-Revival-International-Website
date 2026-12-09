@@ -1,0 +1,276 @@
+{
+  "albums": [
+    {
+      "id": "gulu-crusade-2026",
+      "title": "Gulu Revival Crusade",
+      "date": "2026-08-23",
+      "type": "crusade",
+      "place": "Laroo, Gulu City",
+      "report": "/news/hundreds-respond-at-gulu-crusade/",
+      "photos": [
+        {
+          "photo": "crowd",
+          "caption": "The crowd on the final evening"
+        },
+        {
+          "ph": "Evening preaching",
+          "caption": "Preaching the gospel each evening"
+        },
+        {
+          "ph": "Altar call",
+          "caption": "Responding to the gospel"
+        },
+        {
+          "ph": "Prayer for the sick",
+          "caption": "The intercessors praying with the sick"
+        },
+        {
+          "ph": "Baptism service",
+          "caption": "New believers baptised on Sunday",
+          "tone": "ocean"
+        },
+        {
+          "photo": "singer",
+          "caption": "Worship led by the Gulu choir"
+        }
+      ]
+    },
+    {
+      "id": "youth-skills-2026",
+      "title": "Youth Skills Workshop",
+      "date": "2026-10-03",
+      "type": "department",
+      "place": "Yot Kom, Kitgum",
+      "report": "/news/youth-skills-workshop/",
+      "photos": [
+        {
+          "photo": "speaker",
+          "caption": "Morning Bible study on diligent work"
+        },
+        {
+          "ph": "Tailoring class",
+          "caption": "Learning to use a sewing machine",
+          "tone": "royal"
+        },
+        {
+          "ph": "Phone repair",
+          "caption": "Phone repair session"
+        },
+        {
+          "ph": "Poultry keeping",
+          "caption": "Poultry keeping in practice",
+          "tone": "ocean"
+        },
+        {
+          "ph": "Bookkeeping",
+          "caption": "Simple records for small businesses"
+        }
+      ]
+    },
+    {
+      "id": "lira-mission-day-2026",
+      "title": "Lira Mission Day",
+      "date": "2026-09-12",
+      "type": "outreach",
+      "place": "Lira City East",
+      "photos": [
+        {
+          "ph": "Door-to-door visits",
+          "caption": "Visiting homes in Lira City East",
+          "tone": "royal"
+        },
+        {
+          "photo": "family",
+          "caption": "Praying with a family"
+        },
+        {
+          "ph": "Open-air meeting",
+          "caption": "The afternoon open-air meeting"
+        },
+        {
+          "ph": "Visiting the elderly",
+          "caption": "The Welfare department visiting the elderly",
+          "tone": "ocean"
+        }
+      ]
+    },
+    {
+      "id": "demonstration-farm-2026",
+      "title": "Harvest at the Demonstration Farm",
+      "date": "2026-07-27",
+      "type": "outreach",
+      "place": "Pandwong Division, Kitgum",
+      "report": "/news/harvest-at-the-demonstration-farm/",
+      "photos": [
+        {
+          "photo": "farmer",
+          "caption": "Bringing in the harvest"
+        },
+        {
+          "photo": "planting",
+          "caption": "Planting at the start of the season"
+        },
+        {
+          "photo": "grain",
+          "caption": "Grain drying before storage"
+        },
+        {
+          "photo": "motherFarm",
+          "caption": "Learning together at the farm"
+        }
+      ]
+    },
+    {
+      "id": "kitgum-crusade-2026",
+      "title": "Kitgum Regional Revival Crusade",
+      "date": "2026-05-17",
+      "type": "crusade",
+      "place": "Kitgum Public Grounds",
+      "photos": [
+        {
+          "ph": "Kitgum crusade",
+          "caption": "Gathering on the Kitgum Public Grounds"
+        },
+        {
+          "ph": "Praise and worship",
+          "caption": "Praise and worship",
+          "tone": "royal"
+        },
+        {
+          "ph": "Preaching the Word",
+          "caption": "Preaching the Word"
+        },
+        {
+          "ph": "Prayer line",
+          "caption": "Prayer at the close of the meeting",
+          "tone": "ocean"
+        }
+      ]
+    },
+    {
+      "id": "easter-convention-2026",
+      "title": "Easter Revival Convention 2026",
+      "date": "2026-04-05",
+      "type": "convention",
+      "place": "Yot Kom, Kitgum",
+      "report": "/news/easter-convention-2026-report/",
+      "photos": [
+        {
+          "photo": "worship",
+          "caption": "Resurrection morning worship"
+        },
+        {
+          "photo": "congregation",
+          "caption": "Delegations from every region"
+        },
+        {
+          "ph": "Department sessions",
+          "caption": "Departments meeting on Saturday",
+          "tone": "royal"
+        },
+        {
+          "ph": "Choirs",
+          "caption": "Choirs from several congregations"
+        },
+        {
+          "photo": "bible",
+          "caption": "Teaching from the Word"
+        }
+      ]
+    },
+    {
+      "id": "baptisms-2026",
+      "title": "Baptisms in 2026",
+      "date": "2026-03-01",
+      "type": "baptism",
+      "place": "Several congregations",
+      "photos": [
+        {
+          "ph": "Baptism",
+          "caption": "Baptism at Kitgum",
+          "tone": "ocean"
+        },
+        {
+          "ph": "Baptism candidates",
+          "caption": "Candidates being taught by the Worship department"
+        },
+        {
+          "ph": "After the baptism",
+          "caption": "Rejoicing after the baptism",
+          "tone": "royal"
+        }
+      ]
+    },
+    {
+      "id": "womens-day-2025",
+      "title": "Women's Fellowship Day",
+      "date": "2025-12-06",
+      "type": "department",
+      "place": "Kitgum Central",
+      "photos": [
+        {
+          "ph": "Women's fellowship",
+          "caption": "Women gathered for prayer",
+          "tone": "royal"
+        },
+        {
+          "ph": "Teaching session",
+          "caption": "Teaching on a godly home"
+        },
+        {
+          "ph": "Savings group",
+          "caption": "Starting a savings group",
+          "tone": "ocean"
+        }
+      ]
+    },
+    {
+      "id": "easter-convention-2025",
+      "title": "Easter Revival Convention 2025",
+      "date": "2025-04-20",
+      "type": "convention",
+      "place": "Yot Kom, Kitgum",
+      "photos": [
+        {
+          "ph": "Easter convention 2025",
+          "caption": "Easter Sunday service"
+        },
+        {
+          "photo": "chapel",
+          "caption": "The meeting place at Yot Kom"
+        },
+        {
+          "ph": "Easter choir",
+          "caption": "The convention choir",
+          "tone": "royal"
+        }
+      ]
+    }
+  ],
+  "videos": [
+    {
+      "title": "Called to Be a Trumpet (full sermon)",
+      "youtube": "https://youtu.be/XXXXXXXXXXX",
+      "date": "2026-09-27",
+      "duration": "44:12"
+    },
+    {
+      "title": "Gulu Revival Crusade highlights",
+      "youtube": "https://youtu.be/XXXXXXXXXXX",
+      "date": "2026-08-25",
+      "duration": "6:30"
+    },
+    {
+      "title": "Easter Revival Convention 2026",
+      "youtube": "https://youtu.be/XXXXXXXXXXX",
+      "date": "2026-04-08",
+      "duration": "12:05"
+    },
+    {
+      "title": "Youth Skills Workshop",
+      "youtube": "https://youtu.be/XXXXXXXXXXX",
+      "date": "2026-10-06",
+      "duration": "4:15"
+    }
+  ]
+}

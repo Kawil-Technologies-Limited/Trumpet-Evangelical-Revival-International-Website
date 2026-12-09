@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.11ty-vite/
+.cache/
+.DS_Store
+*.log
+
+# Local environment and Netlify CLI
+.env
+.env.*
+.netlify/

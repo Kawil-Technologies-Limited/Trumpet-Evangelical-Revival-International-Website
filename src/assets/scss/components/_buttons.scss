@@ -1,0 +1,121 @@
+// =========================================================
+// Buttons. Gold = main call to action on dark; royal = on light.
+// .t-wave adds the "trumpet" sound-wave ripple on hover.
+// =========================================================
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  min-height: 48px;
+  .t-icon { font-size: 1.05em; transition: transform $dur $ease-out; }
+  &:hover .t-icon-arrow { transform: translateX(4px); }
+  &:hover { transform: translateY(-2px); }
+  &:active { transform: translateY(0) scale(0.98); }
+}
+.btn-sm { min-height: 44px; }
+.btn-lg { min-height: 56px; }
+
+// Gold (navy text: 9.7:1)
+.btn-gold {
+  --bs-btn-color: #{$terin-navy};
+  --bs-btn-bg: #{$terin-gold};
+  --bs-btn-border-color: #{$terin-gold};
+  --bs-btn-hover-color: #{$terin-navy};
+  --bs-btn-hover-bg: #{$terin-amber};
+  --bs-btn-hover-border-color: #{$terin-amber};
+  --bs-btn-active-color: #{$terin-navy};
+  --bs-btn-active-bg: #{$terin-amber};
+  --bs-btn-active-border-color: #{$terin-amber};
+  box-shadow: 0 10px 24px -12px rgba($terin-amber, 0.9);
+  &:hover { box-shadow: 0 16px 30px -12px rgba($terin-amber, 0.95); }
+}
+
+.btn-primary {
+  --bs-btn-hover-bg: #{$terin-navy};
+  --bs-btn-hover-border-color: #{$terin-navy};
+  --bs-btn-active-bg: #{$terin-navy};
+  box-shadow: 0 10px 24px -14px rgba($terin-royal, 0.9);
+}
+
+// Outline on dark backgrounds
+.btn-outline-light {
+  --bs-btn-color: #fff;
+  --bs-btn-border-color: rgba(255, 255, 255, 0.55);
+  --bs-btn-hover-color: #{$terin-navy};
+  --bs-btn-hover-bg: #fff;
+  --bs-btn-hover-border-color: #fff;
+  --bs-btn-active-color: #{$terin-navy};
+  --bs-btn-active-bg: #fff;
+  backdrop-filter: blur(4px);
+}
+
+// Outline on light backgrounds
+.btn-outline-royal {
+  --bs-btn-color: #{$terin-royal};
+  --bs-btn-border-color: #{rgba($terin-royal, 0.45)};
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #{$terin-royal};
+  --bs-btn-hover-border-color: #{$terin-royal};
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #{$terin-navy};
+}
+
+// Text link with a moving arrow
+.t-link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 700;
+  color: var(--t-accent);
+  text-decoration: none;
+  .t-icon { transition: transform $dur $ease-out; }
+  &:hover { color: var(--t-accent); text-decoration: underline; .t-icon { transform: translateX(4px); } }
+}
+
+// Sound-wave ripple: two rings expand from the button on hover/focus
+.t-wave {
+  position: relative;
+  isolation: isolate;
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    border: 2px solid currentColor;
+    opacity: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+  &.btn-gold::before,
+  &.btn-gold::after { border-color: $terin-gold; }
+  &:hover::before,
+  &:focus-visible::before { animation: t-wave 1.4s $ease-out infinite; }
+  &:hover::after,
+  &:focus-visible::after { animation: t-wave 1.4s $ease-out 0.45s infinite; }
+}
+@keyframes t-wave {
+  0% { opacity: 0.6; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.35, 1.7); }
+}
+
+// Play button (sermons, videos)
+.t-play {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border: 0;
+  border-radius: 50%;
+  background: $terin-gold;
+  color: $terin-navy;
+  font-size: 1.5rem;
+  box-shadow: 0 0 0 10px rgba($terin-gold, 0.25);
+  transition: transform $dur $ease-out, box-shadow $dur ease;
+  .t-icon { margin-left: 3px; }
+  &:hover { transform: scale(1.06); box-shadow: 0 0 0 16px rgba($terin-gold, 0.2); }
+}

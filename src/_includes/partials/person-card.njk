@@ -1,0 +1,14 @@
+{#- One leader. Needs: p { name, role, office, photo, vacant, duty }, pTone ("navy" | "royal"), pSizes.
+    A photo uploaded in the admin (Settings → Leaders and photos) replaces the placeholder. No titles (Article 9). -#}
+{%- set pPhoto %}{% if p.photo and not p.vacant %}{% upload p.photo, p.name, pSizes or "(min-width: 992px) 25vw, 50vw" %}{% endif %}{% endset %}
+<article class="t-person{% if p.vacant %} t-person--vacant{% endif %}{% if pCompact %} t-person--compact{% endif %}">
+  <div class="t-person__photo">
+    {%- if p.vacant %}
+    <span class="t-person__vacant">{% icon "person" %}</span>
+    {%- elif pPhoto | trim %}{{ pPhoto | safe }}
+    {%- else %}{% ph "600x600", p.name, pTone or "navy" %}{% endif %}
+  </div>
+  <h3 class="t-person__name">{{ p.name or "Vacant" }}</h3>
+  <p class="t-person__role">{{ p.role }}{% if p.office %}<span class="t-person__office">{{ p.office }}</span>{% endif %}</p>
+  {%- if p.duty %}<p class="t-person__duty">{{ p.duty }}</p>{% endif %}
+</article>

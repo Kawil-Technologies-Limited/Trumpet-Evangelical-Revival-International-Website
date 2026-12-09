@@ -1,0 +1,128 @@
+// =========================================================
+// Signature motifs: light rays (the sun), sound-wave rings
+// (the trumpet), wireframe globe, dove line drawing, parchment.
+// =========================================================
+
+// Soft gold beams from the top right
+.t-rays {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: -60%;
+    right: -30%;
+    width: 140%;
+    aspect-ratio: 1;
+    background: repeating-conic-gradient(
+      from 200deg at 70% 30%,
+      rgba(240, 192, 88, 0.16) 0deg 4deg,
+      rgba(240, 192, 88, 0) 4deg 13deg
+    );
+    -webkit-mask-image: radial-gradient(closest-side at 70% 30%, #000 0%, rgba(0, 0, 0, 0.5) 45%, transparent 75%);
+    mask-image: radial-gradient(closest-side at 70% 30%, #000 0%, rgba(0, 0, 0, 0.5) 45%, transparent 75%);
+    animation: t-rays-turn 120s linear infinite;
+    transform-origin: 70% 30%;
+    will-change: transform;
+  }
+  &::after {
+    // sun glow
+    content: "";
+    position: absolute;
+    top: -18%;
+    right: -8%;
+    width: 46%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 214, 120, 0.55) 0%, rgba(240, 192, 88, 0.18) 35%, rgba(240, 192, 88, 0) 70%);
+    filter: blur(8px);
+  }
+}
+@keyframes t-rays-turn { to { transform: rotate(360deg); } }
+html.save-data .t-rays::before { animation: none; }
+
+// Sound-wave rings — HTML rings so the pulse runs on the GPU (transform + opacity only)
+:where(.t-waves) { position: relative; } // low specificity, so positioned placements (hero, CTA band) win
+.t-waves {
+  display: block;
+  aspect-ratio: 1;
+  color: $terin-gold;
+  pointer-events: none;
+  > span {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+  }
+  > span:nth-child(1) { width: 30%; height: 30%; border-width: 1.5px; }
+  > span:nth-child(2) { width: 52.5%; height: 52.5%; border-width: 1.25px; }
+  > span:nth-child(3) { width: 75%; height: 75%; }
+  > span:nth-child(4) { width: 98%; height: 98%; opacity: 0.75; }
+  &--pulse > span { animation: t-ring 4.8s $ease-out infinite; opacity: 0; will-change: transform, opacity; }
+  &--pulse > span:nth-child(2) { animation-delay: 1.2s; }
+  &--pulse > span:nth-child(3) { animation-delay: 2.4s; }
+  &--pulse > span:nth-child(4) { animation-delay: 3.6s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .t-waves--pulse > span { animation: none !important; opacity: 0.55; }
+}
+html.save-data .t-waves--pulse > span { animation: none; opacity: 0.55; }
+@keyframes t-ring {
+  0% { opacity: 0; transform: scale(0.4); }
+  20% { opacity: 0.7; }
+  100% { opacity: 0; transform: scale(1.15); }
+}
+
+// Wireframe globe
+.t-globe-wire {
+  color: currentColor;
+  ellipse, circle, path, line { fill: none; stroke: currentColor; stroke-width: 1; vector-effect: non-scaling-stroke; }
+}
+
+// Dove line drawing — JS animates stroke-dashoffset
+.t-dove {
+  color: $terin-gold;
+  path { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+}
+
+// Wave divider between sections
+.t-divider-waves {
+  display: block;
+  width: 100%;
+  height: 48px;
+  color: $terin-parchment-2;
+  path { fill: none; stroke: currentColor; stroke-width: 1.5; }
+}
+
+// Placeholder media (until TERIn supplies real photos)
+.t-ph {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(80% 70% at 85% 10%, rgba(240, 192, 88, 0.35), transparent 60%),
+    linear-gradient(150deg, $terin-navy-2, $terin-royal 70%, $terin-ocean);
+  color: rgba(255, 255, 255, 0.55);
+
+  &--warm { background: radial-gradient(90% 80% at 20% 0%, rgba(255, 255, 255, 0.5), transparent 60%), linear-gradient(150deg, $terin-gold, $terin-amber 60%, $terin-brass); color: rgba($terin-navy, 0.45); }
+  &--ocean { background: radial-gradient(80% 70% at 85% 10%, rgba(255, 255, 255, 0.25), transparent 60%), linear-gradient(150deg, $terin-ocean-deep, $terin-ocean 60%, $terin-mist); }
+  &--parch { background: linear-gradient(150deg, $terin-parchment, $terin-parchment-2); color: rgba($terin-brass, 0.6); }
+
+  > .t-icon { font-size: 2.5rem; }
+  &__label {
+    position: absolute;
+    left: 0.75rem;
+    bottom: 0.6rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+}

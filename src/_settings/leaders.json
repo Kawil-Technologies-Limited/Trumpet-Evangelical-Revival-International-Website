@@ -1,0 +1,27 @@
+{
+  "executive": [
+    { "role": "Chairperson", "office": "", "name": "Issingoma Stephen", "photo": "" },
+    { "role": "Vice Chairperson", "office": "", "name": "Okema David Thecoster", "photo": "" },
+    { "role": "General Secretary", "office": "", "name": "Okello Joseph", "photo": "" },
+    { "role": "Vice Secretary", "office": "", "name": "", "photo": "" },
+    { "role": "Treasurer", "office": "", "name": "Ngabiroc Janaro", "photo": "" },
+    { "role": "Advisor", "office": "Chaplain General", "name": "Otema James", "photo": "" },
+    { "role": "Advisor", "office": "", "name": "John Christopher Ekwaro", "photo": "" },
+    { "role": "Advisor", "office": "", "name": "Janan Ejem", "photo": "" }
+  ],
+  "cpc": [
+    { "role": "Chairperson", "name": "Okello George", "photo": "" },
+    { "role": "Vice Chairperson", "name": "Omara Peter", "photo": "" },
+    { "role": "Secretary", "name": "Ongeimungu William", "photo": "" },
+    { "role": "Vice Secretary", "name": "", "photo": "" }
+  ],
+  "regional": [
+    { "region": "acholi", "name": "Cengenge Charles", "phone": "", "photo": "" },
+    { "region": "lango", "name": "Atoo Vincent", "phone": "", "photo": "" },
+    { "region": "bunyoro", "name": "Tinka Patrick", "phone": "", "photo": "" },
+    { "region": "west-nile", "name": "Benard Openjuru", "phone": "", "photo": "" },
+    { "region": "madi", "name": "Terezina Ojaa", "phone": "", "photo": "" },
+    { "region": "drc", "name": "Urochi Jangali", "phone": "", "photo": "" },
+    { "region": "south-sudan", "name": "", "phone": "", "photo": "" }
+  ]
+}

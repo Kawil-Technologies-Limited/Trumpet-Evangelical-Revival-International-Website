@@ -1,0 +1,121 @@
+// =========================================================
+// Mega menu panels (desktop). Disclosure pattern: a button
+// toggles .is-open; Esc and outside clicks close it.
+// =========================================================
+
+.t-menu__item { position: static; }
+
+.t-mega {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  padding: 0 0 1.5rem;
+  visibility: hidden;
+  opacity: 0;
+  transform: translate3d(0, -10px, 0);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.35s $ease-out, visibility 0s linear 0.35s;
+
+  &.is-open {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    transition: opacity 0.25s ease, transform 0.35s $ease-out, visibility 0s;
+  }
+
+  &__panel {
+    --t-focus: #{$terin-royal};
+    display: grid;
+    grid-template-columns: 0.9fr 1.6fr 1fr;
+    gap: 2rem;
+    margin-top: 0.5rem;
+    padding: 2rem;
+    border-radius: $radius-lg;
+    background: $white;
+    color: $terin-ink;
+    box-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.55);
+  }
+
+  &__intro {
+    padding-right: 1rem;
+    border-right: 1px solid $terin-line;
+    h2 {
+      margin-bottom: 0.75rem;
+      font-size: 1.75rem;
+      color: $terin-navy;
+    }
+    p { margin: 0; color: $terin-slate; font-size: 0.9375rem; line-height: 1.6; }
+  }
+
+  &__links {
+    display: grid;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    align-content: start;
+    &.is-columns { grid-template-columns: 1fr 1fr; }
+  }
+
+  &__link {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+    padding: 0.8rem 0.9rem;
+    border-radius: $radius;
+    color: $terin-navy;
+    text-decoration: none;
+    transition: background-color $dur-fast ease;
+
+    &:hover,
+    &:focus-visible {
+      background: $terin-parchment;
+      text-decoration: none;
+      .t-mega__icon { background: $terin-royal; color: $white; }
+      .t-mega__title .t-icon { transform: translateX(3px); opacity: 1; }
+    }
+  }
+  &__icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: rgba($terin-royal, 0.08);
+    color: $terin-royal;
+    font-size: 1.1rem;
+    transition: background-color $dur-fast ease, color $dur-fast ease;
+  }
+  &__title {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-weight: 700;
+    font-size: 0.9875rem;
+    line-height: 1.3;
+    .t-icon { font-size: 0.8rem; opacity: 0; transition: transform $dur $ease-out, opacity $dur ease; }
+  }
+  &__text { display: block; margin-top: 0.15rem; font-size: 0.875rem; color: $terin-slate; line-height: 1.45; }
+
+  &__feature {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 220px;
+    padding: 1.5rem;
+    overflow: hidden;
+    border-radius: $radius;
+    background: var(--t-dawn);
+    color: $white;
+    isolation: isolate;
+
+    .t-eyebrow { margin-bottom: 0.5rem; }
+    h3 { font-family: var(--t-font-display); font-size: 1.6rem; font-weight: 600; color: $white; margin-bottom: 0.4rem; }
+    p { font-size: 0.9375rem; color: rgba(255, 255, 255, 0.82); margin-bottom: 1rem; }
+    .t-waves { position: absolute; top: -40px; right: -60px; width: 260px; z-index: -1; opacity: 0.5; }
+  }
+}

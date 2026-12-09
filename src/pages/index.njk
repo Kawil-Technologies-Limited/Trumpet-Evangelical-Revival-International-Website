@@ -1,0 +1,376 @@
+---
+translationKey: home
+layout: layouts/base.njk
+title: Home
+fullTitle: TERIn — Trumpet Evangelical Revival International
+hideFooterCta: true
+description: A Christ-centred revival fellowship of 7,000+ members, based in Lira, Uganda, calling all people to Jesus Christ. Find a Revival Camp and hear the Word.
+---
+{%- set outreach = [
+  { title: "Evangelism", icon: "megaphone", tone: "", text: "Crusades, conventions, mission days and personal witnessing to our neighbours.", photo: "Crusade crowd" },
+  { title: "Christian education", icon: "mortarboard", tone: "ocean", text: "Working towards a Christian school centred on God's Word, from nursery to secondary.", photo: "Children learning" },
+  { title: "Health & care", icon: "heart-pulse", tone: "warm", text: "Caring for the sick, elderly, widows, orphans and persons with disabilities.", photo: "Care visit" },
+  { title: "Livelihoods", icon: "basket2", tone: "ocean", text: "Farming, youth enterprise and women's empowerment for self-reliant families.", photo: "Harvest" }
+] -%}
+
+{#- ================= 1. HERO ================= -#}
+<section class="t-hero t-dark" aria-labelledby="hero-title">
+  <div class="t-rays" aria-hidden="true"></div>
+  <div class="container t-hero__inner">
+    {#- The trumpet, TERIn's symbol: sounding over the globe (desktop) or above the title (phones) -#}
+    <div class="t-hero__trumpet" aria-hidden="true">
+      <div class="t-horn">
+        <span class="t-horn__glow"></span>
+        <span class="t-horn__blast"><i></i><i></i><i></i></span>
+        <div class="t-horn__body">
+          {% image "src/assets/img/brand/trumpet.png", "", "(min-width: 992px) 30vw, 58vw", "eager", "t-horn__img", [360, 560, 785] %}
+          <span class="t-horn__shine" style="--t-horn-mask: url('{% imageUrl "src/assets/img/brand/trumpet.png", 560, "webp" %}')"></span>
+        </div>
+      </div>
+    </div>
+    <div class="t-hero__copy">
+      <p class="t-eyebrow t-intro" style="--d:0ms">Trumpet Evangelical Revival International</p>
+      <h1 id="hero-title" class="t-hero__title t-intro-title t-intro-title--accent-last">{{ "The Trumpet Has Sounded" | splitWords | safe }}</h1>
+      <p class="lead t-intro" style="--d:420ms">A call to true and sincere Godliness, pointing all people to Jesus Christ the Saviour and to what He commands His followers to do.</p>
+      <div class="t-hero__ctas t-intro" style="--d:560ms">
+        <a class="btn btn-gold btn-lg t-wave" href="/know-jesus/">Know Jesus {% icon "arrow-right", "t-icon-arrow" %}</a>
+        <a class="btn btn-outline-light btn-lg" href="/congregations/">Find a Congregation</a>
+      </div>
+      <p class="t-hero__verse t-intro" style="--d:700ms">God is love <span>1 John 4:8</span></p>
+    </div>
+    <div class="t-hero__visual" data-globe-wrap aria-hidden="true">
+      {% set cls = "t-hero__waves t-waves--pulse" %}{% include "svg/waves.njk" %}
+      <div class="t-hero__glow"></div>
+      {% set cls = "t-hero__wire" %}{% include "svg/globe.njk" %}
+      <span class="t-hero__pin"></span>
+      <canvas class="t-hero__canvas" data-globe data-lat="{{ terin.hq.lat }}" data-lng="{{ terin.hq.lng }}" width="600" height="600"></canvas>
+    </div>
+  </div>
+  <a class="t-hero__scroll" href="#welcome">Scroll</a>
+</section>
+
+{#- ================= 2. SCRIPTURE RIBBON ================= -#}
+<div class="t-ribbon" role="region" aria-label="Scripture">
+  <div class="t-ribbon__track">
+    <ul class="t-ribbon__list">
+      {%- for v in terin.ribbon %}<li class="t-ribbon__item">{{ v.text }} <cite>{{ v.ref }}</cite></li>{% endfor %}
+    </ul>
+    <ul class="t-ribbon__list" aria-hidden="true">
+      {%- for v in terin.ribbon %}<li class="t-ribbon__item">{{ v.text }} <cite>{{ v.ref }}</cite></li>{% endfor %}
+    </ul>
+  </div>
+</div>
+
+{#- ================= 3. WELCOME ================= -#}
+<section class="t-section" id="welcome" aria-labelledby="welcome-title">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6 order-lg-2">
+        <p class="t-eyebrow">Welcome</p>
+        <h2 id="welcome-title" data-split>One family, one purpose: true revival in Christ</h2>
+        <p class="lead" data-animate="rise">Trumpet Evangelical Revival International (TERIn) brings congregations together under one purpose: to revive and strengthen the spiritual life of every believer, and to point all people to Jesus Christ.</p>
+        <p data-animate="rise">We are non-governmental, non-political and non-tribal. Brethren from every walk of life gather to worship God, to learn His Word and to carry the gospel to their neighbours.</p>
+        <a class="t-link-arrow" href="/about/" data-animate="rise">Who we are {% icon "arrow-right" %}</a>
+      </div>
+      <div class="col-lg-6 order-lg-1" data-animate="scale">
+        <div class="t-media">
+          <div class="t-ph" data-parallax="0.06">
+            <span class="text-center">{% icon "camera" %}<span class="t-ph__label t-ph__label--center">Photo needed: congregation in worship</span></span>
+          </div>
+          <div class="t-media__badge"><strong>God Is Love</strong>Every visitor is welcome. Come as you are.</div>
+        </div>
+      </div>
+    </div>
+    <div class="t-pillars">
+      <article class="t-pillar" data-animate="rise">
+        <span class="t-feature__icon">{% icon "music-note-beamed" %}</span>
+        <h3>Worship</h3>
+        <p>Praise and thanksgiving to the true God: Father, Son and Holy Spirit.</p>
+        <span class="t-ref">Hebrews 13:15</span>
+      </article>
+      <article class="t-pillar" data-animate="rise">
+        <span class="t-feature__icon">{% icon "book" %}</span>
+        <h3>Teach the Word</h3>
+        <p>Grounding every believer in Scripture for the work of the ministry.</p>
+        <span class="t-ref">Ephesians 4:12</span>
+      </article>
+      <article class="t-pillar" data-animate="rise">
+        <span class="t-feature__icon">{% icon "megaphone" %}</span>
+        <h3>Spread the Gospel</h3>
+        <p>Witnessing to our neighbours, near and far, as one body.</p>
+        <span class="t-ref">Matthew 28:19</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+{#- ================= 4. MISSION & VISION (scroll scene) ================= -#}
+<section class="t-mission t-dark" data-mission-scene aria-labelledby="mission-title">
+  <div class="t-rays" aria-hidden="true"></div>
+  <div class="container">
+    <h2 id="mission-title" class="t-eyebrow">Our mission</h2>
+    <p class="t-mission__text">{{ site.mission | scrubWords | safe }}</p>
+    <div class="t-mission__vision" data-scene-vision>
+      <p class="t-eyebrow">Our vision</p>
+      <p>{{ site.vision }}</p>
+      <span class="t-ref">2 Timothy 3:16–17</span>
+    </div>
+  </div>
+</section>
+
+{#- ================= 5. CORE VALUES RAIL ================= -#}
+<section class="t-section t-parchment t-hscroll" data-hscroll aria-labelledby="values-title">
+  <div class="container">
+    <div class="t-section-head t-section-head--split">
+      <div>
+        <p class="t-eyebrow">Core values</p>
+        <h2 id="values-title" data-split>Five values, one Lord</h2>
+      </div>
+      <span class="t-rail-hint" aria-hidden="true">{% icon "arrow-left-right" %} Scroll to explore</span>
+    </div>
+    <div class="t-rail" data-hscroll-track tabindex="0" role="region" aria-label="Core values, scroll sideways">
+      <ul class="t-rail__track list-unstyled m-0">
+        {%- for v in terin.values %}
+        <li class="t-rail__item">
+          <article class="t-value">
+            <span class="t-value__num" data-num="0{{ loop.index }}" aria-hidden="true"></span>
+            <span class="t-value__icon">{% icon v.icon %}</span>
+            <h3>{{ v.name }}</h3>
+            <p>{{ v.text }}</p>
+            <p class="t-value__verse mb-0">“{{ v.verse }}” <span class="d-block t-ref mt-1">{{ v.ref }}</span></p>
+          </article>
+        </li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+{#- ================= 6. MINISTRIES BENTO ================= -#}
+<section class="t-section" aria-labelledby="ministries-title">
+  <div class="container">
+    <div class="t-section-head t-section-head--split">
+      <div>
+        <p class="t-eyebrow">Ministries</p>
+        <h2 id="ministries-title" data-split>Every believer, a minister</h2>
+        <p class="lead mb-0">Eight departments serve the congregation and the community. There is a place for you.</p>
+      </div>
+      <a class="btn btn-outline-royal" href="/ministries/">All departments {% icon "arrow-right", "t-icon-arrow" %}</a>
+    </div>
+    <div class="t-bento">
+      {%- for d in terin.departments %}
+      <a class="t-bento__tile{% if d.size %} t-bento__tile--{{ d.size }}{% endif %}" href="{{ '/ministries/' + d.slug + '/' if d.slug else '/ministries/' }}" data-animate="scale">
+        <span class="t-ph{% if d.tone %} t-ph--{{ d.tone }}{% endif %}" aria-hidden="true">{% icon d.icon %}</span>
+        <h3>{{ d.name }} {% icon "arrow-right", "t-icon-arrow" %}</h3>
+        <p>{{ d.text }}</p>
+      </a>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+{#- ================= 7. REACH ================= -#}
+<section class="t-section t-section--dawn t-dark t-reach" aria-labelledby="reach-title">
+  {% set cls = "t-reach__globe" %}{% include "svg/globe.njk" %}
+  <div class="container">
+    <div class="t-section-head">
+      <p class="t-eyebrow">Our reach</p>
+      <h2 id="reach-title" data-split>From Uganda to the nations</h2>
+      <p class="lead mb-0">One family across Uganda, the DR Congo and South Sudan: regions, districts, divisions and branches united under the Central Assembly, with Revival Camps for worship in every division.</p>
+    </div>
+    {%- set rc = terin.reach %}
+    {%- set stats = [
+      { n: rc.members, suffix: "+", label: "Members" },
+      { n: congregations.regions.length, label: "Regions" },
+      { n: rc.districts, label: "Districts" },
+      { n: rc.divisions, label: "Divisions" },
+      { n: rc.branches, label: "Branches" },
+      { n: rc.countries, label: "Countries" }
+    ] | selectattr("n") %}
+    <div class="row g-4 t-reach__stats">
+      {%- for st in stats %}
+      <div class="col-6 col-md-4 col-lg"><div class="t-stat"><span class="t-stat__num" data-counter="{{ st.n }}"{% if st.suffix %} data-suffix="{{ st.suffix }}"{% endif %}>{{ st.n | numberFormat }}{{ st.suffix }}</span><span class="t-stat__label">{{ st.label }}</span></div></div>
+      {%- endfor %}
+    </div>
+    <ul class="t-reach__regions" aria-label="Our regions">
+      {%- for r in congregations.regions %}<li>{{ r.name | replace(" Region", "") }}</li>{% endfor %}
+    </ul>
+    <p class="t-reach__hq">{% icon "geo-alt-fill" %} Head office: {{ terin.hq.place }}</p>
+    <div class="mt-3"><a class="btn btn-gold" href="/congregations/">Find a Revival Camp {% icon "arrow-right", "t-icon-arrow" %}</a></div>
+  </div>
+</section>
+
+{#- ================= 8. KNOW JESUS BAND ================= -#}
+<section class="t-kj-band t-dark" aria-labelledby="kj-title">
+  {% set cls = "t-waves--pulse" %}{% include "svg/waves.njk" %}
+  <div class="container">
+    {% set cls = "" %}{% set draw = true %}{% include "svg/dove.njk" %}{% set draw = false %}
+    <p class="t-eyebrow t-eyebrow--plain justify-content-center">God is love</p>
+    <h2 id="kj-title" data-split>Have you found peace with God?</h2>
+    <p class="lead" data-animate="rise">Whoever you are, whatever you have done, God is calling you home. Jesus Christ died for your sins and rose again, so that you may have peace with God and everlasting life.</p>
+    <div class="d-flex flex-wrap justify-content-center gap-3" data-animate="rise">
+      <a class="btn btn-gold btn-lg t-wave" href="/know-jesus/">Begin With Jesus {% icon "arrow-right", "t-icon-arrow" %}</a>
+      <a class="btn btn-outline-light btn-lg" href="/prayer/">Ask for prayer</a>
+    </div>
+  </div>
+</section>
+
+{#- ================= 9. LATEST SERMONS ================= -#}
+<section class="t-section" aria-labelledby="sermons-title">
+  <div class="container">
+    <div class="t-section-head t-section-head--split">
+      <div>
+        <p class="t-eyebrow">Sermons & teachings</p>
+        <h2 id="sermons-title" data-split>Hear the Word</h2>
+        <p class="lead mb-0">Watch, listen on low data, or read the notes. <span class="t-tbc">sample sermons</span></p>
+      </div>
+      <a class="btn btn-outline-royal" href="/sermons/">All sermons {% icon "arrow-right", "t-icon-arrow" %}</a>
+    </div>
+    <div class="t-rail t-rail--lg-grid" tabindex="0" role="region" aria-label="Latest sermons, scroll sideways">
+      <ul class="t-rail__track list-unstyled m-0">
+        {%- for s in collections.sermonList | limit(3) %}
+        <li class="t-rail__item">{% include "partials/sermon-card.njk" %}</li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+{#- ================= 9b. VERSE OF THE WEEK (from the latest devotional) ================= -#}
+<section class="t-section pt-0" aria-labelledby="home-votw-title">
+  <div class="container">
+    {% set votwId = "home-votw-title" %}{% include "partials/votw.njk" %}
+  </div>
+</section>
+
+{#- ================= 10. UPCOMING EVENTS ================= -#}
+<section class="t-section t-parchment" aria-labelledby="events-title">
+  <div class="container">
+    <div class="t-section-head t-section-head--split">
+      <div>
+        <p class="t-eyebrow">Upcoming</p>
+        <h2 id="events-title" data-split>Gather with us</h2>
+        <p class="lead mb-0">Assemblies, conventions, conferences and mission days across our regions.{% if collections.upcomingEvents | where("data.sample", true) | length %} <span class="t-tbc">sample dates</span>{% endif %}</p>
+      </div>
+      <a class="btn btn-outline-royal" href="/events/">All events {% icon "arrow-right", "t-icon-arrow" %}</a>
+    </div>
+    <div class="row g-3 g-lg-4">
+      {%- for ev in collections.upcomingEvents | limit(3) %}
+      {%- set he = ev.data %}
+      <div class="col-lg-4" data-animate="rise" data-starts="{{ he.start | isoOffset }}" data-ends="{{ (he.end or he.start) | isoOffset }}">
+        <article class="t-event h-100">
+          {%- set hb = he.start | evBadge(he.tbc) %}
+          <div class="t-event__date{% if he.tbc == 'date' %} t-event__date--month{% endif %}" aria-hidden="true"><span class="d">{{ hb.d }}</span><span class="m">{{ hb.m }}</span></div>
+          <div>
+            <span class="t-tag mb-2">{{ catalog.eventTypes[he.category].label }}</span>
+            <h3 class="t-event__title"><a href="{{ ev.url }}">{{ he.title }}</a></h3>
+            <p class="t-event__meta"><span class="visually-hidden">Date: {{ he.start | evRange(he.end, he.tbc) }}.</span><span>{% icon "clock" %}{{ he.start | evTimeRange(he.end, he.tbc) }}</span><span>{% icon "geo-alt" %}{{ he.venue.name }}</span></p>
+          </div>
+        </article>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+{#- ================= 11. OUTREACH & IMPACT ================= -#}
+<section class="t-section" aria-labelledby="outreach-title">
+  <div class="container">
+    <div class="t-section-head t-section-head--center">
+      <p class="t-eyebrow">Outreach & impact</p>
+      <h2 id="outreach-title" data-split>Faith that serves</h2>
+      <p class="lead">“Let your light so shine before men, that they may see your good works, and glorify your Father which is in heaven.” <span class="t-ref d-inline-block ms-1">Matthew 5:16</span></p>
+    </div>
+    <div class="row g-4">
+      {%- for o in outreach %}
+      <div class="col-sm-6 col-lg-3" data-animate="rise">
+        <article class="t-card is-link">
+          <div class="t-card__media">
+            <span class="t-ph{% if o.tone %} t-ph--{{ o.tone }}{% endif %}" aria-hidden="true">{% icon o.icon %}<span class="t-ph__label">Photo needed: {{ o.photo }}</span></span>
+          </div>
+          <div class="t-card__body">
+            <h3 class="t-card__title"><a href="/outreach/">{{ o.title }}</a></h3>
+            <p class="t-card__text">{{ o.text }}</p>
+          </div>
+        </article>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+{#- ================= 13. GIVE BAND ================= -#}
+<section class="t-section pt-0" aria-labelledby="give-title">
+  <div class="container">
+    <div class="t-cta-band t-dark" data-animate="scale">
+      <div class="t-rays" aria-hidden="true"></div>
+      {% set cls = "t-cta-band__waves t-waves--pulse" %}{% include "svg/waves.njk" %}
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-8">
+          <p class="t-eyebrow">Support the Lord's work</p>
+          <h2 id="give-title">Give cheerfully</h2>
+          <p class="lead mb-2">“Every man according as he purposeth in his heart, so let him give; not grudgingly, or of necessity: for God loveth a cheerful giver.” <span class="t-ref d-inline-block ms-1">2 Corinthians 9:7</span></p>
+          <p class="mb-0 text-mist">Every gift is recorded by the treasurer, and every payment needs two signatories.</p>
+        </div>
+        <div class="col-lg-4 d-flex flex-wrap gap-3 justify-content-lg-end">
+          <a class="btn btn-gold btn-lg t-wave" href="/give/">Give now {% icon "arrow-right", "t-icon-arrow" %}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{#- ================= 14. STAY CONNECTED ================= -#}
+<section class="t-section t-parchment t-connect" aria-labelledby="connect-title">
+  <div class="container">
+    <div class="t-section-head t-section-head--center">
+      <p class="t-eyebrow">Stay connected</p>
+      <h2 id="connect-title" data-split>We would love to walk with you</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-5" data-animate="rise">
+        <div class="t-connect__card">
+          <h3 class="h4">Talk to us</h3>
+          <p class="text-slate mb-0">Questions about faith, visiting or serving? A brother or sister will reply.</p>
+          <div class="t-connect__links">
+            <a class="t-connect__link" href="{{ site.contact.whatsapp | waHref('Hello TERIn, ') }}" target="_blank" rel="noopener"><span class="text-success">{% icon "whatsapp" %}</span><span>WhatsApp<small>Chat with us</small></span>{% icon "arrow-right", "t-icon-arrow" %}</a>
+            <a class="t-connect__link" href="mailto:{{ site.contact.email }}"><span class="text-royal">{% icon "envelope" %}</span><span>Email<small>{{ site.contact.email }}</small></span>{% icon "arrow-right", "t-icon-arrow" %}</a>
+            <a class="t-connect__link" href="/congregations/"><span class="text-brass">{% icon "geo-alt" %}</span><span>Visit<small>Find a congregation near you</small></span>{% icon "arrow-right", "t-icon-arrow" %}</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7" data-animate="rise">
+        <div class="t-connect__card">
+          <form class="t-form" {% set formName = "prayer-quick" %}{% include "partials/netlify-form-attrs.njk" %} aria-labelledby="quick-prayer-title">
+            <input type="hidden" name="form-name" value="prayer-quick">
+            <input type="hidden" name="source" value="Home page">
+            <h3 class="h4" id="quick-prayer-title">Share a prayer request</h3>
+            <p class="text-slate">Our intercessors will pray with you, in confidence.</p>
+            <div class="form-floating mb-3">
+              <textarea class="form-control" id="qp-msg" name="message" placeholder="Your prayer request" required minlength="5" style="height: 130px"></textarea>
+              <label for="qp-msg">Your prayer request<span class="t-req" aria-hidden="true">*</span></label>
+              <div class="invalid-feedback">Please share a few words so we can pray with you.</div>
+            </div>
+            <div class="row g-3 align-items-center">
+              <div class="col-sm-7">
+                <div class="form-floating">
+                  <input class="form-control" id="qp-phone" name="phone" type="tel" placeholder="Phone (optional)" autocomplete="tel">
+                  <label for="qp-phone">Phone or WhatsApp (optional)</label>
+                </div>
+              </div>
+              <div class="col-sm-5 d-grid">
+                <button class="btn btn-primary btn-lg" type="submit">Send request</button>
+              </div>
+            </div>
+            <div class="t-hp" aria-hidden="true"><label>Leave empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+          </form>
+          <div class="t-form-success" data-success hidden>
+            <span class="t-form-success__icon">{% icon "check2" %}</span>
+            <h3>We will pray with you</h3>
+            <p>“The effectual fervent prayer of a righteous man availeth much.” James 5:16</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

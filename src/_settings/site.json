@@ -1,0 +1,24 @@
+{
+  "contact": {
+    "confirmed": true,
+    "phone": "+256 777 483579",
+    "phoneLabel": "General Secretary",
+    "whatsapp": "+256 777 483579",
+    "phone2": "+256 782 844233",
+    "phone2Label": "",
+    "officeHours": ""
+  },
+  "meetings": [
+    { "label": "Sunday Service", "time": "9:00 AM – 1:00 PM" },
+    { "label": "Friday Fellowship", "time": "2:00 PM – 5:00 PM" }
+  ],
+  "social": {
+    "youtube": "",
+    "facebook": "",
+    "whatsappChannel": "",
+    "x": "",
+    "instagram": "",
+    "applePodcasts": "",
+    "spotify": ""
+  }
+}

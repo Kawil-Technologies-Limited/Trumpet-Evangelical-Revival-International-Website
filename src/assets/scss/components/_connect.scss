@@ -1,0 +1,624 @@
+// =========================================================
+// Phase 3: Congregations, Get Involved, Prayer, Give, Contact
+// + site-wide comfort features (page transitions, sub-nav, toast, drafts, wizard)
+// =========================================================
+
+// ---------- Smooth page-to-page transitions (View Transitions API) ----------
+// Browsers without support simply load the next page as usual.
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+.t-header { view-transition-name: site-header; }
+::view-transition-old(root) { animation: 0.22s ease both t-vt-out; }
+::view-transition-new(root) { animation: 0.42s $ease-out both t-vt-in; }
+::view-transition-group(site-header) { animation-duration: 0.3s; }
+@keyframes t-vt-out { to { opacity: 0; } }
+@keyframes t-vt-in { from { opacity: 0; transform: translate3d(0, 14px, 0); } }
+
+// ---------- Shared toast (bottom centre, above the floating buttons) ----------
+.t-toast-wrap { z-index: 1090; width: min(440px, 100%); }
+.t-toast {
+  width: 100%;
+  .t-toast__icon { display: none; }
+  &[data-icon="check"] .t-toast__icon--check,
+  &[data-icon="info"] .t-toast__icon--info,
+  &:not([data-icon]) .t-toast__icon--check { display: inline-flex; }
+}
+
+// ---------- Sticky in-page navigation ("On this page") ----------
+.t-subnav {
+  position: sticky;
+  top: $header-h;
+  z-index: 1010;
+  background: rgba($white, 0.92);
+  backdrop-filter: saturate(160%) blur(12px);
+  -webkit-backdrop-filter: saturate(160%) blur(12px);
+  border-bottom: 1px solid $terin-line;
+  transition: top 0.45s $ease-out;
+  html.header-hidden & { top: 0; }
+  ol {
+    display: flex;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0.6rem 0;
+    list-style: none;
+    overflow-x: auto;
+    scrollbar-width: none;
+    &::-webkit-scrollbar { display: none; }
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 44px;
+    padding: 0.45rem 0.95rem;
+    border-radius: 50rem;
+    color: $terin-slate;
+    font-size: 0.9rem;
+    font-weight: 600;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: background-color $dur-fast ease, color $dur-fast ease;
+    .t-icon { color: $terin-ocean-deep; }
+    &:hover { background: $terin-parchment; color: $terin-navy; }
+    &.is-active { background: $terin-navy; color: $white; .t-icon { color: $terin-gold; } }
+  }
+}
+
+// ---------- Hero search (Congregations) ----------
+.t-hero-search {
+  display: flex;
+  gap: 0.5rem;
+  max-width: 560px;
+  margin-top: 2rem;
+  padding: 0.4rem;
+  border-radius: 50rem;
+  background: rgba($white, 0.1);
+  border: 1px solid rgba($white, 0.22);
+  backdrop-filter: blur(8px);
+  .t-hero-search__field { position: relative; flex: 1; display: flex; align-items: center; }
+  .t-icon { position: absolute; left: 1rem; color: $terin-mist; pointer-events: none; }
+  input {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 1rem 0 2.6rem;
+    border: 0;
+    border-radius: 50rem;
+    background: transparent;
+    color: $white;
+    font-size: 1rem;
+    &::placeholder { color: rgba($white, 0.72); }
+    &:focus { outline: none; }
+  }
+  &:focus-within { border-color: $terin-gold; box-shadow: 0 0 0 3px rgba($terin-gold, 0.35); }
+  .btn { flex-shrink: 0; }
+}
+
+// ---------- Congregation finder ----------
+.t-finder {
+  display: grid;
+  gap: 1.5rem;
+  @include media-breakpoint-up(lg) { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 2rem; align-items: start; }
+
+  &__tools {
+    display: grid;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    grid-template-columns: 1fr;
+    @include media-breakpoint-up(sm) { grid-template-columns: 1fr auto; }
+    .form-floating { min-width: 0; }
+    .t-finder__near { grid-column: 1 / -1; justify-self: start; }
+  }
+  &__status { font-size: 0.875rem; color: $terin-slate; margin: 0 0 0.75rem; }
+  &__list {
+    display: grid;
+    gap: 0.85rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    @include media-breakpoint-up(lg) { max-height: 720px; overflow-y: auto; padding-right: 0.4rem; scrollbar-width: thin; }
+  }
+  &__map { @include media-breakpoint-up(lg) { position: sticky; top: calc(#{$header-h} + 1.5rem); } }
+  &__empty { padding: 1.5rem; border: 2px dashed $terin-line; border-radius: $radius; text-align: center; color: $terin-slate; }
+}
+.t-near.is-busy .t-icon { animation: t-spin 1s linear infinite; }
+@keyframes t-spin { to { transform: rotate(360deg); } }
+
+.t-branch {
+  position: relative;
+  padding: 1.25rem 1.25rem 1.1rem;
+  border: 1px solid $terin-line;
+  border-radius: $radius;
+  background: $white;
+  transition: border-color $dur-fast ease, box-shadow $dur ease, transform $dur $ease-out;
+  &:hover { box-shadow: $shadow; transform: translateY(-2px); }
+  &.is-selected { border-color: $terin-royal; box-shadow: 0 0 0 3px rgba($terin-royal, 0.15), $shadow; }
+  &__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; }
+  h3 { font-size: 1.125rem; margin: 0 0 0.15rem; }
+  &__trail { font-size: 0.8125rem; color: $terin-slate; margin: 0; }
+  &__hq { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.2rem 0.6rem; border-radius: 50rem; background: $terin-navy; color: $terin-gold; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+  &__distance { display: inline-block; margin-top: 0.5rem; padding: 0.15rem 0.6rem; border-radius: 50rem; background: rgba($terin-royal, 0.08); color: $terin-royal; font-size: 0.75rem; font-weight: 700; }
+  &__meta { display: grid; gap: 0.35rem; margin: 0.85rem 0 1rem; padding: 0; list-style: none; font-size: 0.9rem; li { display: flex; gap: 0.5rem; } .t-icon { color: $terin-ocean-deep; margin-top: 0.25rem; flex-shrink: 0; } }
+  &__actions { display: flex; flex-wrap: wrap; gap: 0.5rem; .btn { --bs-btn-padding-y: 0.45rem; --bs-btn-padding-x: 0.9rem; --bs-btn-font-size: 0.875rem; min-height: 44px; } }
+}
+
+// ---------- Map ----------
+.t-map {
+  position: relative;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 30% 30%, rgba($terin-ocean, 0.25), transparent 60%),
+    linear-gradient(135deg, $terin-navy, $terin-navy-2);
+  box-shadow: $shadow-lg;
+  isolation: isolate;
+  &__canvas { height: clamp(340px, 58vh, 620px); width: 100%; z-index: 0; &:focus-visible { outline: 3px solid $terin-gold; outline-offset: -3px; } }
+  &--short &__canvas { height: clamp(300px, 44vh, 440px); }
+  &__poster {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    color: rgba($white, 0.86);
+    text-align: center;
+    z-index: 1;
+    transition: opacity 0.5s ease;
+    .t-icon { font-size: 2rem; color: $terin-gold; }
+    p { margin: 0; max-width: 32ch; font-size: 0.9375rem; }
+  }
+  &.is-ready &__poster { opacity: 0; pointer-events: none; }
+  &.is-loading &__poster .t-icon { animation: t-pulse-soft 1.2s ease-in-out infinite; }
+  &__hint {
+    position: absolute;
+    left: 50%;
+    bottom: 0.85rem;
+    translate: -50% 0;
+    z-index: 500;
+    padding: 0.35rem 0.85rem;
+    border-radius: 50rem;
+    background: rgba($terin-navy, 0.82);
+    color: $white;
+    font-size: 0.8125rem;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity $dur ease;
+    @media (pointer: coarse) { .t-map.is-ready:not(.is-active) & { opacity: 1; } }
+  }
+}
+@keyframes t-pulse-soft { 50% { opacity: 0.45; transform: scale(0.92); } }
+
+// Pins (Leaflet divIcon)
+.t-pin {
+  background: none;
+  border: 0;
+  .t-pin__dot {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 30px;
+    height: 30px;
+    translate: -50% 0;
+    border-radius: 50% 50% 50% 0;
+    rotate: -45deg;
+    background: $terin-royal;
+    border: 3px solid $white;
+    box-shadow: 0 6px 14px -4px rgba($terin-navy, 0.6);
+    transition: transform $dur $ease-out, background-color $dur-fast ease;
+    &::after { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: $white; }
+  }
+  &--hq .t-pin__dot { background: $terin-navy; &::after { background: $terin-gold; } }
+  &:hover .t-pin__dot,
+  &:focus-visible .t-pin__dot { transform: scale(1.12); background: $terin-amber; }
+  &:focus-visible { outline: none; .t-pin__dot { outline: 3px solid $terin-gold; outline-offset: 2px; } }
+}
+.t-popup {
+  .leaflet-popup-content-wrapper { border-radius: $radius; box-shadow: $shadow-lg; }
+  .leaflet-popup-content { margin: 1rem 1.1rem; font-family: $font-sans; font-size: 0.875rem; line-height: 1.5; color: $terin-ink; }
+  .leaflet-popup-content strong { display: block; font-size: 1rem; color: $terin-navy; margin-bottom: 0.3rem; }
+  .leaflet-popup-content p { margin: 0 0 0.2rem; }
+  .leaflet-popup-content a { display: inline-block; margin-top: 0.5rem; font-weight: 700; color: $terin-royal; }
+}
+.leaflet-container { font-family: $font-sans; background: $terin-parchment-2; }
+.leaflet-container a.leaflet-popup-close-button { width: 32px; height: 32px; font-size: 20px; line-height: 30px; }
+
+// ---------- Small hierarchy diagram (Region → Branch) ----------
+.t-hierarchy {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: lvl;
+  @include media-breakpoint-up(md) { grid-template-columns: repeat(4, 1fr); }
+  li {
+    position: relative;
+    padding: 1.25rem;
+    border-radius: $radius;
+    background: rgba($white, 0.06);
+    border: 1px solid rgba($white, 0.14);
+    counter-increment: lvl;
+    &::before { content: "0" counter(lvl); display: block; font-family: var(--t-font-display); font-size: 1.5rem; color: $terin-gold; margin-bottom: 0.25rem; }
+    strong { display: block; color: $white; font-size: 1.0625rem; }
+    span { display: block; color: $terin-mist; font-size: 0.875rem; margin-top: 0.25rem; }
+    @include media-breakpoint-up(md) {
+      &:not(:last-child)::after { content: ""; position: absolute; top: 50%; right: -0.75rem; width: 0.75rem; height: 2px; background: rgba($terin-gold, 0.6); }
+    }
+  }
+}
+
+// ---------- Units by country (on dark) ----------
+.t-structure {
+  margin-top: 2rem;
+  overflow: hidden;
+  border-radius: $radius;
+  border: 1px solid rgba($white, 0.14);
+  background: rgba($white, 0.04);
+  &__table {
+    width: 100%;
+    margin: 0;
+    border-collapse: collapse;
+    color: $terin-mist;
+    font-size: 0.9375rem;
+    caption { caption-side: top; padding: 1rem 1.25rem 0.5rem; color: $terin-gold; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+    th, td { padding: 0.75rem 1.25rem; border-top: 1px solid rgba($white, 0.1); text-align: right; font-variant-numeric: tabular-nums; }
+    @include media-breakpoint-down(sm) { font-size: 0.875rem; th, td { padding: 0.65rem 0.6rem; } }
+    th:first-child { text-align: left; color: $white; font-weight: 600; }
+    thead th { border-top: 0; color: $terin-mist; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+    tfoot th, tfoot td { color: $white; font-weight: 700; border-top-color: rgba($terin-gold, 0.45); }
+    tfoot td { color: $terin-gold; font-family: var(--t-font-display); font-size: 1.25rem; }
+  }
+}
+
+// ---------- Draft note + character counter ----------
+.t-draft {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  margin: 0 0 1rem;
+  padding: 0.6rem 0.9rem;
+  border-radius: $radius-sm;
+  background: $terin-parchment;
+  color: $terin-slate;
+  font-size: 0.8125rem;
+  .t-icon { color: $terin-brass; }
+  button { padding: 0; border: 0; background: none; color: $terin-royal; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; min-height: 32px; }
+}
+.t-charcount { display: block; margin-top: 0.35rem; text-align: right; font-size: 0.75rem; color: $terin-slate; &.is-near { color: #a2541a; font-weight: 700; } }
+
+// ---------- Switch rows ----------
+.t-switch {
+  display: flex;
+  gap: 0.85rem;
+  align-items: flex-start;
+  padding: 0.9rem 1rem;
+  border: 1px solid $terin-line;
+  border-radius: $radius;
+  background: $white;
+  .form-check-input { flex-shrink: 0; width: 2.6em; height: 1.4em; margin: 0.1rem 0 0; cursor: pointer; }
+  label { cursor: pointer; }
+  strong { display: block; color: $terin-navy; font-size: 0.9375rem; }
+  span { display: block; color: $terin-slate; font-size: 0.8125rem; }
+}
+
+// ---------- Multi-step form ----------
+.t-stepper {
+  display: none;
+  margin: 0 0 1.75rem;
+  padding: 0;
+  list-style: none;
+  position: relative;
+  form.is-stepped & { display: flex; justify-content: space-between; }
+  &::before, &::after { content: ""; position: absolute; top: 17px; left: 17px; right: 17px; height: 2px; background: $terin-line; }
+  &::after { right: auto; width: calc((100% - 34px) * var(--progress-num, 0)); background: $terin-royal; transition: width 0.5s $ease-out; }
+  li {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    flex: 1;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: $terin-slate;
+    text-align: center;
+    counter-increment: step;
+    &:first-child { align-items: flex-start; text-align: left; }
+    &:last-child { align-items: flex-end; text-align: right; }
+    &::before {
+      content: counter(step);
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid $terin-line;
+      background: $white;
+      color: $terin-slate;
+      font-weight: 700;
+      transition: background-color $dur ease, border-color $dur ease, color $dur ease;
+    }
+    &.is-current { color: $terin-navy; &::before { border-color: $terin-royal; color: $terin-royal; box-shadow: 0 0 0 4px rgba($terin-royal, 0.12); } }
+    &.is-done { color: $terin-navy; &::before { content: "✓"; background: $terin-royal; border-color: $terin-royal; color: $white; } }
+  }
+  counter-reset: step;
+}
+.t-step {
+  border: 0;
+  padding: 0;
+  margin: 0 0 1.5rem;
+  > legend { font-family: var(--t-font-display); font-size: clamp(1.35rem, 1rem + 1vw, 1.75rem); font-weight: 600; color: $terin-navy; margin-bottom: 1rem; &:focus { outline: none; } }
+  form:not(.is-stepped) & + & { padding-top: 1.5rem; border-top: 1px solid $terin-line; }
+}
+.t-step-nav { display: flex; gap: 0.75rem; justify-content: space-between; align-items: center; .btn[hidden] { display: none; } [data-step-next], [type="submit"] { margin-left: auto; } }
+.t-review {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0 0 1.25rem;
+  padding: 1.1rem 1.25rem;
+  border-radius: $radius;
+  background: $terin-parchment;
+  div { display: grid; gap: 0.1rem; @include media-breakpoint-up(sm) { grid-template-columns: 11rem 1fr; gap: 1rem; } }
+  dt { font-size: 0.8125rem; color: $terin-slate; font-weight: 600; }
+  dd { margin: 0; color: $terin-navy; font-weight: 600; word-break: break-word; }
+  &:empty { display: none; }
+}
+
+// ---------- Pathway cards (Get Involved) ----------
+.t-pathways { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); }
+.t-pathway {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  height: 100%;
+  padding: 1.5rem;
+  border-radius: $radius-lg;
+  background: rgba($white, 0.06);
+  border: 1px solid rgba($white, 0.14);
+  color: rgba($white, 0.84);
+  text-decoration: none;
+  transition: transform $dur $ease-out, background-color $dur ease, border-color $dur ease;
+  .t-pathway__icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: rgba($terin-gold, 0.14); color: $terin-gold; font-size: 1.3rem; margin-bottom: 0.5rem; }
+  h3 { color: $white; font-size: 1.1875rem; margin: 0; }
+  p { margin: 0; font-size: 0.9375rem; }
+  .t-link-arrow { margin-top: auto; padding-top: 0.75rem; color: $terin-gold; font-weight: 700; font-size: 0.9375rem; }
+  &:hover { transform: translateY(-4px); background: rgba($white, 0.1); border-color: rgba($terin-gold, 0.5); color: $white; }
+}
+
+// ---------- Membership stepper (vertical) ----------
+.t-vsteps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: vs;
+  li {
+    position: relative;
+    padding: 0 0 1.75rem 4rem;
+    counter-increment: vs;
+    &::before { content: counter(vs); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: $terin-navy; color: $terin-gold; font-family: var(--t-font-display); font-size: 1.15rem; font-weight: 600; }
+    &:not(:last-child)::after { content: ""; position: absolute; left: 21px; top: 50px; bottom: 6px; width: 2px; background: linear-gradient($terin-gold, rgba($terin-gold, 0.15)); }
+    h3 { font-size: 1.125rem; margin: 0.55rem 0 0.25rem; }
+    p { margin: 0; color: $terin-slate; }
+  }
+}
+
+// ---------- Prayer: promise card ----------
+.t-promise {
+  position: relative;
+  padding: clamp(1.75rem, 3vw, 2.5rem);
+  border-radius: $radius-lg;
+  background: $terin-parchment;
+  border: 1px solid $terin-parchment-2;
+  overflow: hidden;
+  &::before { content: "\201C"; position: absolute; right: 1rem; top: -1.5rem; font-family: var(--t-font-display); font-size: 9rem; line-height: 1; color: rgba($terin-gold, 0.35); }
+  &__label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: $terin-brass; margin-bottom: 0.75rem; }
+  &__text { position: relative; font-family: var(--t-font-display); font-style: italic; font-size: clamp(1.25rem, 1rem + 0.8vw, 1.6rem); line-height: 1.45; color: $terin-navy; margin: 0 0 0.75rem; }
+  &__ref { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: $terin-brass; }
+  &__text, &__ref { transition: opacity 0.22s ease, transform 0.22s ease; }
+  &.is-changing &__text, &.is-changing &__ref { opacity: 0; transform: translateY(6px); }
+}
+.t-privacy { display: flex; gap: 0.85rem; padding: 1.1rem 1.25rem; border-radius: $radius; background: rgba($terin-royal, 0.06); font-size: 0.9rem; color: $terin-ink; .t-icon { color: $terin-royal; font-size: 1.25rem; flex-shrink: 0; margin-top: 0.1rem; } p { margin: 0; } }
+
+// Prayer times
+.t-time {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  height: 100%;
+  padding: 1.5rem;
+  border-radius: $radius-lg;
+  background: $white;
+  border: 1px solid $terin-line;
+  &__when { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: $terin-brass; }
+  h3 { font-size: 1.1875rem; margin: 0; }
+  p { margin: 0; color: $terin-slate; font-size: 0.9375rem; }
+  &__where { display: flex; align-items: center; gap: 0.4rem; font-size: 0.875rem; color: $terin-ink; .t-icon { color: $terin-ocean-deep; } }
+  &__cal { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: auto; padding-top: 0.85rem; .btn { --bs-btn-padding-y: 0.4rem; --bs-btn-padding-x: 0.85rem; --bs-btn-font-size: 0.8125rem; min-height: 44px; } }
+}
+
+// ---------- Give ----------
+.t-give {
+  padding: clamp(1.5rem, 3.5vw, 2.5rem);
+  border-radius: $radius-xl;
+  background: $white;
+  color: $terin-ink;
+  box-shadow: $shadow-lg;
+  --t-heading: #{$terin-navy};
+  --t-focus: #{$terin-royal};
+  --t-fg-muted: #{$terin-slate};
+  --bs-body-color: #{$terin-ink};
+  &__step { border: 0; padding: 0; margin: 0 0 1.5rem; }
+  &__step legend { display: flex; align-items: center; gap: 0.6rem; font-size: 0.9375rem; font-weight: 700; color: $terin-navy; margin-bottom: 0.75rem; }
+  &__num { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: $terin-navy; color: $terin-gold; font-size: 0.8125rem; }
+  .t-chips label { min-height: 42px; }
+  &__other { max-width: 260px; margin-top: 0.75rem; }
+  &__summary {
+    display: grid;
+    gap: 0.25rem;
+    margin: 0.5rem 0 1.25rem;
+    padding: 1rem 1.25rem;
+    border-radius: $radius;
+    background: $terin-parchment;
+    font-size: 0.9375rem;
+    strong { color: $terin-navy; }
+  }
+  &__ref { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font-size: 0.8125rem; color: $terin-slate; code { padding: 0.15rem 0.5rem; border-radius: 0.35rem; background: $white; color: $terin-navy; font-family: $font-sans; font-weight: 700; font-size: 0.8125rem; } }
+  &__go { width: 100%; }
+  &__secure { display: flex; gap: 0.5rem; align-items: center; justify-content: center; margin: 0.85rem 0 0; font-size: 0.8125rem; color: $terin-slate; .t-icon { color: #1a6b43; } }
+  &__hint { margin: 0.5rem 0 0; font-size: 0.8125rem; color: $terin-slate; text-align: center; }
+}
+.t-ways {
+  .nav { gap: 0.5rem; margin-bottom: 1.5rem; }
+  &__panel {
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    border-radius: $radius-lg;
+    background: $white;
+    border: 1px solid $terin-line;
+  }
+}
+.t-copyline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: $radius;
+  border: 1px solid $terin-line;
+  background: $terin-parchment;
+  & + & { margin-top: 0.6rem; }
+  &__label { display: block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: $terin-slate; }
+  &__value { display: block; font-size: 1.0625rem; font-weight: 700; color: $terin-navy; font-variant-numeric: tabular-nums; word-break: break-word; }
+}
+.t-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 0.85rem;
+  border: 1px solid $terin-line;
+  border-radius: 50rem;
+  background: $white;
+  color: $terin-royal;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  transition: background-color $dur-fast ease, color $dur-fast ease, border-color $dur-fast ease;
+  .t-icon--done { display: none; }
+  &:hover { border-color: $terin-royal; }
+  &.is-copied { background: #1a6b43; border-color: #1a6b43; color: $white; .t-icon--copy { display: none; } .t-icon--done { display: inline; } }
+  .t-dark & { background: rgba($white, 0.08); border-color: rgba($white, 0.24); color: $white; }
+}
+.t-momo {
+  height: 100%;
+  padding: 1.25rem;
+  border-radius: $radius;
+  border: 1px solid $terin-line;
+  &__head { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+  &__badge { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; font-weight: 800; font-size: 0.75rem; letter-spacing: 0.04em; }
+  &--mtn &__badge { background: #ffcb05; color: #00264d; }
+  &--airtel &__badge { background: #e40000; color: $white; }
+  h3 { font-size: 1.0625rem; margin: 0; }
+  ol { margin: 1rem 0 0; padding-left: 1.2rem; font-size: 0.9rem; color: $terin-slate; li + li { margin-top: 0.25rem; } }
+}
+.t-cause {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  height: 100%;
+  padding: 1.5rem;
+  border-radius: $radius-lg;
+  background: $white;
+  border: 1px solid $terin-line;
+  transition: transform $dur $ease-out, box-shadow $dur ease;
+  &:hover { transform: translateY(-3px); box-shadow: $shadow; }
+  h3 { font-size: 1.125rem; margin: 0.4rem 0 0; }
+  p { margin: 0; color: $terin-slate; font-size: 0.9375rem; }
+  .t-ref { margin-top: 0.25rem; }
+  .progress { --bs-progress-height: 6px; --bs-progress-bg: #{$terin-parchment-2}; --bs-progress-bar-bg: #{$terin-royal}; border-radius: 50rem; }
+  &__foot { margin-top: auto; padding-top: 1rem; display: grid; gap: 0.5rem; }
+  &__pct { display: flex; justify-content: space-between; font-size: 0.75rem; font-weight: 700; color: $terin-navy; }
+}
+
+// ---------- Contact ----------
+.t-contact-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  height: 100%;
+  padding: 1.5rem;
+  border-radius: $radius-lg;
+  background: $white;
+  border: 1px solid $terin-line;
+  transition: transform $dur $ease-out, box-shadow $dur ease, border-color $dur ease;
+  &:hover { transform: translateY(-3px); box-shadow: $shadow; border-color: transparent; }
+  .t-feature__icon { margin-bottom: 0.6rem; }
+  h3 { font-size: 1rem; margin: 0; color: $terin-slate; font-weight: 700; }
+  &__value { font-size: 1.0625rem; font-weight: 700; color: $terin-navy; margin: 0; word-break: break-word; }
+  // Two numbers, main one first
+  &__nums {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.45rem;
+    li { display: flex; flex-direction: column; line-height: 1.25; }
+    a { font-size: 1.0625rem; font-weight: 700; color: $terin-navy; text-decoration: none; white-space: nowrap; &:hover { color: $terin-royal; text-decoration: underline; } }
+    small { font-size: 0.75rem; color: $terin-slate; }
+  }
+  &__actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: auto; padding-top: 0.85rem; .btn { --bs-btn-padding-y: 0.4rem; --bs-btn-padding-x: 0.9rem; --bs-btn-font-size: 0.8125rem; min-height: 44px; } }
+}
+.t-channel {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1rem 1.1rem;
+  border-radius: $radius;
+  border: 1px solid rgba($white, 0.16);
+  background: rgba($white, 0.05);
+  color: $white;
+  text-decoration: none;
+  .t-icon { font-size: 1.4rem; color: $terin-gold; }
+  strong { display: block; font-size: 0.9875rem; }
+  small { display: block; color: $terin-mist; font-size: 0.8125rem; }
+  &[href]:hover { background: rgba($white, 0.1); color: $white; }
+}
+
+// ---------- Small helpers ----------
+html.no-js .t-js-only { display: none !important; }
+.t-respond--outline { box-shadow: $shadow; border: 1px solid $terin-line; }
+.t-map__load { position: absolute; left: 50%; top: 62%; translate: -50% 0; z-index: 2; &[hidden] { display: none; } }
+.t-sticky-side { @include media-breakpoint-up(lg) { position: sticky; top: calc(#{$header-h} + 1.5rem); } }
+.t-vsteps--compact li {
+  padding: 0 0 1.25rem 3.25rem;
+  &::before { width: 34px; height: 34px; font-size: 0.95rem; }
+  &:not(:last-child)::after { left: 16px; top: 40px; }
+  h4 { margin: 0.35rem 0 0.2rem; color: $terin-navy; }
+  p { font-size: 0.9rem; }
+}
+.t-subnav + .t-section { scroll-margin-top: 0; }
+[id] { scroll-margin-top: calc(#{$header-h} + 64px); }
+
+.t-pills__btn { display: inline-flex; align-items: center; gap: 0.45rem; }
+.t-momo__badge { font-size: 0.6875rem; }
+.t-acc-card {
+  height: 100%;
+  padding: 1.75rem;
+  border-radius: $radius-lg;
+  background: rgba($white, 0.05);
+  border: 1px solid rgba($white, 0.14);
+  > .t-icon { font-size: 1.6rem; color: $terin-gold; margin-bottom: 1rem; }
+  h3 { color: $white; font-size: 1.125rem; margin-bottom: 0.5rem; }
+  p { color: rgba($white, 0.8); font-size: 0.9375rem; }
+}
+// Phones and tablets: the map comes first (shorter), then the list
+@include media-breakpoint-down(lg) {
+  .t-finder__map { order: -1; }
+  .t-finder .t-map__canvas { height: clamp(280px, 46vh, 400px); }
+}

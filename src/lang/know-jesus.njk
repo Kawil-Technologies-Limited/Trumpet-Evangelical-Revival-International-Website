@@ -1,0 +1,168 @@
+---
+pagination:
+  data: languages.built
+  size: 1
+  alias: lang
+  addAllPagesToCollections: true
+pageKey: knowJesus
+permalink: "/{{ lang.code }}/{{ i18n[lang.code].slugs.knowJesus }}/"
+---
+{%- set t = i18n[lang.code] %}{% set p = t.knowJesus %}{% set f = p.form %}
+{#- ================= THE GOSPEL IN FIVE SCENES ================= -#}
+<section class="t-section t-dark t-gospel" id="gospel" aria-labelledby="gospel-title">
+  <div class="container">
+    <div class="t-section-head">
+      <p class="t-eyebrow">{{ p.gospel.eyebrow }}</p>
+      <h2 id="gospel-title" data-split>{{ p.gospel.title }}</h2>
+    </div>
+    <div class="t-scenes" data-scenes>
+      <div class="t-scenes__visual" aria-hidden="true">
+        <p class="t-scenes__progress"><span data-scene-progress>1</span>/ {{ p.scenes.length }}</p>
+        {%- for s in p.scenes %}
+        <div class="t-scene-visual{% if loop.first %} is-active{% endif %}" data-scene-visual="{{ loop.index }}">
+          <div class="t-scene-visual__orb">
+            {% set cls = "t-waves--pulse" %}{% include "svg/waves.njk" %}
+            {%- if loop.last %}{% set cls = "" %}{% include "svg/dove.njk" %}{% else %}{% icon s.icon %}{% endif %}
+          </div>
+        </div>
+        {%- endfor %}
+      </div>
+      <ol class="list-unstyled m-0">
+        {%- for s in p.scenes %}
+        <li class="t-scene-step{% if loop.first %} is-active{% endif %}" data-scene-step="{{ loop.index }}">
+          <span class="t-scene-step__icon" aria-hidden="true">{% icon s.icon %}</span>
+          <span class="t-scene-step__num" aria-hidden="true">{{ loop.index }}</span>
+          <h3>{{ s.title }}</h3>
+          <p>{{ s.text }}</p>
+          <blockquote>
+            <p>{{ s.verse }}</p>
+            <cite>{{ s.ref }}</cite>
+          </blockquote>
+        </li>
+        {%- endfor %}
+      </ol>
+    </div>
+  </div>
+</section>
+
+{#- ================= PRAYER ================= -#}
+<section class="t-section t-parchment" aria-labelledby="prayer-title">
+  <div class="container">
+    <div class="t-section-head t-section-head--center">
+      <p class="t-eyebrow">{{ p.prayer.eyebrow }}</p>
+      <h2 id="prayer-title" data-split>{{ p.prayer.title }}</h2>
+      <p class="lead">{{ p.prayer.lead }}</p>
+    </div>
+    <div class="t-prayer" data-animate="scale">
+      <p class="t-prayer__text">{{ p.prayer.text }}</p>
+      <span class="t-prayer__amen">{{ p.prayer.amen }}</span>
+    </div>
+  </div>
+</section>
+
+{#- ================= RESPOND (same Netlify form as the English page, with the language added) ================= -#}
+<section class="t-section t-section--dawn t-dark" id="respond" aria-labelledby="respond-title">
+  <div class="t-rays" aria-hidden="true"></div>
+  <div class="container position-relative">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-5">
+        <p class="t-eyebrow">{{ p.respond.eyebrow }}</p>
+        <h2 id="respond-title" data-split>{{ p.respond.title }}</h2>
+        <p class="lead" data-animate="rise">{{ p.respond.lead }}</p>
+        <blockquote class="t-page-hero__verse" data-animate="rise">
+          <p class="mb-0">{{ p.respond.verse.text }}</p>
+          <cite>{{ p.respond.verse.ref }}</cite>
+        </blockquote>
+      </div>
+      <div class="col-lg-7">
+        <div class="t-respond" data-animate="rise">
+          <form class="t-form" {% set formName = "know-jesus" %}{% include "partials/netlify-form-attrs.njk" %} aria-labelledby="respond-form-title" data-msg-invalid="{{ t.ui.invalid }}" data-msg-sending="{{ t.ui.sending }}" data-msg-error="{{ t.ui.error }}">
+            <input type="hidden" name="form-name" value="know-jesus">
+            <input type="hidden" name="language" value="{{ lang.english }}">
+            <h3 class="h4" id="respond-form-title">{{ f.title }}</h3>
+            <fieldset class="t-choice mb-4" data-required-group>
+              <legend class="visually-hidden">{{ f.chooseOne }}</legend>
+              {%- for c in f.choices %}
+              <input type="radio" id="kj-c{{ loop.index }}" name="response" value="{{ c.value }}"><label for="kj-c{{ loop.index }}">{% icon c.icon %}<span>{{ c.label }}<small>{{ c.sub }}</small></span></label>
+              {%- endfor %}
+              <div class="invalid-feedback">{{ f.chooseOne }}</div>
+            </fieldset>
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <div class="form-floating">
+                  <input class="form-control" id="kj-name" name="name" placeholder="{{ f.name }}" autocomplete="name" required>
+                  <label for="kj-name">{{ f.name }}<span class="t-req" aria-hidden="true">*</span></label>
+                  <div class="invalid-feedback">{{ f.nameErr }}</div>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="form-floating">
+                  <input class="form-control" id="kj-phone" name="phone" type="tel" placeholder="{{ f.phone }}" autocomplete="tel" required pattern="[0-9+ \(\)\-]{9,18}">
+                  <label for="kj-phone">{{ f.phone }}<span class="t-req" aria-hidden="true">*</span></label>
+                  <div class="invalid-feedback">{{ f.phoneErr }}</div>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="form-floating">
+                  <input class="form-control" id="kj-area" name="area" placeholder="{{ f.area }}" autocomplete="address-level2">
+                  <label for="kj-area">{{ f.area }}</label>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="form-floating">
+                  <textarea class="form-control" id="kj-msg" name="message" placeholder="{{ f.message }}" style="height: 110px"></textarea>
+                  <label for="kj-msg">{{ f.message }}</label>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="kj-consent" name="consent" value="yes" required>
+                  <label class="form-check-label" for="kj-consent">{{ f.consent }}</label>
+                  <div class="invalid-feedback">{{ f.consentErr }}</div>
+                </div>
+              </div>
+              <div class="t-hp" aria-hidden="true"><label>Leave empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+              <div class="col-12">
+                <button class="btn btn-primary btn-lg w-100" type="submit">{{ f.submit }} {% icon "arrow-right", "t-icon-arrow" %}</button>
+              </div>
+            </div>
+          </form>
+          <div class="t-form-success" data-success hidden>
+            <span class="t-form-success__icon">{% icon "check2" %}</span>
+            <h3>{{ f.successTitle }}</h3>
+            <p>{{ f.successText }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{#- ================= NEXT STEPS ================= -#}
+<section class="t-section" aria-labelledby="next-title">
+  <div class="container">
+    <div class="t-section-head">
+      <h2 id="next-title" data-split>{{ p.next.title }}</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6" data-animate="rise">
+        <article class="t-card is-link h-100">
+          <div class="t-card__body">
+            <span class="t-feature__icon">{% icon "geo-alt" %}</span>
+            <h3 class="t-card__title"><a href="/congregations/" hreflang="en">{{ p.next.congregation.title }}</a></h3>
+            <p class="t-card__text">{{ p.next.congregation.text }} <span class="text-slate">({{ t.ui.inEnglish }})</span></p>
+          </div>
+        </article>
+      </div>
+      <div class="col-md-6" data-animate="rise">
+        <div class="t-card h-100">
+          <div class="t-card__body">
+            <span class="t-feature__icon">{% icon "book-half" %}</span>
+            <h3 class="t-card__title">{{ p.next.read.title }}</h3>
+            <p class="t-card__text">{{ p.next.read.text }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

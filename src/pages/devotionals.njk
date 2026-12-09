@@ -1,0 +1,163 @@
+---
+title: Weekly Devotionals
+description: A new devotional from TERIn every Monday. A verse of the week from the KJV, a short reflection, a prayer and simple steps to live it out.
+permalink: /devotionals/
+breadcrumb:
+  - label: Devotionals
+hero:
+  eyebrow: Weekly devotionals
+  title: A word for your week
+  lead: Every Monday, a verse to hold on to, a short reflection, a prayer and simple steps to live it out. For your quiet time, your family and your fellowship.
+  verse:
+    text: It is written, Man shall not live by bread alone, but by every word that proceedeth out of the mouth of God.
+    ref: Matthew 4:4
+faq:
+  - q: When is a new devotional published?
+    a: Every Monday morning. Each one gives a verse for the week, a passage to read, a short reflection, a prayer and two or three simple things to do before the next Monday.
+  - q: How can I receive it?
+    a: Enter your email address in the box at the bottom of any page and it will come to you each week. You can also follow TERIn's WhatsApp Channel, or add the devotional feed to a feed reader.
+  - q: Can I share it?
+    a: Yes, please do. Each devotional has a button that makes a picture of the verse, ready for WhatsApp Status or to send to a friend, and a link you can share.
+  - q: Can our fellowship use it?
+    a: Yes. Read the passage together, let each person share one thing that spoke to them, pray the prayer together and choose one step to live out before you meet again.
+---
+{%- set past = collections.devotionalList | limit(60) %}
+
+{#- ================= THIS WEEK ================= -#}
+<section class="t-section" aria-labelledby="votw-title">
+  <div class="container">
+    {% set votwId = "votw-title" %}{% set votwHeading = "This week" %}{% include "partials/votw.njk" %}
+    {%- if not collections.devotionalList.length %}
+    <p class="lead">The first devotional will be published on Monday.</p>
+    {%- endif %}
+  </div>
+</section>
+
+{#- ================= WEEKLY RHYTHM ================= -#}
+<section class="t-section t-parchment" aria-labelledby="rhythm-title">
+  <div class="container">
+    <div class="t-section-head">
+      <p class="t-eyebrow">How to use it</p>
+      <h2 id="rhythm-title" data-split>A simple rhythm for the week</h2>
+      <p class="lead">Ten quiet minutes a day with God's Word will change more than you expect.</p>
+    </div>
+    <ol class="t-rhythm">
+      <li data-animate="rise">
+        {% icon "book" %}
+        <span class="t-rhythm__day">Monday</span>
+        <h3>Read and reflect</h3>
+        <p>Read the passage in your Bible, then the reflection. Write down the verse of the week.</p>
+      </li>
+      <li data-animate="rise">
+        {% icon "heart" %}
+        <span class="t-rhythm__day">Every day</span>
+        <h3>Pray and practise</h3>
+        <p>Pray the prayer in your own words each morning, and tick off the steps as you live them out.</p>
+      </li>
+      <li data-animate="rise">
+        {% icon "share" %}
+        <span class="t-rhythm__day">Before Sunday</span>
+        <h3>Share it</h3>
+        <p>Send the verse picture to one person who needs it, and talk about it in your fellowship.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+{#- ================= COMING UP (previews only) ================= -#}
+{%- if collections.scheduledDevotionals.length %}
+<section class="t-section pb-0" aria-labelledby="soon-title">
+  <div class="container">
+    <div class="t-devo__scheduled mb-0">
+      {% icon "calendar2-week" %}
+      <div>
+        <h2 id="soon-title" class="h6 mb-2">Scheduled (shown on test builds only)</h2>
+        <ul class="mb-0">
+          {%- for d in collections.scheduledDevotionals %}
+          <li><a href="{{ d.url }}">{{ d.data.title }}</a>: goes live {{ d.date | evDate }}</li>
+          {%- endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+{#- ================= ARCHIVE ================= -#}
+{%- if past.length > 1 %}
+<section class="t-section" aria-labelledby="past-title">
+  <div class="container">
+    <div class="t-section-head t-section-head--split">
+      <div>
+        <p class="t-eyebrow">Archive</p>
+        <h2 id="past-title" data-split>Past devotionals</h2>
+      </div>
+      <a class="btn btn-outline-royal" href="/news/?cat=devotional#stories">Search all {% icon "search" %}</a>
+    </div>
+    <div class="row g-4">
+      {%- for a in past %}{% if not loop.first %}
+      <div class="col-md-6 col-lg-4">{% set showTime = false %}{% include "partials/article-card.njk" %}</div>
+      {%- endif %}{% endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+{#- ================= SUBSCRIBE ================= -#}
+<section class="t-section t-parchment" aria-labelledby="sub-title">
+  <div class="container">
+    <div class="t-section-head t-section-head--center">
+      <p class="t-eyebrow">Never miss a week</p>
+      <h2 id="sub-title" data-split>Receive it every Monday</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4" data-animate="rise">
+        <div class="t-connect__card h-100">
+          <h3 class="h5">{% icon "envelope", "text-royal" %} By email</h3>
+          <p class="text-slate">Enter your email address in the box at the bottom of this page. One message a week, nothing else.</p>
+          <a class="btn btn-primary" href="#devotional">Sign up</a>
+        </div>
+      </div>
+      <div class="col-md-4" data-animate="rise">
+        <div class="t-connect__card h-100">
+          <h3 class="h5">{% icon "whatsapp", "text-success" %} On WhatsApp</h3>
+          <p class="text-slate">Follow TERIn's WhatsApp Channel for the verse picture each Monday.</p>
+          {%- if site.social.whatsappChannel %}
+          <a class="btn btn-outline-royal" href="{{ site.social.whatsappChannel }}" target="_blank" rel="noopener">Follow the channel</a>
+          {%- else %}
+          <span class="t-tbc">channel link to come</span>
+          {%- endif %}
+        </div>
+      </div>
+      <div class="col-md-4" data-animate="rise">
+        <div class="t-connect__card h-100">
+          <h3 class="h5">{% icon "rss", "text-brass" %} In a feed reader</h3>
+          <p class="text-slate">Add the devotional feed to any feed reader or newsletter tool.</p>
+          <button class="btn btn-outline-royal" type="button" data-copy="{{ site.url }}/devotionals/feed.xml" data-copy-label="Feed address">{% icon "copy" %} Copy the feed address</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{#- ================= QUESTIONS ================= -#}
+<section class="t-section" aria-labelledby="dfaq-title">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <p class="t-eyebrow">Questions</p>
+        <h2 id="dfaq-title" data-split>About the devotionals</h2>
+      </div>
+      <div class="col-lg-8">
+        <div class="accordion t-accordion" id="dFaq">
+          {%- for f in faq %}
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button{% if not loop.first %} collapsed{% endif %}" type="button" data-bs-toggle="collapse" data-bs-target="#dfaq{{ loop.index }}" aria-expanded="{{ 'true' if loop.first else 'false' }}" aria-controls="dfaq{{ loop.index }}">{{ f.q }}</button></h3>
+            <div id="dfaq{{ loop.index }}" class="accordion-collapse collapse{% if loop.first %} show{% endif %}" data-bs-parent="#dFaq"><div class="accordion-body">{{ f.a }}</div></div>
+          </div>
+          {%- endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

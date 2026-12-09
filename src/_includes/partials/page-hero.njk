@@ -1,0 +1,48 @@
+{#- Page hero — set `hero` in front matter: { eyebrow, title, lead, verse: { text, ref } } -#}
+{%- set heroUpload = (hero.image | uploadUrl) if hero.image else null %}
+<section class="t-page-hero t-dark{% if heroUpload or hero.photo %} t-page-hero--image{% endif %}" aria-labelledby="page-title">
+  {%- if heroUpload %}
+  <div class="t-page-hero__bg">{% upload hero.image, "", "100vw", "eager", "" %}</div>
+  {%- elif hero.photo %}
+  <div class="t-page-hero__bg">{% photo photos[hero.photo], "100vw", "", "eager", 2.4, "" %}</div>
+  {%- endif %}
+  <div class="t-rays" aria-hidden="true"></div>
+  {% set cls = "t-page-hero__globe" %}{% include "svg/globe.njk" %}
+  {% set cls = "t-page-hero__waves t-waves--pulse" %}{% include "svg/waves.njk" %}
+  <div class="container position-relative">
+    {%- if breadcrumb %}
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{{ breadcrumbHomeUrl or '/' }}">{{ breadcrumbHome or "Home" }}</a></li>
+        {%- for c in breadcrumb %}
+        {%- if loop.last %}
+        <li class="breadcrumb-item active" aria-current="page">{{ c.label }}</li>
+        {%- else %}
+        <li class="breadcrumb-item"><a href="{{ c.url }}">{{ c.label }}</a></li>
+        {%- endif %}
+        {%- endfor %}
+      </ol>
+    </nav>
+    {%- endif %}
+    {%- if hero.eyebrow %}<p class="t-eyebrow t-intro" style="--d:0ms">{{ hero.eyebrow }}</p>{% endif %}
+    <h1 id="page-title" class="t-intro-title">{{ (hero.title or title) | splitWords | safe }}</h1>
+    {%- if hero.lead %}<p class="lead t-intro" style="--d:380ms">{{ hero.lead }}</p>{% endif %}
+    {%- if hero.verse %}
+    <blockquote class="t-page-hero__verse t-intro" style="--d:520ms">
+      <p class="mb-0">{{ hero.verse.text }}</p>
+      <cite>{{ hero.verse.ref }}</cite>
+    </blockquote>
+    {%- endif %}
+    {%- if hero.search %}
+    <form class="t-hero-search t-intro" style="--d:640ms" role="search" action="{{ page.url }}" method="get" data-finder-hero>
+      <div class="t-hero-search__field">
+        {% icon "search" %}
+        <label class="visually-hidden" for="hero-q">{{ hero.search.label }}</label>
+        <input id="hero-q" name="q" type="search" placeholder="{{ hero.search.placeholder }}" autocomplete="address-level2" enterkeyhint="search">
+      </div>
+      <button class="btn btn-gold" type="submit">Search</button>
+    </form>
+    {%- endif %}
+    {%- if heroExtra %}<div class="t-page-hero__extra t-intro" style="--d:560ms">{{ heroExtra | safe }}</div>{% endif %}
+  </div>
+</section>

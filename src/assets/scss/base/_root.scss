@@ -1,0 +1,70 @@
+// CSS custom properties — the runtime face of the tokens.
+:root {
+  --t-royal: #{$terin-royal};
+  --t-navy: #{$terin-navy};
+  --t-navy-2: #{$terin-navy-2};
+  --t-ocean: #{$terin-ocean};
+  --t-ocean-deep: #{$terin-ocean-deep};
+  --t-mist: #{$terin-mist};
+  --t-gold: #{$terin-gold};
+  --t-amber: #{$terin-amber};
+  --t-brass: #{$terin-brass};
+  --t-parchment: #{$terin-parchment};
+  --t-parchment-2: #{$terin-parchment-2};
+  --t-ink: #{$terin-ink};
+  --t-slate: #{$terin-slate};
+  --t-line: #{$terin-line};
+
+  // Context colours (flipped inside .t-dark)
+  --t-bg: #{$white};
+  --t-fg: #{$terin-ink};
+  --t-fg-muted: #{$terin-slate};
+  --t-heading: #{$terin-navy};
+  --t-accent: #{$terin-royal};
+  --t-eyebrow: #{$terin-brass};
+  --t-rule: #{$terin-line};
+  --t-surface: #{$white};
+  --t-focus: #{$terin-royal};
+
+  --t-font-display: "Fraunces", "Fraunces Fallback", Georgia, serif;
+  --t-font-sans: "Manrope", "Manrope Fallback", system-ui, sans-serif;
+
+  --t-radius-sm: #{$radius-sm};
+  --t-radius: #{$radius};
+  --t-radius-lg: #{$radius-lg};
+  --t-shadow-sm: #{$shadow-sm};
+  --t-shadow: #{$shadow};
+  --t-shadow-lg: #{$shadow-lg};
+  --t-ease: #{$ease-out};
+  --t-section-space: #{$section-space};
+  --t-header-h: #{$header-h};
+
+  // The signature "dawn" gradient
+  --t-dawn: radial-gradient(120% 90% at 100% 0%, rgba(240, 192, 88, 0.42) 0%, rgba(240, 192, 88, 0) 46%),
+    linear-gradient(160deg, #{$terin-navy} 0%, #{$terin-navy-2} 48%, #{$terin-royal} 100%);
+
+  --bs-body-font-family: var(--t-font-sans);
+}
+
+// Dark context: any section or card with .t-dark gets light text and gold accents.
+.t-dark {
+  --t-bg: #{$terin-navy};
+  --t-fg: rgba(255, 255, 255, 0.86);
+  --t-fg-muted: #{$terin-mist};
+  --t-heading: #{$white};
+  --t-accent: #{$terin-gold};
+  --t-eyebrow: #{$terin-gold};
+  --t-rule: rgba(255, 255, 255, 0.14);
+  --t-surface: #{$terin-navy-2};
+  --t-focus: #{$terin-gold};
+  color: var(--t-fg);
+  --bs-body-color: var(--t-fg);
+  --bs-link-color-rgb: 240, 192, 88;
+  --bs-link-hover-color-rgb: 255, 255, 255;
+}
+
+.t-parchment {
+  --t-bg: #{$terin-parchment};
+  --t-rule: #{$terin-parchment-2};
+  --t-surface: #{$white};
+}

@@ -1,0 +1,19 @@
+{#- Audio player. Needs: audioSrc, audioTitle, audioArtist, audioDuration -#}
+<div class="t-audio" data-audio data-title="{{ audioTitle }}" data-artist="{{ audioArtist }}">
+  <audio preload="none" controls src="{{ audioSrc }}">Your browser cannot play this recording. <a href="{{ audioSrc }}">Download it</a>.</audio>
+  <div class="t-audio__ui" hidden>
+    <button class="t-audio__play" type="button" data-audio-play aria-label="Play">{% icon "play-fill", "t-audio__i-play" %}{% icon "pause-fill", "t-audio__i-pause" %}</button>
+    <div class="t-audio__main">
+      <div class="t-audio__title"><strong>{{ audioTitle }}</strong><span>{{ audioArtist }}</span></div>
+      <input class="t-audio__seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Position in the recording" data-audio-seek>
+      <div class="t-audio__row">
+        <span class="t-audio__time"><span data-audio-cur>0:00</span> / <span data-audio-dur>{{ audioDuration or "--:--" }}</span></span>
+        <span class="t-audio__ctrls">
+          <button type="button" data-audio-skip="-15" aria-label="Back 15 seconds">{% icon "skip-backward" %}<small>15</small></button>
+          <button type="button" data-audio-skip="30" aria-label="Forward 30 seconds">{% icon "skip-forward" %}<small>30</small></button>
+          <button type="button" class="t-audio__rate" data-audio-rate aria-label="Playback speed 1 times">1×</button>
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
