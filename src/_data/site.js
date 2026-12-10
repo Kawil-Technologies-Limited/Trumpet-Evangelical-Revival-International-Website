@@ -78,5 +78,5 @@ export default {
     ga4: process.env.GA4_ID || "",
   },
 
-  developer: { name: "Kawil Technologies", url: "https://kawil.co.ug" },
+  developer: { name: "Kawil Technologies Limited", url: "https://kawil.co.ug" },
 };
